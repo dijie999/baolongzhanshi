@@ -11,17 +11,41 @@
       </v-alert>
 
       <div class="d-flex flex-wrap ga-2 mb-4">
-        <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-chart-line" @click="send(t('aiAssistant.explain'))">
+        <v-btn
+          color="primary"
+          variant="tonal"
+          size="small"
+          prepend-icon="mdi-chart-line"
+          @click="send(t('aiAssistant.explain'))"
+        >
           {{ $t('aiAssistant.explain') }}
         </v-btn>
-        <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-school" @click="send(t('aiAssistant.beginner'))">
+        <v-btn
+          color="primary"
+          variant="tonal"
+          size="small"
+          prepend-icon="mdi-school"
+          @click="send(t('aiAssistant.beginner'))"
+        >
           {{ $t('aiAssistant.beginner') }}
         </v-btn>
-        <v-btn color="primary" variant="tonal" size="small" prepend-icon="mdi-shield-check" @click="send(t('aiAssistant.check'))">
+        <v-btn
+          color="primary"
+          variant="tonal"
+          size="small"
+          prepend-icon="mdi-shield-check"
+          @click="send(t('aiAssistant.check'))"
+        >
           {{ $t('aiAssistant.check') }}
         </v-btn>
         <v-spacer />
-        <v-btn variant="text" size="small" prepend-icon="mdi-broom" :disabled="loading || messages.length === 0" @click="clearChat">
+        <v-btn
+          variant="text"
+          size="small"
+          prepend-icon="mdi-broom"
+          :disabled="loading || messages.length === 0"
+          @click="clearChat"
+        >
           {{ $t('aiAssistant.clear') }}
         </v-btn>
       </div>
@@ -32,7 +56,10 @@
             {{ $t('aiAssistant.welcome') }}
           </div>
           <div v-for="(message, index) in messages" :key="index" class="mb-4">
-            <div class="text-caption font-weight-bold mb-1" :class="message.role === 'user' ? 'text-primary' : 'text-medium-emphasis'">
+            <div
+              class="text-caption font-weight-bold mb-1"
+              :class="message.role === 'user' ? 'text-primary' : 'text-medium-emphasis'"
+            >
               {{ message.role === 'user' ? $t('common.actions') : $t('aiAssistant.title') }}
             </div>
             <div class="text-body-2 ai-message" :class="{ 'ai-message-user': message.role === 'user' }">
@@ -63,7 +90,14 @@
           />
         </v-col>
         <v-col cols="auto" class="pl-2">
-          <v-btn color="primary" size="large" prepend-icon="mdi-send" :loading="loading" :disabled="!question.trim()" @click="submit">
+          <v-btn
+            color="primary"
+            size="large"
+            prepend-icon="mdi-send"
+            :loading="loading"
+            :disabled="!question.trim()"
+            @click="submit"
+          >
             {{ $t('aiAssistant.send') }}
           </v-btn>
         </v-col>

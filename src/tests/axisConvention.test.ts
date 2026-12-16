@@ -254,6 +254,7 @@ describe('axis letters', () => {
 
   it('are never hardcoded in components', () => {
     const offenders = readdirSync(src, { recursive: true, encoding: 'utf-8' })
+      .map((path) => path.replace(/\\/g, '/'))
       .filter((path) => /\.(vue|ts)$/.test(path) && !path.startsWith('tests') && !skipped.includes(path))
       .filter((path) => hardcoded.test(readFileSync(join(src, path), 'utf-8')));
 
