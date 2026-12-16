@@ -15,8 +15,8 @@
           color="primary"
           variant="tonal"
           size="small"
-          prepend-icon="mdi-chart-line"
-          @click="send(t('aiAssistant.explain'))"
+          prepend-icon="mdi-debug-step-over"
+          @click="send(t('aiAssistant.promptGuide'))"
         >
           {{ $t('aiAssistant.explain') }}
         </v-btn>
@@ -24,8 +24,8 @@
           color="primary"
           variant="tonal"
           size="small"
-          prepend-icon="mdi-school"
-          @click="send(t('aiAssistant.beginner'))"
+          prepend-icon="mdi-sigma"
+          @click="send(t('aiAssistant.promptFormula'))"
         >
           {{ $t('aiAssistant.beginner') }}
         </v-btn>
@@ -33,8 +33,8 @@
           color="primary"
           variant="tonal"
           size="small"
-          prepend-icon="mdi-shield-check"
-          @click="send(t('aiAssistant.check'))"
+          prepend-icon="mdi-check-decagram"
+          @click="send(t('aiAssistant.promptVerify'))"
         >
           {{ $t('aiAssistant.check') }}
         </v-btn>
