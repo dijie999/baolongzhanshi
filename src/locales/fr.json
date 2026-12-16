@@ -1,0 +1,895 @@
+{
+  "tabView": {
+    "viewer": "Structure",
+    "settings": "Paramètres",
+    "results": "Résultats",
+    "report": "Rapport",
+    "ai": "AI Assistant"
+  },
+  "common": {
+    "label": "Libellé",
+    "node": "Nœud",
+    "element": "Élément",
+    "crossSection": "Section",
+    "material": "Matériau",
+    "settings": "Paramètres",
+    "actions": "Actions",
+    "coords": "Coordonnées",
+    "type": "Type",
+    "nodes": "Nœuds",
+    "endHinges": "Rotules d'extrémité",
+    "massMatrix": "Matrice de masse",
+    "target": "Point d'application",
+    "components": "Composantes",
+    "loadCase": "Cas de charge",
+    "loads": "Charges",
+    "clearMesh": "Effacer la structure",
+    "shareModel": "Partager le modèle",
+    "documentation": "Documentation",
+    "addUsingDialog": "Ajouter via la boîte de dialogue",
+    "addUsingMouse": "Ajouter à la souris",
+    "edit": "Modifier",
+    "copy": "Copier",
+    "delete": "Supprimer",
+    "stiffnessMatrix": "Matrice de rigidité",
+    "normalForce": "Effort normal",
+    "shearForce": "Effort tranchant",
+    "bendingMoment": "Moment fléchissant",
+    "deformedShape": "Déformée",
+    "reactions": "Réactions",
+    "elements": "Éléments",
+    "confirm": "Confirmer",
+    "saveProject": "Enregistrer le projet",
+    "openProject": "Ouvrir le projet",
+    "lcs": "Système de coordonnées local",
+    "paste": "Coller",
+    "addNew": "Ajouter",
+    "whatisnew": "Quoi de neuf ?",
+    "reverse_orientation": "Inverser la cote",
+    "undo": "Annuler",
+    "redo": "Rétablir",
+    "ok": "OK",
+    "close": "Fermer"
+  },
+  "nodes": {
+    "addNode": "Ajouter un nœud",
+    "editNode": "Modifier le nœud",
+    "defineSupports": "Appuis du nœud",
+    "lcsAngle": "Angle du SCL nodal",
+    "equilibrium": "Équilibre du nœud",
+    "equilibriumOf": "Équilibre du nœud {label}",
+    "equilibriumSymbols": "Symboles",
+    "equilibriumValues": "Valeurs"
+  },
+  "supports": {
+    "free": "Libre",
+    "pin": "Rotule",
+    "roller": "Appui simple",
+    "verticalRoller": "Appui simple vertical",
+    "slider": "Glissière",
+    "verticalSlider": "Glissière verticale",
+    "rotation": "Rotation bloquée seule",
+    "fixed": "Encastrement",
+    "custom": "Personnalisé"
+  },
+  "elements": {
+    "addElement": "Ajouter un élément",
+    "editElement": "Modifier l'élément",
+    "swapNodeOrder": "Inverser les nœuds",
+    "hingeStart": "Rotule au début",
+    "hingeEnd": "Rotule à la fin",
+    "hinge": "Rotule",
+    "from": "De",
+    "to": "À",
+    "splitInHalf": "Diviser en deux"
+  },
+  "loads": {
+    "addNodalLoad": "Ajouter une charge nodale",
+    "addElementLoad": "Ajouter une charge d'élément",
+    "addLoad": "Ajouter une charge",
+    "nodalLoad": "Charge nodale",
+    "elementLoad": "Charge d'élément",
+    "prescribedDisplacement": "Déplacement imposé",
+    "addPrescribedDisplacement": "Imposer un déplacement",
+    "UDL": "Charge uniformément répartie",
+    "forceMoment": "Force/Moment",
+    "moment": "Moment",
+    "editLoad": "Modifier la charge",
+    "loadPositionOnBeam": "Position de la charge depuis le nœud initial",
+    "temperatureAxial": "ΔT<sub>b</sub>-ΔT<sub>t</sub> ... Variation de température des fibres inférieures moins supérieures",
+    "temperatureBending": "ΔT<sub>c</sub> ... Variation uniforme de température",
+    "temperatureDeltaTbt": "ΔT<sub>b</sub>-ΔT<sub>t</sub>",
+    "temperatureDeltaTs": "ΔT<sub>c</sub>",
+    "temperatureDeltaTsNoHTML": "ΔTc",
+    "temperatureDeltaTbtNoHTML": "ΔTb-ΔTt",
+    "globalAxes": "Axes globaux",
+    "nodeAxes": "Axes du nœud",
+    "alongSupportAxes": "Selon les axes propres de l'appui.",
+    "nodalMass": "Masse nodale",
+    "elementMass": "Masse d'élément",
+    "addNodalMass": "Ajouter une masse nodale",
+    "addElementMass": "Ajouter une masse d'élément",
+    "mass": "Masse"
+  },
+  "tabs": {
+    "nodes": "Nœuds",
+    "elements": "Éléments",
+    "loads": "Charges",
+    "materials": "Matériaux",
+    "crossSections": "Sections",
+    "results": "Résultats"
+  },
+  "crossSection": {
+    "area": "Aire",
+    "h": "Hauteur",
+    "iy": "Iy",
+    "k": "Coefficient de cisaillement",
+    "iz": "Iz",
+    "b": "Largeur",
+    "centroid": "Centre de gravité",
+    "alpha": "Angle des axes principaux",
+    "radiusOfGyration": "Rayon de giration",
+    "polygonal": "Forme polygonale",
+    "derivedFromShape": "Déduit de la forme polygonale – modifiez la forme pour le changer"
+  },
+  "material": {
+    "e": "E",
+    "g": "G",
+    "density": "Densité",
+    "alphaT": "α_T"
+  },
+  "settings": {
+    "results_scale": "Échelle des résultats",
+    "grid_snap_step": "Pas de magnétisme de la grille",
+    "snap_to_grid": "Magnétisme à la grille",
+    "show_crosshair": "Afficher le réticule",
+    "model_checks": "Vérification du modèle",
+    "show_mechanisms": "Montrer comment une structure instable peut bouger",
+    "animate_mechanisms": "Animer le mouvement",
+    "number_format": "Format des nombres",
+    "number_format_description": "Comment les résultats sont écrits ; le séparateur décimal suit la langue.",
+    "number_format_auto": "Automatique",
+    "number_format_scientific": "Scientifique (1,5 · 10⁴)",
+    "number_format_engineering": "Ingénierie (15 · 10³)",
+    "language": "Langue",
+    "language_and_locale": "Langue et paramètres régionaux",
+    "show_normal_force": "Afficher l'effort normal",
+    "show_shear_force": "Afficher l'effort tranchant",
+    "show_bending_moment": "Afficher le moment fléchissant",
+    "show_deformed_shape": "Afficher la déformée",
+    "show_loads": "Afficher les charges",
+    "units": {
+      "units": "Unités",
+      "length": "Longueur",
+      "mass": "Masse",
+      "force": "Force",
+      "moment": "Moment fléchissant",
+      "pressure": "Contrainte",
+      "area": "Aire",
+      "areaM2": "Moment quadratique",
+      "system": "Système d'unités",
+      "systemSI": "SI (métrique)",
+      "systemUS": "Américain (impérial)",
+      "systemCustom": "Personnalisé",
+      "temperature": "Température",
+      "sectionLength": "Dimensions de section",
+      "displacement": "Déplacement"
+    },
+    "grid": "Grille",
+    "show_grid": "Afficher la grille",
+    "mouse": {
+      "mouse": "Souris",
+      "pan_button": "Déplacer la vue avec",
+      "wheel": "Molette de la souris",
+      "right_button": "Bouton droit",
+      "all": "Molette ou bouton droit"
+    },
+    "colors": {
+      "colors": "Couleurs"
+    },
+    "results": {
+      "results": "Résultats"
+    },
+    "viewer_settings": "Paramètres d'affichage",
+    "controls_and_shortcuts": "Commandes et raccourcis",
+    "language_and_locale_subtitle": "Langue, localisation et unités",
+    "viewer_settings_subtitle": "Échelle, couleurs, grille et autres options",
+    "controls_and_shortcuts_subtitle": "Paramètres du clavier et de la souris",
+    "viewer_preview": "Aperçu",
+    "language_description": "Choisissez votre langue d'interface préférée.",
+    "units_description": "Choisissez vos unités de mesure préférées.",
+    "axisConvention": "Système de coordonnées",
+    "axisConvention_description": "Sens de l'axe vertical dans les saisies et les résultats. Le modèle et les fichiers enregistrés ne changent pas.",
+    "axisConvention_zDown": "x vers la droite, z vers le bas",
+    "axisConvention_yUp": "x vers la droite, y vers le haut",
+    "reset_settings": "Réinitialiser les paramètres",
+    "sizes": {
+      "sizes": "Tailles",
+      "supportSize": "Taille des appuis"
+    },
+    "font_size": "Taille de police",
+    "result_label_orientation": "Orientation des étiquettes de résultats",
+    "result_label_orientation_axis": "Perpendiculaires au diagramme",
+    "result_label_orientation_horizontal": "Toujours horizontales",
+    "theme": "Thème",
+    "theme_system": "Système",
+    "theme_light": "Clair",
+    "theme_dark": "Sombre",
+    "theme_toDark": "Thème sombre",
+    "theme_toLight": "Thème clair",
+    "renderer": "Moteur de rendu",
+    "renderer_classic": "Classique",
+    "renderer_plot": "Nouveau (bêta)",
+    "show_readout": "Afficher les valeurs au pointeur",
+    "result_labels": "Étiquettes des résultats",
+    "diagrams": {
+      "title": "Diagrammes des efforts internes",
+      "moment": "Moment fléchissant",
+      "tensionSide": "Côté tendu",
+      "compressionSide": "Côté comprimé",
+      "normal": "Effort normal positif",
+      "shear": "Effort tranchant positif",
+      "awayFromDashed": "Côté opposé",
+      "dashedSide": "Côté pointillé",
+      "fill": "Remplissage",
+      "fillSolid": "Plein",
+      "fillHatch": "Hachuré",
+      "fillNone": "Aucun",
+      "degrees": "Degré de chaque tronçon",
+      "dashedHint": "La ligne en pointillés le long de chaque élément repère ses fibres inférieures."
+    }
+  },
+  "sideSettings": {
+    "showDeformedShape": "Déformée",
+    "supports": "Appuis",
+    "loads": "Charges",
+    "nodeLabels": "Étiquettes des nœuds",
+    "elementLabels": "Étiquettes des éléments",
+    "more_settings": "Plus de paramètres",
+    "showReactions": "Réactions"
+  },
+  "viewer": {
+    "toggleGrid": "Afficher/masquer la grille (G)",
+    "toggleSnap": "Activer/désactiver le magnétisme (S)",
+    "toggleCrosshair": "Afficher/masquer le réticule",
+    "boxSelect": "Sélection par rectangle",
+    "centerContent": "Centrer le contenu",
+    "fitContent": "Ajuster à l'écran",
+    "holdCtrl": "Maintenez Ctrl pour ajouter à la souris",
+    "select": "Sélectionner",
+    "tools": "Outils",
+    "snapMiddle": "Milieu",
+    "snapThird": "Tiers",
+    "snapOnElement": "Sur l’élément {label}",
+    "placeFreely": "Maintenez Alt pour placer librement"
+  },
+  "dofs": {
+    "bcs": "DDL bloqués"
+  },
+  "results": {
+    "results": "Résultats",
+    "nodal_results": "Résultats nodaux",
+    "element_results": "Résultats par élément",
+    "end_forces": "Efforts aux extrémités (dans le système de coordonnées local)",
+    "exportCsv": "Exporter en CSV",
+    "exportHint": "Téléchargez les deux tableaux de résultats dans les unités affichées, prêts pour un tableur.",
+    "copied": "Résultats copiés dans le presse-papiers",
+    "copyFailed": "Impossible de copier les résultats dans le presse-papiers."
+  },
+  "materials": {
+    "addMaterial": "Ajouter un matériau",
+    "material_library": "Bibliothèque de matériaux",
+    "section_library": "Bibliothèque de sections"
+  },
+  "crossSections": {
+    "addCrossSection": "Ajouter une section",
+    "addPolygonal": "Section polygonale"
+  },
+  "dialogs": {
+    "addNode": {
+      "addNewNode": "Ajouter un nouveau nœud",
+      "coordinate_x": "Coordonnée X",
+      "coordinate_z": "Coordonnée {v}",
+      "addNode": "Ajouter un nœud"
+    },
+    "common": {
+      "cancel": "Annuler",
+      "orChooseFromLibrary": "Ou choisir dans la bibliothèque"
+    },
+    "addElement": {
+      "fromNodeId": "Nœud initial",
+      "toNodeId": "Nœud final",
+      "addElement": "Ajouter un élément",
+      "addNewElement": "Ajouter un nouvel élément",
+      "material": "Matériau",
+      "crossSection": "Section"
+    },
+    "addNodalLoad": {
+      "addNewNodalLoad": "Ajouter une nouvelle charge nodale",
+      "addNodalLoad": "Ajouter une charge nodale"
+    },
+    "addElementLoad": {
+      "addNewElementLoad": "Ajouter une nouvelle charge d'élément",
+      "addElementLoad": "Ajouter une charge d'élément"
+    },
+    "addMaterial": {
+      "addNewMaterial": "Ajouter un nouveau matériau",
+      "addMaterial": "Ajouter un matériau",
+      "E": "E - Module d'Young",
+      "G": "G - Module de cisaillement",
+      "density": "ρ - Densité",
+      "alphaT": "α - Coefficient de dilatation thermique"
+    },
+    "addCrossSection": {
+      "addNewCrossSection": "Ajouter une nouvelle section",
+      "addCrossSection": "Ajouter une section",
+      "orDefinePolygon": "Ou définir une forme polygonale"
+    },
+    "editNodalLoad": {
+      "editNodalLoad": "Modifier la charge nodale"
+    },
+    "editElementLoad": {
+      "editElementLoad": "Modifier la charge d'élément"
+    },
+    "update": {
+      "title": "Mise à jour disponible",
+      "update": "Mettre à jour",
+      "text1": "Nous déployons une mise à jour qui nécessite de réinitialiser l'application. Toute progression non enregistrée sera perdue.",
+      "text2": "Si vous souhaitez conserver votre progression actuelle, vous pouvez annuler la mise à jour."
+    },
+    "editNode": {
+      "editNode": "Modifier le nœud"
+    },
+    "changelog": {
+      "title": "Quoi de neuf ?",
+      "description": "Nouvelles fonctionnalités, améliorations et aperçu de ce que nous préparons.",
+      "contributors": "Ont contribué à cette version : {names}",
+      "comingSoon": "Bientôt disponible",
+      "tryIt": "Essayer",
+      "tried": {
+        "diagramStyles": "Les diagrammes hachurés avec le degré de chaque tronçon sont activés.",
+        "newDrawing": "Le nouveau dessin avec des diagrammes hachurés est activé."
+      }
+    },
+    "polygonSection": {
+      "title": "Nouvelle section polygonale",
+      "editTitle": "Modifier la section polygonale",
+      "preset": "Modèle",
+      "apply": "Appliquer",
+      "snapStep": "Pas de magnétisme",
+      "centerAtCentroid": "Centrer sur le centre de gravité",
+      "hint": "Faites glisser les sommets pour les déplacer, cliquez sur le milieu d'une arête pour insérer un sommet, double-cliquez sur un sommet pour le supprimer.",
+      "outline": "Contour",
+      "hole": "Évidement",
+      "addHole": "Ajouter un évidement",
+      "addVertex": "Ajouter un sommet",
+      "removeContour": "Supprimer l'évidement",
+      "properties": "Caractéristiques de la section",
+      "invalidShape": "La forme doit être un polygone simple d'aire positive : aucune arête ne doit se croiser et les évidements doivent rester à l'intérieur du contour.",
+      "labelInUse": "Libellé déjà utilisé",
+      "save": "Enregistrer",
+      "editShape": "Modifier la forme polygonale",
+      "presets": {
+        "rectangle": "Rectangle",
+        "iSection": "Profilé en I",
+        "tSection": "Profilé en T",
+        "lSection": "Cornière (L)",
+        "channel": "Profilé en U",
+        "box": "Tube rectangulaire",
+        "circle": "Cercle",
+        "pipe": "Tube circulaire"
+      },
+      "params": {
+        "b": "Largeur b",
+        "h": "Hauteur h",
+        "tw": "Âme tw",
+        "tf": "Semelle tf",
+        "t": "Épaisseur t",
+        "d": "Diamètre d",
+        "n": "Segments"
+      },
+      "vertices": "Sommets",
+      "legendOutline": "Contour",
+      "legendHole": "Évidement",
+      "legendPrincipal": "Axes principaux et ellipse d'inertie",
+      "legendCentroid": "Centre de gravité",
+      "shape": "Forme",
+      "noShape": "Aucune forme polygonale",
+      "centroidal": "central",
+      "centroidalNote": "Tous les moments quadratiques sont calculés par rapport à des axes passant par le centre de gravité ; I₁, I₂ sont les valeurs principales et α est l'angle entre l'axe y et l'axe 1.",
+      "outOfPlaneNote": "La section n'est pas symétrique par rapport au plan du portique. Un calcul 2D n'est exact que si la barre est maintenue contre le déplacement latéral (hors de l'écran) et la torsion sur toute sa longueur, par exemple par une dalle ou des contreventements rapprochés ; des appuis aux nœuds ne suffisent pas. Une barre libre se tord aussi, car les charges n'agissent pas au centre de cisaillement, et cette torsion n'est pas prise en compte dans les déformations.",
+      "outOfPlaneRestrained": "Maintenue latéralement et en torsion sur toute sa longueur : {inertia}",
+      "outOfPlaneFree": "Libre de se déplacer latéralement (torsion toujours non prise en compte) : {inertia}"
+    },
+    "mass": {
+      "edit": "Modifier la masse"
+    }
+  },
+  "tooltip": {
+    "materials": {},
+    "material": {
+      "alphaT": "Le coefficient de dilatation thermique décrit la variation de dimensions d'un objet en fonction de la température.",
+      "e": "Le module d'Young mesure la raideur en traction ou en compression lorsque la force est appliquée suivant la longueur.",
+      "g": "Le module de cisaillement mesure la résistance à la déformation sous contrainte de cisaillement et indique la rigidité du matériau face à des forces appliquées parallèlement à sa surface.",
+      "density": "La densité est une mesure de la masse contenue dans un volume donné d'une substance."
+    }
+  },
+  "footer": {
+    "reportIssue": "Signaler un problème",
+    "requestFeature": "Demander une fonctionnalité",
+    "released": "publié"
+  },
+  "sharing": {
+    "shareViaURL": "Partager le modèle via URL",
+    "instructions": "Cliquez n'importe où dans le champ pour copier le lien, puis envoyez-le à vos collaborateurs.",
+    "copyCue": "Copier le lien",
+    "openLink": "Ouvrir le lien",
+    "nativeShare": "Partager via la boîte de dialogue système",
+    "linkCopied": "Lien copié dans le presse-papiers",
+    "copyFailed": "Impossible de copier automatiquement. Veuillez utiliser vos raccourcis clavier.",
+    "shortLink": "Lien plus court",
+    "shortLinkHint": "Environ deux fois plus court. Avec une ancienne version d'EduBeam, il faut d'abord mettre l'application à jour pour l'ouvrir.",
+    "shareLayers": "Montrer ce que je vois",
+    "shareLayersHint": "Le lien s'ouvre avec les diagrammes, charges et étiquettes que vous avez activés."
+  },
+  "shortcuts": {
+    "title": "Raccourcis clavier",
+    "drawing": "Dessin",
+    "editing": "Édition",
+    "cancel": "Retour à la sélection, annuler le placement",
+    "placeFreely": "Placer librement, sans accrochage (maintenir)",
+    "grid": "Afficher ou masquer la grille",
+    "snap": "Activer ou désactiver l’accrochage à la grille",
+    "zoom": "Zoomer et dézoomer",
+    "selectAll": "Tout sélectionner",
+    "save": "Enregistrer le projet",
+    "exportImage": "Exporter une image"
+  },
+  "tour": {
+    "menu": {
+      "title": "Menu",
+      "description": "Ouvrez, enregistrez et partagez vos projets, exportez une image, chargez un exemple, ou relancez cette visite ou l'exercice de la première poutre."
+    },
+    "undoRedo": {
+      "title": "Annuler et rétablir",
+      "description": "Revenez en arrière ou en avant dans vos modifications. Ctrl+Z et Ctrl+Maj+Z font de même."
+    },
+    "tools": {
+      "title": "Outils",
+      "description": "Ajoutez des nœuds, des éléments, des appuis et des charges directement sur le dessin. Maintenez un outil ou cliquez sur son coin pour choisir le type d’appui ou de charge. Les points s’accrochent aux nœuds ainsi qu’au milieu et aux tiers d’un élément ; maintenez Alt pour placer librement. Touches : V sélection, N nœud, E élément, U appui, L charge, D cote, Échap retour à la sélection.",
+      "descriptionTouch": "Ajoutez des nœuds, des éléments, des appuis et des charges directement sur le dessin : touchez un outil, puis l’endroit voulu, et la flèche une fois terminé. Les outils d’appui et de charge ouvrent la liste des types. Les points s’accrochent aux nœuds ainsi qu’au milieu et aux tiers d’un élément. Un doigt déplace la vue, deux doigts zooment. Faites glisser un nœud pour le déplacer, maintenez une charge pour la saisir, ou maintenez ailleurs pour ouvrir le menu."
+    },
+    "viewerControls": {
+      "title": "Boutons de visualisation",
+      "description": "Les commandes d'affichage servent à centrer la structure, à l'ajuster à l'écran et à choisir les éléments à afficher."
+    },
+    "viewerSettings": {
+      "title": "Personnaliser l'affichage",
+      "description": "Choisissez ce qu'il faut afficher : effort normal, effort tranchant, moment fléchissant, déformée, ou tout à la fois."
+    },
+    "gridUnits": {
+      "title": "Grille, accrochage et unités",
+      "description": "G affiche la grille et S y accroche les nouveaux nœuds. Cliquez sur les unités pour les changer, ainsi que la langue ou le repère."
+    },
+    "bottomBar": {
+      "title": "Ajouter, supprimer et modifier des entités",
+      "description": "Le centre de contrôle où chaque aspect de votre structure peut être modifié facilement. Des nœuds aux éléments, charges, matériaux et sections : tout y est pour des modifications rapides et complètes."
+    },
+    "help": {
+      "title": "Aide",
+      "description": "Le ? explique l'onglet ouvert. Le ? à côté d'un en-tête de colonne explique cette colonne."
+    },
+    "previousButton": "Précédent",
+    "nextButton": "Suivant",
+    "finishButton": "Terminer",
+    "close": "Fermer la visite"
+  },
+  "firstBeam": {
+    "title": "Votre première poutre",
+    "step": "Étape {n} sur {total}",
+    "close": "Fermer le guide",
+    "finish": "Terminé",
+    "next": "Suivant",
+    "steps": {
+      "tool": {
+        "title": "Choisissez l'outil",
+        "body": "Dans l'onglet {elementsTab} en bas, appuyez sur le bouton {addElement} avec l'icône du curseur."
+      },
+      "draw": {
+        "title": "Dessinez la poutre",
+        "body": "Cliquez là où la poutre commence, puis là où elle finit. Les extrémités s'accrochent à la grille."
+      },
+      "supports": {
+        "title": "Ajoutez les appuis",
+        "body": "Cliquez sur l'extrémité gauche, ouvrez {defineSupports} et cochez Dx et D{v} pour un appui articulé. Cliquez ensuite sur l'extrémité droite et cochez D{v} pour un appui simple."
+      },
+      "load": {
+        "title": "Chargez-la",
+        "body": "Cliquez sur la poutre, choisissez {addLoad}, saisissez une valeur dans f{v} et validez."
+      },
+      "display": {
+        "title": "Choisissez l'affichage",
+        "body": "La roue dentée en haut à droite ouvre les options d'affichage : efforts internes, déformée, réactions et plus. Ouvrez-la maintenant."
+      },
+      "fit": {
+        "title": "Ajustez à l'écran",
+        "body": "Les boutons en haut à droite ajustent le modèle à l'écran ou le centrent. Appuyez maintenant sur ajuster à l'écran, et à chaque fois que le dessin sort de la vue."
+      },
+      "results": {
+        "title": "Lisez les résultats",
+        "body": "Le moment fléchissant et la déformée sont tracés sur la poutre et se mettent à jour à chaque modification. Tous les nœuds, éléments et charges figurent aussi dans les tableaux en bas, où vous pouvez saisir des valeurs exactes. {undo} rétablit votre modèle précédent."
+      }
+    }
+  },
+  "welcome": {
+    "title": "Bienvenue dans <span class=\"edubeam\">EduBeam</span> ! 🚀",
+    "description": "Modélisez poutres, portiques et treillis et voyez leurs efforts internes pendant que vous dessinez.",
+    "start": "Comment voulez-vous commencer ?",
+    "showAround": "Faire le tour",
+    "showAroundHint": "Un aperçu rapide de la vue, des options d'affichage et de la barre du bas.",
+    "drawFirstBeam": "Dessiner votre première poutre",
+    "drawFirstBeamHint": "Un court guide : dessinez une poutre, ajoutez des appuis et chargez-la.",
+    "openExample": "Ouvrir un exemple",
+    "openExampleHint": "Partez d'un modèle prêt à l'emploi et modifiez-le.",
+    "skip": "Passer pour l'instant"
+  },
+  "confirmation": {
+    "clearMesh": {
+      "message": "Voulez-vous vraiment effacer la structure ? Ctrl+Z la rétablit, et elle reste dans Structures récentes.",
+      "title": "Effacer la structure ?",
+      "materials": "Supprimer les matériaux",
+      "crossSections": "Supprimer les sections"
+    },
+    "resetSettings": {
+      "title": "Réinitialiser les paramètres ?",
+      "message": "Voulez-vous vraiment réinitialiser tous les paramètres par défaut ? Cette action est irréversible."
+    },
+    "splitElementAndPlaceNode": {
+      "title": "Confirmation du placement du nœud",
+      "message": "<p>Vous êtes en train de placer un nœud sur la poutre {label}.</p><p class=\"mt-3\">Souhaitez-vous scinder l'élément et connecter le nœud, ou placer un nœud non connecté sur la structure ?</p>",
+      "split": "Connecter à la structure"
+    },
+    "placeIndividualNode": "Placer un nœud isolé"
+  },
+  "selection": {
+    "node": "Nœud",
+    "element": "Élément",
+    "dimension": "Ligne de cote",
+    "nodal-load": "Charge nodale",
+    "element-load": "Charge d'élément",
+    "prescribedbc-load": "Déplacement imposé",
+    "nodal-mass": "Masse nodale",
+    "element-mass": "Masse d'élément"
+  },
+  "validators": {
+    "enterValue": "Saisissez une valeur",
+    "invalidNumber": "Nombre invalide",
+    "positiveNumber": "Saisissez un nombre supérieur à zéro",
+    "between": "Saisissez une valeur entre {min} et {max}",
+    "sameNodes": "Un élément doit relier deux nœuds différents",
+    "materialInUse": "Le matériau est utilisé par l'élément {elements}. Réaffectez-le avant de supprimer le matériau. | Le matériau est utilisé par les éléments suivants : {elements}. Réaffectez-les avant de le supprimer.",
+    "crossSectionInUse": "La section est utilisée par l'élément {elements}. Réaffectez-le avant de supprimer la section. | La section est utilisée par les éléments suivants : {elements}. Réaffectez-les avant de la supprimer."
+  },
+  "solveDiagnostics": {
+    "summaryErrors": "Erreurs dans le modèle : {errors}",
+    "summaryWarnings": "Avertissements dans le modèle : {warnings}",
+    "summaryIncomplete": "{count} parties de la structure ont besoin d'appuis.",
+    "incompleteChip": "Appuis manquants",
+    "hideMotion": "Masquer le mouvement",
+    "showMotion": "Afficher le mouvement",
+    "dismissWarnings": "Masquer ces avertissements",
+    "collapseErrors": "Réduire ce message",
+    "showDetails": "Afficher les détails",
+    "blockedTitle": "Impossible de résoudre le modèle",
+    "blockedDescription": "Corrigez les erreurs listées avant de résoudre le modèle.",
+    "warningsTitle": "Avertissements du modèle",
+    "warningsDescription": "Le modèle a été résolu, mais les avertissements suivants ont été détectés.",
+    "incompleteTitle": "Pas encore prêt pour le calcul",
+    "incompleteDescription": "Les résultats apparaissent dès que la structure est maintenue. Le contour en pointillés montre comment elle peut encore bouger.",
+    "errors": "Erreurs",
+    "warnings": "Avertissements",
+    "incomplete": "Reste à faire",
+    "issues": {
+      "elementNodeCount": "L'élément {element} doit référencer exactement 2 nœuds.",
+      "elementSameNode": "L'élément {element} référence le même nœud à ses deux extrémités.",
+      "elementZeroLength": "L'élément {element} a une longueur nulle : les nœuds {start} et {end} sont au même point.",
+      "elementMissingNode": "L'élément {element} référence le nœud inexistant {node}.",
+      "elementMissingMaterial": "L'élément {element} référence le matériau inexistant {material}.",
+      "elementMissingCrossSection": "L'élément {element} référence la section inexistante {crossSection}.",
+      "materialNotPositive": "Matériau {material} : {property} doit être strictement positif.",
+      "crossSectionNotPositive": "Section {crossSection} : {property} doit être strictement positif.",
+      "nodalLoadMissingNode": "La charge nodale n° {index} référence le nœud inexistant {node}.",
+      "nodalLoadInvalid": "La charge nodale n° {index} contient des valeurs invalides.",
+      "prescribedMissingNode": "Le déplacement imposé n° {index} référence le nœud inexistant {node}.",
+      "prescribedInvalid": "Le déplacement imposé n° {index} contient des valeurs invalides.",
+      "elementLoadMissingElement": "La charge d'élément n° {index} référence l'élément inexistant {element}.",
+      "supportedNodeNotConnected": "Le nœud {node} possède un appui mais aucun élément n'y est relié : l'appui ne reprend donc rien.",
+      "nodeNotConnected": "Le nœud {node} n'est relié à aucun élément et est ignoré par le solveur.",
+      "insufficientSupports": "Le modèle doit comporter au moins 3 DDL bloqués pour être stable en analyse 2D.",
+      "needsSupports": "La structure a besoin d'appuis pour pouvoir être calculée.",
+      "partUnsupported": "Une partie séparée de la structure (nœuds {nodes}) a moins de 3 DDL bloqués et peut se déplacer librement.",
+      "partNeedsSupports": "La partie avec les nœuds {nodes} a besoin d'appuis.",
+      "mechanism": "La structure a suffisamment d'appuis, mais ils ne la maintiennent pas : elle peut encore {motion}. Des appuis tous parallèles, ou dont les lignes d'action concourent en un même point, laissent la structure libre de se déplacer.",
+      "mechanismShort": "Les appuis ne maintiennent pas la structure : elle peut encore {motion}.",
+      "partMechanism": "Une partie séparée de la structure (nœuds {nodes}) a suffisamment d'appuis, mais ils ne la maintiennent pas : elle peut encore {motion}. Des appuis tous parallèles, ou dont les lignes d'action concourent en un même point, laissent la structure libre de se déplacer.",
+      "partMechanismShort": "La partie avec les nœuds {nodes} n'est pas maintenue : elle peut encore {motion}.",
+      "hingeMechanism": "Les appuis maintiennent la structure, mais c'est encore un mécanisme : ses barres peuvent tourner autour des articulations du nœud {nodes}. Supprimez une articulation ou ajoutez une barre ou un appui qui empêche le mouvement. | Les appuis maintiennent la structure, mais c'est encore un mécanisme : ses barres peuvent tourner autour des articulations des nœuds {nodes}. Supprimez une articulation ou ajoutez une barre ou un appui qui empêche le mouvement.",
+      "hingeMechanismShort": "Les articulations du nœud {nodes} laissent la structure bouger. | Les articulations des nœuds {nodes} laissent la structure bouger.",
+      "motion": {
+        "horizontal": "glisser horizontalement",
+        "vertical": "se déplacer verticalement",
+        "rotation": "tourner librement",
+        "mixed": "se déplacer comme un corps rigide"
+      },
+      "unstable": "La structure est instable. Déplacement pratiquement sans résistance : {dofs}. Ajoutez un appui ou un élément, supprimez une rotule d'extrémité ou vérifiez la rigidité de la section.",
+      "unstableShort": "La structure est instable : elle bouge presque sans résistance.",
+      "unstableDof": {
+        "dx": "nœud {node} horizontalement (Dx)",
+        "dz": "nœud {node} verticalement (D{v})",
+        "ry": "nœud {node} en rotation (R{r})",
+        "other": "nœud {node} selon le DDL {dof}"
+      },
+      "unstableMore": "{list} et {count} de plus",
+      "singularMatrix": "La structure est un mécanisme : la matrice de rigidité est singulière. Vérifiez que chaque partie est maintenue par au moins 3 liaisons et que les rotules d'extrémité ne laissent aucune barre libre de tourner.",
+      "singularMatrixShort": "La structure est un mécanisme : elle peut bouger sans résistance.",
+      "solverFailed": "Échec du solveur dû à une incohérence interne du modèle. Veuillez vérifier les références et les charges du modèle."
+    }
+  },
+  "loadType": {
+    "loadType": "Type de charge",
+    "concentrated": "Charge ponctuelle",
+    "trapezoidal": "Charge trapézoïdale",
+    "udl": "Charge uniformément répartie",
+    "temperature": "Charge thermique"
+  },
+  "dimensioning": {
+    "add_dimension": "Ajouter une cote",
+    "add_along_element": "Coter l'élément {label}"
+  },
+  "warnings": {
+    "noMaterialsDefined": "Aucun matériau défini.",
+    "noCrossSectionsDefined": "Aucune section définie.",
+    "importFailed": "Impossible d'importer le fichier. Veuillez vérifier le format du fichier.",
+    "sessionLoadCasesSkipped": "Cette session EduBeam contient plusieurs cas de charge, mais un seul peut être ouvert. Ouvert : {loaded}. Non ouverts : {skipped}.",
+    "prescribedDisplacementExists": "Un déplacement imposé existe déjà pour ce nœud. Veuillez d'abord le supprimer.",
+    "addMaterialFirst": "Veuillez d'abord ajouter un matériau.",
+    "addCrossSectionFirst": "Veuillez d'abord ajouter une section.",
+    "selectMaterialAndCrossSection": "Veuillez sélectionner un matériau et une section.",
+    "labelInUse": "Le libellé {label} est déjà utilisé.",
+    "noMaterialOrCrossSection": "L'élément ne spécifie pas de matériau ou de section.",
+    "elementMissing": "L'élément {label} n'existe plus.",
+    "nodeMissing": "Le nœud {label} n'existe plus."
+  },
+  "help": {
+    "aria": "Afficher l'aide",
+    "readMore": "En savoir plus dans la documentation",
+    "troubleshooting": "Dépannage",
+    "nodes": {
+      "title": "Nœuds",
+      "body": "Les nœuds sont les points qui tiennent la structure. Coordonnées, appuis, rotules et charges appliquées se définissent nœud par nœud."
+    },
+    "supports": {
+      "title": "Appuis",
+      "body": "Cochez un degré de liberté pour le bloquer : Dx et D{v} bloquent la translation, R{r} la rotation. Une structure exige au moins trois blocages indépendants."
+    },
+    "elements": {
+      "title": "Éléments",
+      "body": "Un élément relie deux nœuds et porte un matériau et une section. Libérer une extrémité transforme la poutre en barre articulée ou de treillis."
+    },
+    "loads": {
+      "title": "Charges",
+      "body": "Les charges agissent sur les nœuds ou le long des éléments. Les valeurs positives suivent les axes globaux, z étant dirigé vers le bas.",
+      "bodyYUp": "Les charges agissent sur les nœuds ou le long des éléments. Les valeurs positives suivent les axes globaux, y étant dirigé vers le haut."
+    },
+    "nodalLoads": {
+      "title": "Charges nodales",
+      "body": "Une charge nodale applique une force ou un moment directement au nœud. Les déplacements imposés permettent plutôt de simuler un tassement d'appui."
+    },
+    "elementLoads": {
+      "title": "Charges d'élément",
+      "body": "Elles agissent le long de la barre : uniforme, trapézoïdale, concentrée ou thermique. Elles peuvent être données en axes globaux ou locaux."
+    },
+    "materials": {
+      "title": "Matériaux",
+      "body": "Un matériau porte le module de Young, le module de cisaillement, la masse volumique et la dilatation thermique. Un calcul statique utilise E, G pour la déformation due à l'effort tranchant et α pour les charges thermiques ; la masse volumique n'y intervient pas."
+    },
+    "crossSections": {
+      "title": "Sections",
+      "body": "La section fournit l'aire et le moment quadratique utilisés pour la rigidité. Choisissez-en une dans la bibliothèque ou dessinez votre polygone."
+    },
+    "hinges": {
+      "title": "Rotules d'extrémité",
+      "body": "La case libère le moment fléchissant à cette extrémité. Cochez les deux extrémités pour une barre de treillis, une seule pour une rotule dans un portique."
+    },
+    "signConvention": {
+      "title": "Convention de signes",
+      "body": "L'axe global z pointe vers le bas : un Fz ou fz positif agit vers le bas et My est positif dans le sens antihoraire. Les charges en repère local suivent l'élément.",
+      "bodyYUp": "L'axe global y pointe vers le haut : un Fy ou fy positif agit vers le haut et Mz est positif dans le sens antihoraire. Les charges en repère local suivent l'élément."
+    },
+    "results": {
+      "title": "Résultats",
+      "body": "Une fois le modèle résolu, vous obtenez effort normal, effort tranchant, moment fléchissant, déformée et réactions, en diagrammes et en tableaux."
+    },
+    "diagrams": {
+      "title": "Tracés des résultats",
+      "body": "Ces cases tracent l'effort normal, l'effort tranchant, le moment fléchissant, la déformée et les réactions sur le modèle. N est positif en traction, M{r} lorsque la fibre inférieure est tendue."
+    },
+    "endForces": {
+      "title": "Efforts aux extrémités",
+      "body": "X12, Z12 et M12 agissent au nœud initial, X21, Z21 et M21 au nœud final, toujours dans le repère local de l'élément, orienté du nœud initial vers le nœud final."
+    },
+    "settings": {
+      "title": "Unités et réglages",
+      "body": "Langue, unités, échelle de l'affichage, couleurs et raccourcis sont ici. Les unités ne font que convertir les valeurs, elles ne modifient pas le modèle."
+    },
+    "sharing": {
+      "title": "Enregistrer et partager",
+      "body": "Enregistrez le modèle dans un fichier, copiez un lien contenant toute la structure, ou intégrez une vue en lecture seule dans votre page."
+    }
+  },
+  "exportImage": {
+    "title": "Exporter une image",
+    "transparentBackground": "Fond transparent",
+    "download": "Télécharger en PNG",
+    "downloadSvg": "Télécharger en SVG",
+    "copyToClipboard": "Copier dans le presse-papiers",
+    "copied": "Image copiée dans le presse-papiers",
+    "exported": "Image exportée",
+    "failed": "Impossible de générer l'image.",
+    "previewAlt": "Aperçu de l'image exportée",
+    "instructions": "Le dessin est remis en page pour la taille choisie, de sorte que les traits et les étiquettes gardent leur épaisseur réelle. Une même taille cadre toujours la structure de la même façon — pratique pour exporter M, N et V côte à côte.",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "lockAspect": "Conserver les proportions",
+    "fitPreview": "Ajuster",
+    "actualSize": "Taille réelle",
+    "preview": "Aperçu",
+    "fitAll": "Tout afficher",
+    "window": "Fenêtre…",
+    "pickWindowHint": "Tracez un rectangle sur le dessin à exporter",
+    "dragEdge": "Faites glisser pour étendre ou rogner ce côté",
+    "scale": "Échelle",
+    "scaleCaption": "1 m du modèle correspond à {cm} cm sur papier (96 DPI). Faites défiler sur l'aperçu pour zoomer.",
+    "doesNotFit": "Tout ne tient pas à cette taille : les diagrammes, charges et étiquettes dépassent le bord d'environ {px} px. Réduisez les diagrammes (actuellement {diagrams} px) ou agrandissez le canevas.",
+    "shrinkDiagrams": "Réduire les diagrammes",
+    "enlargeCanvas": "Agrandir le canevas",
+    "diagramHeight": "Hauteur des diagrammes",
+    "shrinkNotEnough": "Réduire les diagrammes ne suffit pas ici — les charges et les étiquettes à elles seules demandent plus de place. Agrandissez plutôt le canevas."
+  },
+  "examples": {
+    "title": "Exemples",
+    "instructions": "Ouvrez un modèle prêt à l'emploi pour l'explorer. Il remplace le modèle actuel, et Ctrl+Z restaure le vôtre.",
+    "moreInDocs": "Plus d'exemples et d'exercices",
+    "items": {
+      "welcome": {
+        "title": "Poutre hyperstatique",
+        "blurb": "Poutre hyperstatique de 3 m, encastrée et sur appui simple, sous une charge uniformément répartie de 10 kN/m."
+      },
+      "cantilever": {
+        "title": "Console",
+        "blurb": "Console de 4 m reprenant une charge nodale de 18 kN vers le bas, mettant en évidence la courbure et la flèche en bout."
+      },
+      "pratt": {
+        "title": "Treillis Warren",
+        "blurb": "Treillis Warren simple avec des charges nodales de 8 kN, montrant la répartition des efforts normaux et les déplacements."
+      },
+      "continuous": {
+        "title": "Poutre continue à trois travées",
+        "blurb": "Travées de 5+6+5 m avec charge répartie + ponctuelle + répartie pour comparer la courbure et les rotations sur appuis."
+      },
+      "portal": {
+        "title": "Portique sous chargement",
+        "blurb": "Traverse de 8 m sur poteaux de 6 m sous charge répartie de toiture et charges latérales + verticales aux angles, pour vérifier le déplacement latéral et la flexion."
+      },
+      "temperature": {
+        "title": "Charge thermique",
+        "blurb": "Poutre sur appuis simples de 8 m soumise à une charge thermique uniforme et non uniforme."
+      },
+      "massOnCantilever": {
+        "title": "Masse sur une console",
+        "blurb": "Une masse de 500 kg au bout d'une console légère de 3 m : un mode transversal à vérifier à la main, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Portique à deux niveaux",
+        "blurb": "Planchers rigides de 4 t sur des poteaux souples : au 1er mode les étages oscillent ensemble, au 2e en opposition."
+      },
+      "beamOwnMass": {
+        "title": "Poutre avec sa masse propre",
+        "blurb": "Poutre simplement appuyée de 6 m de 50 kg/m : ses modes sont des demi-sinusoïdes, (nπ/L)²√(EI/μ)."
+      }
+    }
+  },
+  "recentStructures": {
+    "title": "Structures récentes",
+    "instructions": "Les {count} dernières structures effacées ou remplacées sont conservées dans ce navigateur. En restaurer une remplace la structure actuelle, et Ctrl+Z la rétablit.",
+    "empty": "Rien pour l’instant. Lorsque vous effacez une structure ou en ouvrez une autre par-dessus, elle est conservée ici.",
+    "restore": "Restaurer",
+    "remove": "Retirer",
+    "counts": "Nœuds : {nodes} · Éléments : {elements}",
+    "linkNotice": "Structure partagée ouverte. La précédente est conservée dans Structures récentes.",
+    "show": "Afficher",
+    "reasons": {
+      "clear": "Effacée",
+      "link": "Remplacée par un lien partagé",
+      "file": "Remplacée par un fichier ouvert",
+      "example": "Remplacée par un exemple",
+      "firstBeam": "Remplacée par la tâche « première poutre »",
+      "restore": "Remplacée par une structure restaurée"
+    }
+  },
+  "library": {
+    "name": {
+      "steel": "Acier",
+      "steelHss": "Acier HSS",
+      "stainlessSteel": "Acier inoxydable",
+      "aluminum": "Aluminium",
+      "concrete": "Béton",
+      "timber": "Bois",
+      "castIron": "Fonte",
+      "copper": "Cuivre",
+      "brass": "Laiton",
+      "bronze": "Bronze",
+      "titanium": "Titane",
+      "glass": "Verre",
+      "polycarbonate": "Polycarbonate",
+      "rect": "Rectangle",
+      "square": "Carré",
+      "circular": "Circulaire"
+    },
+    "qualifier": {
+      "gray": "grise",
+      "lightweight": "léger",
+      "sodaLime": "sodocalcique",
+      "quasiIsotropic": "quasi-isotrope",
+      "rigid": "rigide",
+      "acrylic": "acrylique",
+      "approx": "approx."
+    }
+  },
+  "report": {
+    "column": "En colonne",
+    "row": "En ligne",
+    "no_results": "Affiché une fois la structure calculée",
+    "guides": "Lignes de repère",
+    "print": "Imprimer",
+    "paper": "Papier",
+    "portrait": "Portrait",
+    "landscape": "Paysage"
+  },
+  "languageOffer": {
+    "message": "EduBeam est disponible en français.",
+    "switch": "Passer au français",
+    "dismiss": "Non merci"
+  },
+  "analysis": {
+    "title": "Analyse",
+    "static": "Statique linéaire",
+    "modal": "Modale",
+    "mode": "Mode",
+    "modeOf": "Mode {n} sur {count}",
+    "previousMode": "Mode précédent",
+    "nextMode": "Mode suivant",
+    "play": "Lire",
+    "pause": "Pause",
+    "noMass": "Placez une masse sur un nœud ou le long d'un élément pour voir comment la structure vibre.",
+    "modeShape": "Déformée modale",
+    "masses": "Masses",
+    "noModes": "Les masses sont là où rien ne peut bouger : placez-en une là où la structure peut vibrer.",
+    "shapeNote": "Mode {n} aux nœuds, mis à l'échelle pour que le plus grand déplacement vaille 1 ; les rotations dans le même rapport.",
+    "modes": "Modes"
+  },
+  "aiAssistant": {
+    "title": "AI Assistant",
+    "subtitle": "Explain the current model results and answer beginner questions",
+    "disclaimer": "AI answers are for reference only. Check the design against the applicable code yourself.",
+    "explain": "Explain results",
+    "beginner": "Ask a beginner question",
+    "check": "Check model issues",
+    "placeholder": "Ask a question, e.g. Why is the bending moment largest at midspan?",
+    "send": "Send",
+    "clear": "Clear chat",
+    "thinking": "Analysing the model…",
+    "error": "Request failed",
+    "welcome": "Hi! I can explain the results of the current structure or clarify concepts such as beams, supports and loads. Try one of the questions above."
+  }
+}

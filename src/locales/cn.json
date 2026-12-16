@@ -1,0 +1,895 @@
+{
+  "tabView": {
+    "viewer": "视图",
+    "settings": "设置",
+    "results": "结果",
+    "report": "报告",
+    "ai": "AI 助手"
+  },
+  "common": {
+    "label": "标签",
+    "node": "节点",
+    "element": "单元",
+    "crossSection": "截面",
+    "material": "材料",
+    "settings": "设置",
+    "actions": "操作",
+    "coords": "坐标",
+    "type": "类型",
+    "nodes": "节点",
+    "endHinges": "端部铰接",
+    "massMatrix": "质量矩阵",
+    "target": "作用位置",
+    "components": "分量",
+    "loadCase": "荷载工况",
+    "loads": "荷载",
+    "clearMesh": "清空结构",
+    "shareModel": "分享模型",
+    "documentation": "文档",
+    "addUsingDialog": "通过对话框添加",
+    "addUsingMouse": "通过鼠标添加",
+    "edit": "编辑",
+    "copy": "复制",
+    "delete": "删除",
+    "stiffnessMatrix": "刚度矩阵",
+    "normalForce": "轴力",
+    "shearForce": "剪力",
+    "bendingMoment": "弯矩",
+    "deformedShape": "变形图",
+    "reactions": "支反力",
+    "elements": "单元",
+    "confirm": "确认",
+    "saveProject": "保存项目",
+    "openProject": "打开项目",
+    "lcs": "局部坐标系",
+    "paste": "粘贴",
+    "addNew": "新增",
+    "whatisnew": "更新内容",
+    "reverse_orientation": "翻转标注",
+    "undo": "撤销",
+    "redo": "重做",
+    "ok": "确定",
+    "close": "关闭"
+  },
+  "nodes": {
+    "addNode": "添加节点",
+    "editNode": "编辑节点",
+    "defineSupports": "节点支座",
+    "lcsAngle": "节点局部坐标系角度",
+    "equilibrium": "节点平衡",
+    "equilibriumOf": "节点 {label} 的平衡",
+    "equilibriumSymbols": "符号",
+    "equilibriumValues": "数值"
+  },
+  "supports": {
+    "free": "自由",
+    "pin": "固定铰支座",
+    "roller": "滑动铰支座",
+    "verticalRoller": "竖向滑动铰支座",
+    "slider": "滑动固定端",
+    "verticalSlider": "竖向滑动固定端",
+    "rotation": "仅约束转动",
+    "fixed": "固定端",
+    "custom": "自定义"
+  },
+  "elements": {
+    "addElement": "添加单元",
+    "editElement": "编辑单元",
+    "swapNodeOrder": "交换节点顺序",
+    "hingeStart": "起点铰接",
+    "hingeEnd": "终点铰接",
+    "hinge": "铰接",
+    "from": "起点",
+    "to": "终点",
+    "splitInHalf": "从中点等分"
+  },
+  "loads": {
+    "addNodalLoad": "添加节点荷载",
+    "addElementLoad": "添加单元荷载",
+    "addLoad": "添加荷载",
+    "nodalLoad": "节点荷载",
+    "elementLoad": "单元荷载",
+    "prescribedDisplacement": "位移约束",
+    "addPrescribedDisplacement": "施加位移约束",
+    "UDL": "UDL",
+    "forceMoment": "力/力矩",
+    "moment": "力矩",
+    "editLoad": "编辑荷载",
+    "loadPositionOnBeam": "距起始节点的荷载位置",
+    "temperatureAxial": "ΔT<sub>b</sub>-ΔT<sub>t</sub> ... 下缘与上缘纤维温差",
+    "temperatureBending": "ΔT<sub>c</sub> ... 轴向温度变化",
+    "temperatureDeltaTbt": "ΔT<sub>b</sub>-ΔT<sub>t</sub>",
+    "temperatureDeltaTs": "ΔT<sub>c</sub>",
+    "temperatureDeltaTsNoHTML": "ΔTc",
+    "temperatureDeltaTbtNoHTML": "ΔTb-ΔTt",
+    "globalAxes": "整体坐标轴",
+    "nodeAxes": "节点坐标轴",
+    "alongSupportAxes": "沿支座自身的坐标轴。",
+    "nodalMass": "节点质量",
+    "elementMass": "单元质量",
+    "addNodalMass": "添加节点质量",
+    "addElementMass": "添加单元质量",
+    "mass": "质量"
+  },
+  "tabs": {
+    "nodes": "节点",
+    "elements": "单元",
+    "loads": "荷载",
+    "materials": "材料",
+    "crossSections": "截面",
+    "results": "结果"
+  },
+  "crossSection": {
+    "area": "面积",
+    "h": "高度",
+    "iy": "Iy",
+    "k": "剪切系数",
+    "iz": "Iz",
+    "b": "宽度",
+    "centroid": "形心",
+    "alpha": "主轴角",
+    "radiusOfGyration": "回转半径",
+    "polygonal": "多边形截面",
+    "derivedFromShape": "由多边形形状计算得出——修改形状即可更改"
+  },
+  "material": {
+    "e": "E",
+    "g": "G",
+    "density": "密度",
+    "alphaT": "α_T"
+  },
+  "settings": {
+    "results_scale": "结果缩放",
+    "grid_snap_step": "网格吸附步长",
+    "snap_to_grid": "吸附到网格",
+    "show_crosshair": "显示十字准线",
+    "model_checks": "模型检查",
+    "show_mechanisms": "显示不稳定结构可能的运动",
+    "animate_mechanisms": "以动画显示运动",
+    "number_format": "数字格式",
+    "number_format_description": "结果数值的书写方式；小数分隔符跟随语言。",
+    "number_format_auto": "自动",
+    "number_format_scientific": "科学计数 (1.5 · 10⁴)",
+    "number_format_engineering": "工程计数 (15 · 10³)",
+    "language": "语言",
+    "language_and_locale": "语言与区域",
+    "show_normal_force": "显示轴力",
+    "show_shear_force": "显示剪力",
+    "show_bending_moment": "显示弯矩",
+    "show_deformed_shape": "显示变形图",
+    "show_loads": "显示荷载",
+    "units": {
+      "units": "单位",
+      "length": "长度",
+      "mass": "质量",
+      "force": "力",
+      "moment": "弯矩",
+      "pressure": "应力",
+      "area": "面积",
+      "areaM2": "截面二次矩",
+      "system": "单位制",
+      "systemSI": "国际单位制（公制）",
+      "systemUS": "美制（英制）",
+      "systemCustom": "自定义",
+      "temperature": "温度",
+      "sectionLength": "截面尺寸",
+      "displacement": "位移"
+    },
+    "grid": "网格",
+    "show_grid": "显示网格",
+    "mouse": {
+      "mouse": "鼠标",
+      "pan_button": "平移方式",
+      "wheel": "滚轮",
+      "right_button": "右键",
+      "all": "滚轮或右键"
+    },
+    "colors": {
+      "colors": "颜色"
+    },
+    "results": {
+      "results": "结果"
+    },
+    "viewer_settings": "视图设置",
+    "controls_and_shortcuts": "控制与快捷键",
+    "language_and_locale_subtitle": "语言、本地化与单位设置",
+    "viewer_settings_subtitle": "缩放、颜色、网格等",
+    "controls_and_shortcuts_subtitle": "键盘与鼠标设置",
+    "viewer_preview": "视图预览",
+    "language_description": "选择界面显示语言。",
+    "units_description": "选择常用计量单位。",
+    "axisConvention": "坐标系",
+    "axisConvention_description": "输入和结果中竖轴的指向。模型和已保存的文件不受影响。",
+    "axisConvention_zDown": "x 向右，z 向下",
+    "axisConvention_yUp": "x 向右，y 向上",
+    "reset_settings": "重置设置",
+    "sizes": {
+      "sizes": "尺寸",
+      "supportSize": "支座大小"
+    },
+    "font_size": "字号",
+    "result_label_orientation": "结果标签方向",
+    "result_label_orientation_axis": "垂直于图表",
+    "result_label_orientation_horizontal": "始终水平",
+    "theme": "主题",
+    "theme_system": "跟随系统",
+    "theme_light": "浅色",
+    "theme_dark": "深色",
+    "theme_toDark": "深色主题",
+    "theme_toLight": "浅色主题",
+    "renderer": "渲染器",
+    "renderer_classic": "经典",
+    "renderer_plot": "新版（测试版）",
+    "show_readout": "在指针处显示数值",
+    "result_labels": "结果标签",
+    "diagrams": {
+      "title": "内力图",
+      "moment": "弯矩",
+      "tensionSide": "受拉侧",
+      "compressionSide": "受压侧",
+      "normal": "正轴力",
+      "shear": "正剪力",
+      "awayFromDashed": "对侧",
+      "dashedSide": "虚线侧",
+      "fill": "填充",
+      "fillSolid": "实心",
+      "fillHatch": "阴影线",
+      "fillNone": "无",
+      "degrees": "各段次数",
+      "dashedHint": "沿每个单元的虚线标示其下缘纤维。"
+    }
+  },
+  "sideSettings": {
+    "showDeformedShape": "变形图",
+    "supports": "支座",
+    "loads": "荷载",
+    "nodeLabels": "节点标签",
+    "elementLabels": "单元标签",
+    "more_settings": "更多设置",
+    "showReactions": "支反力"
+  },
+  "viewer": {
+    "toggleGrid": "切换网格 (G)",
+    "toggleSnap": "切换网格吸附 (S)",
+    "toggleCrosshair": "切换十字准线",
+    "boxSelect": "框选",
+    "centerContent": "内容居中",
+    "fitContent": "适配屏幕",
+    "holdCtrl": "按住 Ctrl 可用鼠标添加",
+    "select": "选择",
+    "tools": "工具",
+    "snapMiddle": "中点",
+    "snapThird": "三分点",
+    "snapOnElement": "在单元 {label} 上",
+    "placeFreely": "按住 Alt 自由放置"
+  },
+  "dofs": {
+    "bcs": "受约束自由度"
+  },
+  "results": {
+    "results": "结果",
+    "nodal_results": "节点结果",
+    "element_results": "单元结果",
+    "end_forces": "单元端力（局部坐标系）",
+    "exportCsv": "导出 CSV",
+    "exportHint": "按当前显示的单位下载两个结果表格，可直接用于电子表格。",
+    "copied": "结果已复制到剪贴板",
+    "copyFailed": "无法将结果复制到剪贴板。"
+  },
+  "materials": {
+    "addMaterial": "添加材料",
+    "material_library": "材料库",
+    "section_library": "截面库"
+  },
+  "crossSections": {
+    "addCrossSection": "添加截面",
+    "addPolygonal": "多边形截面"
+  },
+  "dialogs": {
+    "addNode": {
+      "addNewNode": "添加新节点",
+      "coordinate_x": "X 坐标",
+      "coordinate_z": "{v} 坐标",
+      "addNode": "添加节点"
+    },
+    "common": {
+      "cancel": "取消",
+      "orChooseFromLibrary": "或从库中选择"
+    },
+    "addElement": {
+      "fromNodeId": "起始节点",
+      "toNodeId": "终止节点",
+      "addElement": "添加单元",
+      "addNewElement": "添加新单元",
+      "material": "材料",
+      "crossSection": "截面"
+    },
+    "addNodalLoad": {
+      "addNewNodalLoad": "添加新节点荷载",
+      "addNodalLoad": "添加节点荷载"
+    },
+    "addElementLoad": {
+      "addNewElementLoad": "添加新单元荷载",
+      "addElementLoad": "添加单元荷载"
+    },
+    "addMaterial": {
+      "addNewMaterial": "添加新材料",
+      "addMaterial": "添加材料",
+      "E": "E - 杨氏模量",
+      "G": "G - 剪切模量",
+      "density": "ρ - 密度",
+      "alphaT": "α - 线膨胀系数"
+    },
+    "addCrossSection": {
+      "addNewCrossSection": "添加新截面",
+      "addCrossSection": "添加截面",
+      "orDefinePolygon": "或定义多边形形状"
+    },
+    "editNodalLoad": {
+      "editNodalLoad": "编辑节点荷载"
+    },
+    "editElementLoad": {
+      "editElementLoad": "编辑单元荷载"
+    },
+    "update": {
+      "title": "有可用更新",
+      "update": "更新",
+      "text1": "我们正在发布一项需要重置应用的更新。这意味着当前进度将会丢失。",
+      "text2": "如果你希望保留当前进度，可以取消本次更新。"
+    },
+    "editNode": {
+      "editNode": "编辑节点"
+    },
+    "changelog": {
+      "title": "更新内容",
+      "description": "新功能、改进以及我们正在开发内容的预览。",
+      "contributors": "参与此版本的贡献者：{names}",
+      "comingSoon": "即将推出",
+      "tryIt": "试一试",
+      "tried": {
+        "diagramStyles": "已开启带有各段多项式次数的阴影内力图。",
+        "newDrawing": "已开启带阴影内力图的新版绘图。"
+      }
+    },
+    "polygonSection": {
+      "title": "新建多边形截面",
+      "editTitle": "编辑多边形截面",
+      "preset": "预设",
+      "apply": "应用",
+      "snapStep": "吸附步长",
+      "centerAtCentroid": "以形心居中",
+      "hint": "拖动顶点可移动它，点击边的中点可插入顶点，双击顶点可删除它。",
+      "outline": "外轮廓",
+      "hole": "孔洞",
+      "addHole": "添加孔洞",
+      "addVertex": "添加顶点",
+      "removeContour": "删除孔洞",
+      "properties": "截面特性",
+      "invalidShape": "形状必须是面积为正的简单多边形：边不得相交，孔洞必须位于外轮廓内部。",
+      "labelInUse": "标签已被使用",
+      "save": "保存",
+      "editShape": "编辑多边形形状",
+      "presets": {
+        "rectangle": "矩形",
+        "iSection": "工字形",
+        "tSection": "T 形",
+        "lSection": "L 形（角钢）",
+        "channel": "槽形 (U)",
+        "box": "矩形空心",
+        "circle": "圆形",
+        "pipe": "圆形空心"
+      },
+      "params": {
+        "b": "宽度 b",
+        "h": "高度 h",
+        "tw": "腹板 tw",
+        "tf": "翼缘 tf",
+        "t": "厚度 t",
+        "d": "直径 d",
+        "n": "分段数"
+      },
+      "vertices": "顶点",
+      "legendOutline": "外轮廓",
+      "legendHole": "孔洞",
+      "legendPrincipal": "主轴与惯性椭圆",
+      "legendCentroid": "形心",
+      "shape": "形状",
+      "noShape": "无多边形形状",
+      "centroidal": "形心轴",
+      "centroidalNote": "所有截面二次矩均对通过形心的轴计算；I₁、I₂ 为主惯性矩，α 为 y 轴到轴 1 的夹角。",
+      "outOfPlaneNote": "该截面关于框架平面不对称。只有当构件沿全长受到侧向（垂直于屏幕）变形和扭转约束时，例如由楼板或间距较小的支撑约束，二维分析才是精确的；仅靠节点处的支座是不够的。自由构件还会发生扭转，因为荷载未作用于剪切中心，而这部分扭转未计入变形结果。",
+      "outOfPlaneRestrained": "沿全长侧向及扭转约束：{inertia}",
+      "outOfPlaneFree": "侧向自由变形（仍未计入扭转）：{inertia}"
+    },
+    "mass": {
+      "edit": "编辑质量"
+    }
+  },
+  "tooltip": {
+    "materials": {},
+    "material": {
+      "alphaT": "线膨胀系数描述了物体尺寸随温度变化的规律。",
+      "e": "杨氏模量用于衡量材料在轴向拉压作用下的刚度。",
+      "g": "剪切模量表示材料在剪切应力作用下抵抗变形的能力，即材料对平行于其表面的力的刚度响应。",
+      "density": "密度表示单位体积内所含质量的多少。"
+    }
+  },
+  "footer": {
+    "reportIssue": "报告问题",
+    "requestFeature": "功能请求",
+    "released": "发布"
+  },
+  "sharing": {
+    "shareViaURL": "通过 URL 分享模型",
+    "instructions": "点击输入框任意位置即可复制链接，然后发送给协作者。",
+    "copyCue": "复制链接",
+    "openLink": "打开链接",
+    "nativeShare": "通过系统分享对话框",
+    "linkCopied": "链接已复制到剪贴板",
+    "copyFailed": "无法自动复制，请使用键盘快捷键。",
+    "shortLink": "更短的链接",
+    "shortLinkHint": "长度约为一半。使用旧版 EduBeam 的用户需要先更新应用才能打开。",
+    "shareLayers": "显示我看到的内容",
+    "shareLayersHint": "链接打开时将显示您当前开启的内力图、荷载和标签。"
+  },
+  "shortcuts": {
+    "title": "键盘快捷键",
+    "drawing": "图面",
+    "editing": "编辑",
+    "cancel": "返回选择，取消放置",
+    "placeFreely": "自由放置，不吸附（按住）",
+    "grid": "显示或隐藏网格",
+    "snap": "开启或关闭网格吸附",
+    "zoom": "放大和缩小",
+    "selectAll": "全选",
+    "save": "保存项目",
+    "exportImage": "导出图像"
+  },
+  "tour": {
+    "menu": {
+      "title": "菜单",
+      "description": "打开、保存和分享项目，导出图片，加载示例，或重新开始本导览或“第一根梁”任务。"
+    },
+    "undoRedo": {
+      "title": "撤销和重做",
+      "description": "在修改记录中前后移动。Ctrl+Z 和 Ctrl+Shift+Z 功能相同。"
+    },
+    "tools": {
+      "title": "工具",
+      "description": "直接在图上添加节点、单元、支座和荷载。按住工具或点击其角落可选择支座或荷载的类型。点会吸附到节点以及单元的中点和三分点；按住 Alt 可自由放置。按键：V 选择、N 节点、E 单元、U 支座、L 荷载、D 尺寸、Esc 返回选择。",
+      "descriptionTouch": "直接在图上添加节点、单元、支座和荷载：点按工具，再点按要放置的位置，完成后点按箭头。支座和荷载工具会打开类型列表。点会吸附到节点以及单元的中点和三分点。单指平移视图，双指缩放。拖动节点可移动它，长按荷载可将其拿起，长按其他位置可打开菜单。"
+    },
+    "viewerControls": {
+      "title": "视图按钮",
+      "description": "使用视图控制可将结构居中或适配屏幕，并选择需要显示的内容。"
+    },
+    "viewerSettings": {
+      "title": "自定义显示选项",
+      "description": "可选择显示轴力、剪力、弯矩、变形图，或同时显示全部。"
+    },
+    "gridUnits": {
+      "title": "网格、捕捉和单位",
+      "description": "G 显示网格，S 将新节点捕捉到网格上。点击单位可更改单位、语言或坐标系。"
+    },
+    "bottomBar": {
+      "title": "添加、删除与修改对象",
+      "description": "底部栏是编辑结构的核心区域，可快速管理节点、单元、荷载、材料和截面。"
+    },
+    "help": {
+      "title": "帮助",
+      "description": "? 解释当前打开的选项卡。列标题旁的 ? 解释该列。"
+    },
+    "previousButton": "上一步",
+    "nextButton": "下一步",
+    "finishButton": "完成",
+    "close": "关闭导览"
+  },
+  "firstBeam": {
+    "title": "您的第一根梁",
+    "step": "第 {n} 步，共 {total} 步",
+    "close": "关闭引导",
+    "finish": "完成",
+    "next": "下一步",
+    "steps": {
+      "tool": {
+        "title": "选择工具",
+        "body": "在下方的“{elementsTab}”选项卡中，点击带光标图标的“{addElement}”按钮。"
+      },
+      "draw": {
+        "title": "绘制梁",
+        "body": "点击梁的起点，再点击终点。端点会吸附到网格上。"
+      },
+      "supports": {
+        "title": "添加支座",
+        "body": "点击左端，打开“{defineSupports}”，勾选 Dx 和 D{v} 设为固定铰支座。然后点击右端，勾选 D{v} 设为滑动铰支座。"
+      },
+      "load": {
+        "title": "施加荷载",
+        "body": "点击梁，选择“{addLoad}”，在 f{v} 中输入数值并确认。"
+      },
+      "display": {
+        "title": "选择显示内容",
+        "body": "右上角的齿轮用于打开显示选项：内力、变形图、支座反力等。现在打开它。"
+      },
+      "fit": {
+        "title": "适应屏幕",
+        "body": "右上角的按钮可让模型适应屏幕或居中显示。现在点击“适应屏幕”，以后图形移出视野时也可随时使用。"
+      },
+      "results": {
+        "title": "查看结果",
+        "body": "弯矩图和变形图已绘制在梁上，并会随每次编辑更新。所有节点、单元和荷载也列在下方的表格中，可在其中输入精确数值。“{undo}”可恢复之前的模型。"
+      }
+    }
+  },
+  "welcome": {
+    "title": "欢迎使用 <span class=\"edubeam\">EduBeam</span>！ 🚀",
+    "description": "建模梁、框架和桁架，绘制的同时即可看到内力。",
+    "start": "您想如何开始？",
+    "showAround": "带我看看",
+    "showAroundHint": "快速了解视图、显示选项和底部面板。",
+    "drawFirstBeam": "绘制第一根梁",
+    "drawFirstBeamHint": "简短引导：绘制一根梁，添加支座并施加荷载。",
+    "openExample": "打开示例",
+    "openExampleHint": "从现成的模型开始并进行修改。",
+    "skip": "暂时跳过"
+  },
+  "confirmation": {
+    "clearMesh": {
+      "message": "确定要清空结构吗？按 Ctrl+Z 可以恢复，它也会保存在“最近的结构”中。",
+      "title": "清空结构？",
+      "materials": "删除材料",
+      "crossSections": "删除截面"
+    },
+    "resetSettings": {
+      "title": "重置设置？",
+      "message": "确定要将所有设置恢复为默认值吗？此操作不可撤销。"
+    },
+    "splitElementAndPlaceNode": {
+      "title": "节点放置确认",
+      "message": "<p>你似乎正在梁 {label} 上放置节点。</p><p class=\"mt-3\">你希望将该单元拆分并连接该节点，还是将节点作为独立节点放置在结构上？</p>",
+      "split": "连接到结构"
+    },
+    "placeIndividualNode": "放置独立节点"
+  },
+  "selection": {
+    "node": "节点",
+    "element": "单元",
+    "dimension": "尺寸标注",
+    "nodal-load": "节点荷载",
+    "element-load": "单元荷载",
+    "prescribedbc-load": "位移约束",
+    "nodal-mass": "节点质量",
+    "element-mass": "单元质量"
+  },
+  "validators": {
+    "enterValue": "请输入数值",
+    "invalidNumber": "无效数字",
+    "positiveNumber": "请输入大于零的数",
+    "between": "请输入 {min} 到 {max} 之间的数值",
+    "sameNodes": "单元必须连接两个不同的节点",
+    "materialInUse": "该材料正被单元 {elements} 使用。删除前请先为该单元重新指定材料。 | 该材料正被单元 {elements} 使用。删除前请先为这些单元重新指定材料。",
+    "crossSectionInUse": "该截面正被单元 {elements} 使用。删除前请先为该单元重新指定截面。 | 该截面正被单元 {elements} 使用。删除前请先为这些单元重新指定截面。"
+  },
+  "solveDiagnostics": {
+    "summaryErrors": "模型有 {errors} 个错误。",
+    "summaryWarnings": "模型有 {warnings} 个警告。",
+    "summaryIncomplete": "结构中有 {count} 个部分需要支座。",
+    "incompleteChip": "需要支座",
+    "hideMotion": "隐藏运动",
+    "showMotion": "显示运动",
+    "dismissWarnings": "隐藏这些警告",
+    "collapseErrors": "缩小此消息",
+    "showDetails": "显示详情",
+    "blockedTitle": "无法求解模型",
+    "blockedDescription": "求解模型前请先修正下列错误。",
+    "warningsTitle": "模型警告",
+    "warningsDescription": "模型已求解，但检测到以下警告。",
+    "incompleteTitle": "尚不能求解",
+    "incompleteDescription": "结构被固定后即会显示结果。画布上的虚线轮廓显示结构仍可如何运动。",
+    "errors": "错误",
+    "warnings": "警告",
+    "incomplete": "尚需完成",
+    "issues": {
+      "elementNodeCount": "单元 {element} 必须恰好引用 2 个节点。",
+      "elementSameNode": "单元 {element} 的两端引用了同一个节点。",
+      "elementZeroLength": "单元 {element} 长度为零：节点 {start} 和 {end} 位于同一位置。",
+      "elementMissingNode": "单元 {element} 引用了不存在的节点 {node}。",
+      "elementMissingMaterial": "单元 {element} 引用了不存在的材料 {material}。",
+      "elementMissingCrossSection": "单元 {element} 引用了不存在的截面 {crossSection}。",
+      "materialNotPositive": "材料 {material}：{property} 必须大于零。",
+      "crossSectionNotPositive": "截面 {crossSection}：{property} 必须大于零。",
+      "nodalLoadMissingNode": "节点荷载 #{index} 引用了不存在的节点 {node}。",
+      "nodalLoadInvalid": "节点荷载 #{index} 包含无效数值。",
+      "prescribedMissingNode": "位移约束 #{index} 引用了不存在的节点 {node}。",
+      "prescribedInvalid": "位移约束 #{index} 包含无效数值。",
+      "elementLoadMissingElement": "单元荷载 #{index} 引用了不存在的单元 {element}。",
+      "supportedNodeNotConnected": "节点 {node} 设有支座，但没有单元与之相连，因此该支座不承受任何力。",
+      "nodeNotConnected": "节点 {node} 未与任何单元相连，求解器将忽略该节点。",
+      "insufficientSupports": "在二维分析中，模型至少需要 3 个受约束自由度才能保持稳定。",
+      "needsSupports": "结构需要支座才能求解。",
+      "partUnsupported": "结构中一个独立部分（节点 {nodes}）的受约束自由度少于 3 个，可以自由运动。",
+      "partNeedsSupports": "包含节点 {nodes} 的部分需要支座。",
+      "mechanism": "结构的支座数量足够，但无法将其固定：结构仍可{motion}。若所有支座相互平行，或其作用线交于一点，结构仍可自由运动。",
+      "mechanismShort": "支座无法固定结构：结构仍可{motion}。",
+      "partMechanism": "结构中一个独立部分（节点 {nodes}）的支座数量足够，但无法将其固定：该部分仍可{motion}。若所有支座相互平行，或其作用线交于一点，结构仍可自由运动。",
+      "partMechanismShort": "包含节点 {nodes} 的部分未被固定：仍可{motion}。",
+      "hingeMechanism": "支座能够固定结构，但它仍是机构：杆件可绕节点 {nodes} 处的铰转动。请去掉一个铰，或添加能阻止运动的杆件或支座。",
+      "hingeMechanismShort": "节点 {nodes} 处的铰使结构可以运动。",
+      "motion": {
+        "horizontal": "水平滑动",
+        "vertical": "竖向移动",
+        "rotation": "自由转动",
+        "mixed": "作刚体运动"
+      },
+      "unstable": "结构不稳定：以下自由度几乎没有抵抗即可运动：{dofs}。请添加支座或单元、取消端部铰接，或检查截面刚度。",
+      "unstableShort": "结构不稳定：几乎可以无阻力地运动。",
+      "unstableDof": {
+        "dx": "节点 {node} 水平方向 (Dx)",
+        "dz": "节点 {node} 竖向 (D{v})",
+        "ry": "节点 {node} 转角 (R{r})",
+        "other": "节点 {node} 自由度 {dof}"
+      },
+      "unstableMore": "{list} 以及另外 {count} 个",
+      "singularMatrix": "结构为机构：刚度矩阵奇异。请检查每个部分是否至少有 3 个约束，以及端部铰接是否导致某根杆件可以自由转动。",
+      "singularMatrixShort": "结构是机构：可以无阻力地运动。",
+      "solverFailed": "由于模型内部不一致，求解失败。请检查模型中的引用和荷载。"
+    }
+  },
+  "loadType": {
+    "loadType": "荷载类型",
+    "concentrated": "集中荷载",
+    "trapezoidal": "梯形分布荷载",
+    "udl": "均布荷载",
+    "temperature": "温度荷载"
+  },
+  "dimensioning": {
+    "add_dimension": "添加标注",
+    "add_along_element": "标注单元 {label}"
+  },
+  "warnings": {
+    "noMaterialsDefined": "尚未定义材料。",
+    "noCrossSectionsDefined": "尚未定义截面。",
+    "importFailed": "无法导入该文件。请检查文件格式。",
+    "sessionLoadCasesSkipped": "此 EduBeam 会话包含多个荷载工况，但一次只能打开一个。已打开：{loaded}。未打开：{skipped}。",
+    "prescribedDisplacementExists": "该节点已存在位移约束。请先将其删除。",
+    "addMaterialFirst": "请先添加材料。",
+    "addCrossSectionFirst": "请先添加截面。",
+    "selectMaterialAndCrossSection": "请选择材料和截面。",
+    "labelInUse": "标签 {label} 已被使用。",
+    "noMaterialOrCrossSection": "单元未指定材料或截面。",
+    "elementMissing": "单元 {label} 已不存在。",
+    "nodeMissing": "节点 {label} 已不存在。"
+  },
+  "help": {
+    "aria": "显示帮助",
+    "readMore": "在文档中了解更多",
+    "troubleshooting": "疑难解答",
+    "nodes": {
+      "title": "节点",
+      "body": "节点是支撑整个结构的点。坐标、支座、铰接以及作用其上的荷载都按节点设置。"
+    },
+    "supports": {
+      "title": "支座",
+      "body": "勾选自由度即可约束它：Dx 与 D{v} 约束平动，R{r} 约束转动。结构至少需要三个独立约束。"
+    },
+    "elements": {
+      "title": "单元",
+      "body": "单元连接两个节点，并带有材料和截面。释放一端可将梁变为铰接杆或桁架杆。"
+    },
+    "loads": {
+      "title": "荷载",
+      "body": "荷载作用在节点上或沿单元分布。正值遵循整体坐标轴，其中 z 轴向下。",
+      "bodyYUp": "荷载作用在节点上或沿单元分布。正值遵循整体坐标轴，其中 y 轴向上。"
+    },
+    "nodalLoads": {
+      "title": "节点荷载",
+      "body": "节点荷载直接在节点上施加力或弯矩。若要模拟支座沉降，请改用给定位移。"
+    },
+    "elementLoads": {
+      "title": "单元荷载",
+      "body": "沿杆件作用：均布、梯形、集中或温度荷载。可按整体坐标或局部坐标输入。"
+    },
+    "materials": {
+      "title": "材料",
+      "body": "材料包含弹性模量、剪切模量、密度和热膨胀系数。静力分析使用 E、用于剪切变形的 G 以及用于温度荷载的 α；不使用密度。"
+    },
+    "crossSections": {
+      "title": "截面",
+      "body": "截面提供计算刚度所需的面积和惯性矩。可从库中选取，也可自行绘制多边形。"
+    },
+    "hinges": {
+      "title": "端部铰接",
+      "body": "勾选即可释放该端的弯矩。两端都勾选得到桁架杆，只勾选一端则是在框架中设置铰。"
+    },
+    "signConvention": {
+      "title": "符号规定",
+      "body": "整体坐标 z 轴向下，因此正的 Fz 或 fz 向下作用，My 以逆时针为正。切换到局部坐标的荷载则跟随单元。",
+      "bodyYUp": "整体坐标 y 轴向上，因此正的 Fy 或 fy 向上作用，Mz 以逆时针为正。切换到局部坐标的荷载则跟随单元。"
+    },
+    "results": {
+      "title": "结果",
+      "body": "模型求解后可得到轴力、剪力、弯矩、变形图和支座反力，既有图形也有表格。"
+    },
+    "diagrams": {
+      "title": "结果图形",
+      "body": "这些开关在模型上绘制轴力、剪力、弯矩、变形图和反力。N 受拉为正，M{r} 以下缘受拉为正。"
+    },
+    "endForces": {
+      "title": "单元端力",
+      "body": "X12、Z12、M12 作用于起始节点，X21、Z21、M21 作用于终止节点，均取单元局部坐标系，其方向由起始节点指向终止节点。"
+    },
+    "settings": {
+      "title": "单位与设置",
+      "body": "语言、单位、显示比例、颜色和快捷键都在这里。切换单位只换算数值，不会改变模型。"
+    },
+    "sharing": {
+      "title": "保存与分享",
+      "body": "可将模型保存为文件、复制包含整个结构的链接，或在自己的网页中嵌入只读视图。"
+    }
+  },
+  "exportImage": {
+    "title": "导出图像",
+    "transparentBackground": "透明背景",
+    "download": "下载 PNG",
+    "downloadSvg": "下载 SVG",
+    "copyToClipboard": "复制到剪贴板",
+    "copied": "图像已复制到剪贴板",
+    "exported": "图像已导出",
+    "failed": "无法渲染图像。",
+    "previewAlt": "导出图像预览",
+    "instructions": "图形会按所选尺寸重新排版，因此线条和标签保持实际粗细。相同尺寸下结构的取景始终一致——便于并排导出 M、N 和 V 图。",
+    "width": "宽度",
+    "height": "高度",
+    "lockAspect": "保持宽高比",
+    "fitPreview": "适配",
+    "actualSize": "实际大小",
+    "preview": "预览",
+    "fitAll": "全部适配",
+    "window": "窗口…",
+    "pickWindowHint": "在图形上拖出一个矩形作为导出范围",
+    "dragEdge": "拖动以扩展或裁剪此边",
+    "scale": "比例",
+    "scaleCaption": "模型中的 1 m 在纸上为 {cm} cm (96 DPI)。在预览上滚动滚轮可缩放。",
+    "doesNotFit": "在此尺寸下无法完整容纳：内力图、荷载和标签超出边缘约 {px} px。请缩小内力图（当前 {diagrams} px）或放大画布。",
+    "shrinkDiagrams": "缩小内力图",
+    "enlargeCanvas": "放大画布",
+    "diagramHeight": "内力图高度",
+    "shrinkNotEnough": "仅缩小内力图还不够——荷载和标签本身就需要更多空间。请改为放大画布。"
+  },
+  "examples": {
+    "title": "示例",
+    "instructions": "打开一个现成的模型进行探索。它会替换当前模型，按 Ctrl+Z 可恢复你的模型。",
+    "moreInDocs": "更多示例与练习",
+    "items": {
+      "welcome": {
+        "title": "超静定梁",
+        "blurb": "3 m 一端固定、一端滚动支座的超静定梁，承受 10 kN/m 均布荷载。"
+      },
+      "cantilever": {
+        "title": "悬臂梁",
+        "blurb": "4 m 悬臂梁承受 18 kN 向下的节点荷载，突出显示曲率和自由端挠度。"
+      },
+      "pratt": {
+        "title": "华伦桁架",
+        "blurb": "承受 8 kN 节点荷载的简单华伦桁架，展示轴力分布和位移。"
+      },
+      "continuous": {
+        "title": "三跨连续梁",
+        "blurb": "5+6+5 m 跨度，分别承受均布荷载、集中荷载和均布荷载，用于比较曲率和支座转角。"
+      },
+      "portal": {
+        "title": "门式刚架荷载工况",
+        "blurb": "6 m 柱上的 8 m 横梁，承受屋面均布荷载以及梁柱节点处的水平和竖向荷载，用于侧移和弯曲验算。"
+      },
+      "temperature": {
+        "title": "温度荷载",
+        "blurb": "8 m 简支梁承受均匀和非均匀温度荷载。"
+      },
+      "massOnCantilever": {
+        "title": "悬臂梁上的质量",
+        "blurb": "3 m 轻质悬臂梁端部的 500 kg 质量：一个可手算校核的横向振型，ω² = 3EI/mL³。"
+      },
+      "shearFrame": {
+        "title": "两层剪切框架",
+        "blurb": "柔性柱上的 4 t 刚性楼板：第一振型各层同向摆动，第二振型反向摆动。"
+      },
+      "beamOwnMass": {
+        "title": "带自身质量的梁",
+        "blurb": "6 m 简支梁，质量 50 kg/m：振型为半波正弦，(nπ/L)²√(EI/μ)。"
+      }
+    }
+  },
+  "recentStructures": {
+    "title": "最近的结构",
+    "instructions": "最近 {count} 个被清空或替换的结构会保存在此浏览器中。恢复其中一个会替换当前结构，按 Ctrl+Z 可以撤回。",
+    "empty": "这里还没有内容。清空结构或在其上打开其他结构时，原结构会保存在这里。",
+    "restore": "恢复",
+    "remove": "移除",
+    "counts": "节点：{nodes} · 单元：{elements}",
+    "linkNotice": "已打开共享的结构。之前的结构保存在“最近的结构”中。",
+    "show": "查看",
+    "reasons": {
+      "clear": "已清空",
+      "link": "被共享链接替换",
+      "file": "被打开的文件替换",
+      "example": "被示例替换",
+      "firstBeam": "被“第一根梁”任务替换",
+      "restore": "被恢复的结构替换"
+    }
+  },
+  "library": {
+    "name": {
+      "steel": "钢材",
+      "steelHss": "钢材 HSS",
+      "stainlessSteel": "不锈钢",
+      "aluminum": "铝合金",
+      "concrete": "混凝土",
+      "timber": "木材",
+      "castIron": "铸铁",
+      "copper": "铜",
+      "brass": "黄铜",
+      "bronze": "青铜",
+      "titanium": "钛合金",
+      "glass": "玻璃",
+      "polycarbonate": "聚碳酸酯",
+      "rect": "矩形",
+      "square": "正方形",
+      "circular": "圆形"
+    },
+    "qualifier": {
+      "gray": "灰口",
+      "lightweight": "轻质",
+      "sodaLime": "钠钙",
+      "quasiIsotropic": "准各向同性",
+      "rigid": "硬质",
+      "acrylic": "亚克力",
+      "approx": "近似"
+    }
+  },
+  "report": {
+    "column": "纵向排列",
+    "row": "横向排列",
+    "no_results": "结构求解后显示",
+    "guides": "辅助线",
+    "print": "打印",
+    "paper": "纸张",
+    "portrait": "纵向",
+    "landscape": "横向"
+  },
+  "languageOffer": {
+    "message": "EduBeam 提供中文界面。",
+    "switch": "切换到中文",
+    "dismiss": "不用了"
+  },
+  "analysis": {
+    "title": "分析",
+    "static": "线性静力",
+    "modal": "模态",
+    "mode": "振型",
+    "modeOf": "振型 {n} / {count}",
+    "previousMode": "上一振型",
+    "nextMode": "下一振型",
+    "play": "播放",
+    "pause": "暂停",
+    "noMass": "在节点上或沿单元放置质量，即可查看结构如何振动。",
+    "modeShape": "振型",
+    "masses": "质量",
+    "noModes": "质量都位于无法移动的位置：请把质量放在结构可以振动的地方。",
+    "shapeNote": "节点处的振型 {n}，按最大位移为 1 归一化；转角按同一比例。",
+    "modes": "振型"
+  },
+  "aiAssistant": {
+    "title": "AI 助手",
+    "subtitle": "解读当前模型结果，并回答新手问题",
+    "disclaimer": "AI 回答仅供参考，请按适用规范自行校核。",
+    "explain": "解读计算结果",
+    "beginner": "新手答疑",
+    "check": "检查模型问题",
+    "placeholder": "输入你的问题，例如：为什么跨中弯矩最大？",
+    "send": "发送",
+    "clear": "清空对话",
+    "thinking": "正在分析模型…",
+    "error": "请求失败",
+    "welcome": "你好！我可以帮你解读当前结构的计算结果，或解释梁、支座、荷载等概念。先选一个问题试试。"
+  }
+}

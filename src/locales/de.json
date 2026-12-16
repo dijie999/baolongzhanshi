@@ -1,0 +1,895 @@
+{
+  "tabView": {
+    "viewer": "Ansicht",
+    "settings": "Einstellungen",
+    "results": "Ergebnisse",
+    "report": "Bericht",
+    "ai": "AI Assistant"
+  },
+  "common": {
+    "label": "Bezeichnung",
+    "node": "Knoten",
+    "element": "Element",
+    "crossSection": "Querschnitt",
+    "material": "Material",
+    "settings": "Einstellungen",
+    "actions": "Aktionen",
+    "coords": "Koordinaten",
+    "type": "Typ",
+    "nodes": "Knoten",
+    "endHinges": "Endgelenke",
+    "massMatrix": "Massenmatrix",
+    "target": "Angriffspunkt",
+    "components": "Komponenten",
+    "loadCase": "Lastfall",
+    "loads": "Lasten",
+    "clearMesh": "Modell löschen",
+    "shareModel": "Modell teilen",
+    "documentation": "Dokumentation",
+    "addUsingDialog": "Per Dialog hinzufügen",
+    "addUsingMouse": "Per Maus hinzufügen",
+    "edit": "Bearbeiten",
+    "copy": "Kopieren",
+    "delete": "Löschen",
+    "stiffnessMatrix": "Steifigkeitsmatrix",
+    "normalForce": "Normalkraft",
+    "shearForce": "Querkraft",
+    "bendingMoment": "Biegemoment",
+    "deformedShape": "Verformte Form",
+    "reactions": "Auflagerreaktionen",
+    "elements": "Elemente",
+    "confirm": "Bestätigen",
+    "saveProject": "Projekt speichern",
+    "openProject": "Projekt öffnen",
+    "lcs": "Lokales Koordinatensystem",
+    "paste": "Einfügen",
+    "addNew": "Neu hinzufügen",
+    "whatisnew": "Was gibt's Neues?",
+    "reverse_orientation": "Bemaßung umkehren",
+    "undo": "Rückgängig",
+    "redo": "Wiederholen",
+    "ok": "OK",
+    "close": "Schließen"
+  },
+  "nodes": {
+    "addNode": "Knoten hinzufügen",
+    "editNode": "Knoten bearbeiten",
+    "defineSupports": "Knotenlagerung",
+    "lcsAngle": "Knoten-LKS-Winkel",
+    "equilibrium": "Knotengleichgewicht",
+    "equilibriumOf": "Gleichgewicht am Knoten {label}",
+    "equilibriumSymbols": "Symbole",
+    "equilibriumValues": "Werte"
+  },
+  "supports": {
+    "free": "Frei",
+    "pin": "Festlager",
+    "roller": "Loslager",
+    "verticalRoller": "Vertikales Loslager",
+    "slider": "Parallelführung",
+    "verticalSlider": "Vertikale Parallelführung",
+    "rotation": "Nur Verdrehung gehalten",
+    "fixed": "Einspannung",
+    "custom": "Benutzerdefiniert"
+  },
+  "elements": {
+    "addElement": "Element hinzufügen",
+    "editElement": "Element bearbeiten",
+    "swapNodeOrder": "Knotenreihenfolge tauschen",
+    "hingeStart": "Gelenk am Anfang",
+    "hingeEnd": "Gelenk am Ende",
+    "hinge": "Gelenk",
+    "from": "Von",
+    "to": "Bis",
+    "splitInHalf": "In der Mitte teilen"
+  },
+  "loads": {
+    "addNodalLoad": "Knotenlast hinzufügen",
+    "addElementLoad": "Elementlast hinzufügen",
+    "addLoad": "Last hinzufügen",
+    "nodalLoad": "Knotenlast",
+    "elementLoad": "Elementlast",
+    "prescribedDisplacement": "Vorgegebene Verschiebung",
+    "addPrescribedDisplacement": "Verschiebung vorgeben",
+    "UDL": "Gleichlast",
+    "forceMoment": "Kraft/Moment",
+    "moment": "Moment",
+    "editLoad": "Last bearbeiten",
+    "loadPositionOnBeam": "Lastposition vom Anfangsknoten",
+    "temperatureAxial": "ΔT<sub>b</sub>-ΔT<sub>t</sub> ... Temperaturänderung untere minus obere Faser",
+    "temperatureBending": "ΔT<sub>c</sub> ... Axiale Temperaturänderung",
+    "temperatureDeltaTbt": "ΔT<sub>b</sub>-ΔT<sub>t</sub>",
+    "temperatureDeltaTs": "ΔT<sub>c</sub>",
+    "temperatureDeltaTsNoHTML": "ΔTc",
+    "temperatureDeltaTbtNoHTML": "ΔTb-ΔTt",
+    "globalAxes": "Globale Achsen",
+    "nodeAxes": "Knotenachsen",
+    "alongSupportAxes": "In den eigenen Achsen des Lagers.",
+    "nodalMass": "Knotenmasse",
+    "elementMass": "Elementmasse",
+    "addNodalMass": "Knotenmasse hinzufügen",
+    "addElementMass": "Elementmasse hinzufügen",
+    "mass": "Masse"
+  },
+  "tabs": {
+    "nodes": "Knoten",
+    "elements": "Elemente",
+    "loads": "Lasten",
+    "materials": "Materialien",
+    "crossSections": "Querschnitte",
+    "results": "Ergebnisse"
+  },
+  "crossSection": {
+    "area": "Fläche",
+    "h": "Höhe",
+    "iy": "Iy",
+    "k": "Schubkoeffizient",
+    "iz": "Iz",
+    "b": "Breite",
+    "centroid": "Schwerpunkt",
+    "alpha": "Hauptachsenwinkel",
+    "radiusOfGyration": "Trägheitsradius",
+    "polygonal": "Polygonale Form",
+    "derivedFromShape": "Aus der polygonalen Form abgeleitet – ändern Sie dazu die Form"
+  },
+  "material": {
+    "e": "E",
+    "g": "G",
+    "density": "Dichte",
+    "alphaT": "α_T"
+  },
+  "settings": {
+    "results_scale": "Ergebnisskalierung",
+    "grid_snap_step": "Raster-Schrittweite",
+    "snap_to_grid": "Am Raster ausrichten",
+    "show_crosshair": "Fadenkreuz anzeigen",
+    "model_checks": "Modellprüfung",
+    "show_mechanisms": "Zeigen, wie sich eine instabile Struktur bewegen kann",
+    "animate_mechanisms": "Bewegung animieren",
+    "number_format": "Zahlenformat",
+    "number_format_description": "Wie Ergebniswerte geschrieben werden; das Dezimaltrennzeichen folgt der Sprache.",
+    "number_format_auto": "Automatisch",
+    "number_format_scientific": "Wissenschaftlich (1,5 · 10⁴)",
+    "number_format_engineering": "Technisch (15 · 10³)",
+    "language": "Sprache",
+    "language_and_locale": "Sprache & Region",
+    "show_normal_force": "Normalkraft anzeigen",
+    "show_shear_force": "Querkraft anzeigen",
+    "show_bending_moment": "Biegemoment anzeigen",
+    "show_deformed_shape": "Verformte Form anzeigen",
+    "show_loads": "Lasten anzeigen",
+    "units": {
+      "units": "Einheiten",
+      "length": "Länge",
+      "mass": "Masse",
+      "force": "Kraft",
+      "moment": "Biegemoment",
+      "pressure": "Druck",
+      "area": "Fläche",
+      "areaM2": "Flächenträgheitsmoment",
+      "system": "Einheitensystem",
+      "systemSI": "SI (metrisch)",
+      "systemUS": "US-amerikanisch (imperial)",
+      "systemCustom": "Benutzerdefiniert",
+      "temperature": "Temperatur",
+      "sectionLength": "Querschnittsabmessungen",
+      "displacement": "Verschiebung"
+    },
+    "grid": "Raster",
+    "show_grid": "Raster anzeigen",
+    "mouse": {
+      "mouse": "Maus",
+      "pan_button": "Verschieben mit",
+      "wheel": "Mausrad",
+      "right_button": "Rechte Taste",
+      "all": "Mausrad oder rechte Taste"
+    },
+    "colors": {
+      "colors": "Farben"
+    },
+    "results": {
+      "results": "Ergebnisse"
+    },
+    "viewer_settings": "Anzeigeeinstellungen",
+    "controls_and_shortcuts": "Steuerung & Tastenkürzel",
+    "language_and_locale_subtitle": "Sprache, Region und Einheiteneinstellungen",
+    "viewer_settings_subtitle": "Skalierung, Farben, Raster und mehr",
+    "controls_and_shortcuts_subtitle": "Tastatur- und Mauseinstellungen",
+    "viewer_preview": "Vorschau",
+    "language_description": "Wählen Sie Ihre bevorzugte Sprache für die Benutzeroberfläche.",
+    "units_description": "Wählen Sie Ihre bevorzugten Maßeinheiten.",
+    "axisConvention": "Koordinatensystem",
+    "axisConvention_description": "In welche Richtung die vertikale Achse bei Eingaben und Ergebnissen zeigt. Modell und gespeicherte Dateien bleiben unverändert.",
+    "axisConvention_zDown": "x nach rechts, z nach unten",
+    "axisConvention_yUp": "x nach rechts, y nach oben",
+    "reset_settings": "Einstellungen zurücksetzen",
+    "sizes": {
+      "sizes": "Größen",
+      "supportSize": "Lagergröße"
+    },
+    "font_size": "Schriftgröße",
+    "result_label_orientation": "Ausrichtung der Ergebnisbeschriftungen",
+    "result_label_orientation_axis": "Senkrecht zum Diagramm",
+    "result_label_orientation_horizontal": "Immer horizontal",
+    "theme": "Design",
+    "theme_system": "System",
+    "theme_light": "Hell",
+    "theme_dark": "Dunkel",
+    "theme_toDark": "Dunkles Design",
+    "theme_toLight": "Helles Design",
+    "renderer": "Renderer",
+    "renderer_classic": "Klassisch",
+    "renderer_plot": "Neu (Beta)",
+    "show_readout": "Werte am Mauszeiger anzeigen",
+    "result_labels": "Ergebnisbeschriftungen",
+    "diagrams": {
+      "title": "Schnittgrößenverläufe",
+      "moment": "Biegemoment",
+      "tensionSide": "Zugseite",
+      "compressionSide": "Druckseite",
+      "normal": "Positive Normalkraft",
+      "shear": "Positive Querkraft",
+      "awayFromDashed": "Gegenseite",
+      "dashedSide": "Gestrichelte Seite",
+      "fill": "Füllung",
+      "fillSolid": "Flächig",
+      "fillHatch": "Schraffiert",
+      "fillNone": "Keine",
+      "degrees": "Polynomgrad je Abschnitt",
+      "dashedHint": "Die gestrichelte Linie entlang jedes Elements markiert dessen untere Fasern."
+    }
+  },
+  "sideSettings": {
+    "showDeformedShape": "Verformte Form",
+    "supports": "Lager",
+    "loads": "Lasten",
+    "nodeLabels": "Knotenbeschriftung",
+    "elementLabels": "Elementbeschriftung",
+    "more_settings": "Weitere Einstellungen",
+    "showReactions": "Auflagerreaktionen"
+  },
+  "viewer": {
+    "toggleGrid": "Raster ein/aus (G)",
+    "toggleSnap": "Am Raster ausrichten ein/aus (S)",
+    "toggleCrosshair": "Fadenkreuz ein/aus",
+    "boxSelect": "Rechteckauswahl",
+    "centerContent": "Inhalt zentrieren",
+    "fitContent": "Inhalt an Bildschirm anpassen",
+    "holdCtrl": "Ctrl halten, um per Maus hinzuzufügen",
+    "select": "Auswählen",
+    "tools": "Werkzeuge",
+    "snapMiddle": "Mittelpunkt",
+    "snapThird": "Drittelpunkt",
+    "snapOnElement": "Auf Element {label}",
+    "placeFreely": "Alt halten, um frei zu platzieren"
+  },
+  "dofs": {
+    "bcs": "Gelagerte Freiheitsgrade"
+  },
+  "results": {
+    "results": "Ergebnisse",
+    "nodal_results": "Knotenergebnisse",
+    "element_results": "Elementergebnisse",
+    "end_forces": "Endkräfte (im lokalen Koordinatensystem)",
+    "exportCsv": "CSV exportieren",
+    "exportHint": "Beide Ergebnistabellen in den angezeigten Einheiten herunterladen, bereit für eine Tabellenkalkulation.",
+    "copied": "Ergebnisse in die Zwischenablage kopiert",
+    "copyFailed": "Die Ergebnisse konnten nicht in die Zwischenablage kopiert werden."
+  },
+  "materials": {
+    "addMaterial": "Material hinzufügen",
+    "material_library": "Materialbibliothek",
+    "section_library": "Querschnittsbibliothek"
+  },
+  "crossSections": {
+    "addCrossSection": "Querschnitt hinzufügen",
+    "addPolygonal": "Polygonaler Querschnitt"
+  },
+  "dialogs": {
+    "addNode": {
+      "addNewNode": "Neuen Knoten hinzufügen",
+      "coordinate_x": "X-Koordinate",
+      "coordinate_z": "{v}-Koordinate",
+      "addNode": "Knoten hinzufügen"
+    },
+    "common": {
+      "cancel": "Abbrechen",
+      "orChooseFromLibrary": "Oder aus der Bibliothek auswählen"
+    },
+    "addElement": {
+      "fromNodeId": "Anfangsknoten",
+      "toNodeId": "Endknoten",
+      "addElement": "Element hinzufügen",
+      "addNewElement": "Neues Element hinzufügen",
+      "material": "Material",
+      "crossSection": "Querschnitt"
+    },
+    "addNodalLoad": {
+      "addNewNodalLoad": "Neue Knotenlast hinzufügen",
+      "addNodalLoad": "Knotenlast hinzufügen"
+    },
+    "addElementLoad": {
+      "addNewElementLoad": "Neue Elementlast hinzufügen",
+      "addElementLoad": "Elementlast hinzufügen"
+    },
+    "addMaterial": {
+      "addNewMaterial": "Neues Material hinzufügen",
+      "addMaterial": "Material hinzufügen",
+      "E": "E - Elastizitätsmodul",
+      "G": "G - Schubmodul",
+      "density": "ρ - Dichte",
+      "alphaT": "α - Wärmeausdehnungskoeffizient"
+    },
+    "addCrossSection": {
+      "addNewCrossSection": "Neuen Querschnitt hinzufügen",
+      "addCrossSection": "Querschnitt hinzufügen",
+      "orDefinePolygon": "Oder eine polygonale Form definieren"
+    },
+    "editNodalLoad": {
+      "editNodalLoad": "Knotenlast bearbeiten"
+    },
+    "editElementLoad": {
+      "editElementLoad": "Elementlast bearbeiten"
+    },
+    "update": {
+      "title": "Update verfügbar",
+      "update": "Aktualisieren",
+      "text1": "Wir stellen ein Update bereit, für das die App zurückgesetzt werden muss. Dabei geht Ihr aktueller Fortschritt verloren.",
+      "text2": "Wenn Sie den aktuellen Stand behalten möchten, können Sie das Update abbrechen."
+    },
+    "editNode": {
+      "editNode": "Knoten bearbeiten"
+    },
+    "changelog": {
+      "title": "Was gibt's Neues?",
+      "description": "Neue Funktionen, Verbesserungen und Einblicke in das, woran wir gerade arbeiten.",
+      "contributors": "Mitwirkende an dieser Version: {names}",
+      "comingSoon": "Demnächst",
+      "tryIt": "Ausprobieren",
+      "tried": {
+        "diagramStyles": "Schraffierte Verläufe mit dem Polynomgrad je Abschnitt sind eingeschaltet.",
+        "newDrawing": "Die neue Darstellung mit schraffierten Verläufen ist eingeschaltet."
+      }
+    },
+    "polygonSection": {
+      "title": "Neuer polygonaler Querschnitt",
+      "editTitle": "Polygonalen Querschnitt bearbeiten",
+      "preset": "Vorlage",
+      "apply": "Übernehmen",
+      "snapStep": "Rasterschritt",
+      "centerAtCentroid": "Auf Schwerpunkt zentrieren",
+      "hint": "Ziehen Sie Eckpunkte, um sie zu verschieben, klicken Sie auf die Mitte einer Kante, um einen Eckpunkt einzufügen, und doppelklicken Sie auf einen Eckpunkt, um ihn zu entfernen.",
+      "outline": "Umriss",
+      "hole": "Öffnung",
+      "addHole": "Öffnung hinzufügen",
+      "addVertex": "Eckpunkt hinzufügen",
+      "removeContour": "Öffnung entfernen",
+      "properties": "Querschnittswerte",
+      "invalidShape": "Die Form muss ein einfaches Polygon mit positiver Fläche sein: keine sich kreuzenden Kanten, und Öffnungen müssen innerhalb des Umrisses liegen.",
+      "labelInUse": "Bezeichnung bereits vergeben",
+      "save": "Speichern",
+      "editShape": "Polygonale Form bearbeiten",
+      "presets": {
+        "rectangle": "Rechteck",
+        "iSection": "I-Profil",
+        "tSection": "T-Profil",
+        "lSection": "L-Profil",
+        "channel": "U-Profil",
+        "box": "Rechteckhohlprofil",
+        "circle": "Kreis",
+        "pipe": "Kreishohlprofil"
+      },
+      "params": {
+        "b": "Breite b",
+        "h": "Höhe h",
+        "tw": "Steg tw",
+        "tf": "Flansch tf",
+        "t": "Dicke t",
+        "d": "Durchmesser d",
+        "n": "Segmente"
+      },
+      "vertices": "Eckpunkte",
+      "legendOutline": "Umriss",
+      "legendHole": "Öffnung",
+      "legendPrincipal": "Hauptachsen & Trägheitsellipse",
+      "legendCentroid": "Schwerpunkt",
+      "shape": "Form",
+      "noShape": "Keine polygonale Form",
+      "centroidal": "Schwerachse",
+      "centroidalNote": "Alle Flächenträgheitsmomente beziehen sich auf Achsen durch den Schwerpunkt; I₁, I₂ sind die Hauptträgheitsmomente, α ist der Winkel von der y-Achse zur Achse 1.",
+      "outOfPlaneNote": "Der Querschnitt ist nicht symmetrisch zur Rahmenebene. Eine 2D-Berechnung ist nur dann exakt, wenn der Stab über seine ganze Länge gegen seitliches Ausweichen (aus dem Bildschirm) und Verdrehen gehalten ist, z. B. durch eine Platte oder eng liegende Aussteifungen; Lager in den Knoten allein genügen nicht. Ein freier Stab verdreht sich zusätzlich, weil die Lasten nicht im Schubmittelpunkt angreifen, und diese Verdrehung ist in den Verformungen nicht enthalten.",
+      "outOfPlaneRestrained": "Über die Länge seitlich und gegen Verdrehen gehalten: {inertia}",
+      "outOfPlaneFree": "Seitlich frei verformbar (Verdrehung weiterhin nicht berücksichtigt): {inertia}"
+    },
+    "mass": {
+      "edit": "Masse bearbeiten"
+    }
+  },
+  "tooltip": {
+    "materials": {},
+    "material": {
+      "alphaT": "Der Wärmeausdehnungskoeffizient beschreibt, wie sich die Größe eines Körpers bei Temperaturänderung verändert.",
+      "e": "Das Elastizitätsmodul beschreibt die Steifigkeit eines Materials bei Zug- und Druckbeanspruchung.",
+      "g": "Das Schubmodul ist eine Materialkennzahl für den Widerstand gegen Verformung unter Schubspannung.",
+      "density": "Die Dichte beschreibt, wie viel Masse in einem bestimmten Volumen eines Stoffes enthalten ist."
+    }
+  },
+  "footer": {
+    "reportIssue": "Problem melden",
+    "requestFeature": "Funktion vorschlagen",
+    "released": "veröffentlicht"
+  },
+  "sharing": {
+    "shareViaURL": "Modell per URL teilen",
+    "instructions": "Klicken Sie in das Feld, um den Link zu kopieren, und senden Sie ihn anschließend an Ihre Mitwirkenden.",
+    "copyCue": "Link kopieren",
+    "openLink": "Link öffnen",
+    "nativeShare": "Über Systemdialog teilen",
+    "linkCopied": "Link in die Zwischenablage kopiert",
+    "copyFailed": "Automatisches Kopieren war nicht möglich. Bitte verwenden Sie Ihre Tastenkürzel.",
+    "shortLink": "Kürzerer Link",
+    "shortLinkHint": "Etwa halb so lang. Wer eine ältere Version von EduBeam nutzt, muss die App vor dem Öffnen aktualisieren.",
+    "shareLayers": "Zeigen, was ich sehe",
+    "shareLayersHint": "Der Link öffnet sich mit den Verläufen, Lasten und Beschriftungen, die Sie eingeschaltet haben."
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "drawing": "Zeichnung",
+    "editing": "Bearbeiten",
+    "cancel": "Zurück zur Auswahl, Platzieren abbrechen",
+    "placeFreely": "Frei platzieren, ohne Einrasten (halten)",
+    "grid": "Raster ein- oder ausblenden",
+    "snap": "Am Raster einrasten ein oder aus",
+    "zoom": "Vergrößern und verkleinern",
+    "selectAll": "Alles auswählen",
+    "save": "Projekt speichern",
+    "exportImage": "Bild exportieren"
+  },
+  "tour": {
+    "menu": {
+      "title": "Menü",
+      "description": "Projekte öffnen, speichern und teilen, ein Bild exportieren, ein Beispiel laden oder diesen Rundgang bzw. die Aufgabe zum ersten Träger erneut starten."
+    },
+    "undoRedo": {
+      "title": "Rückgängig und Wiederholen",
+      "description": "Gehen Sie in Ihren Änderungen zurück und vor. Strg+Z und Strg+Umschalt+Z tun dasselbe."
+    },
+    "tools": {
+      "title": "Werkzeuge",
+      "description": "Fügen Sie Knoten, Elemente, Lager und Lasten direkt in der Zeichnung hinzu. Halten Sie ein Werkzeug gedrückt oder klicken Sie auf seine Ecke, um die Art des Lagers oder der Last zu wählen. Punkte rasten an Knoten sowie an Mitte und Dritteln eines Elements ein; mit gedrückter Alt-Taste platzieren Sie frei. Tasten: V Auswahl, N Knoten, E Element, U Lager, L Last, D Bemaßung, Esc zurück zur Auswahl.",
+      "descriptionTouch": "Fügen Sie Knoten, Elemente, Lager und Lasten direkt in der Zeichnung hinzu: Tippen Sie auf ein Werkzeug, dann auf die Stelle und zum Schluss auf den Pfeil. Die Werkzeuge für Lager und Lasten öffnen eine Liste der Arten. Punkte rasten an Knoten sowie an Mitte und Dritteln eines Elements ein. Ein Finger verschiebt die Ansicht, zwei Finger zoomen. Ziehen Sie einen Knoten, um ihn zu verschieben, halten Sie eine Last gedrückt, um sie aufzunehmen, oder halten Sie anderswo gedrückt für das Menü."
+    },
+    "viewerControls": {
+      "title": "Viewer-Schaltflächen",
+      "description": "Mit den Viewer-Steuerelementen können Sie die Struktur zentrieren, an den Bildschirm anpassen und auswählen, was angezeigt wird."
+    },
+    "viewerSettings": {
+      "title": "Anzeigeoptionen anpassen",
+      "description": "Wählen Sie, was angezeigt werden soll – Normalkraft, Querkraft, Biegemoment, verformte Form oder alles zusammen."
+    },
+    "gridUnits": {
+      "title": "Raster, Fangen und Einheiten",
+      "description": "G zeigt das Raster, S fängt neue Knoten daran. Klicken Sie auf die Einheiten, um sie, die Sprache oder das Koordinatensystem zu ändern."
+    },
+    "bottomBar": {
+      "title": "Entitäten hinzufügen, entfernen und bearbeiten",
+      "description": "Der zentrale Bereich, in dem Sie jeden Aspekt Ihrer Struktur bearbeiten können – von Knoten und Elementen bis zu Lasten, Materialien und Querschnitten."
+    },
+    "help": {
+      "title": "Hilfe",
+      "description": "Das ? erklärt den geöffneten Reiter. Das ? neben einer Spaltenüberschrift erklärt diese Spalte."
+    },
+    "previousButton": "Zurück",
+    "nextButton": "Weiter",
+    "finishButton": "Fertig",
+    "close": "Rundgang schließen"
+  },
+  "firstBeam": {
+    "title": "Ihr erster Balken",
+    "step": "Schritt {n} von {total}",
+    "close": "Anleitung schließen",
+    "finish": "Fertig",
+    "next": "Weiter",
+    "steps": {
+      "tool": {
+        "title": "Werkzeug wählen",
+        "body": "Drücken Sie unten im Reiter {elementsTab} die Schaltfläche {addElement} mit dem Mauszeiger-Symbol."
+      },
+      "draw": {
+        "title": "Balken zeichnen",
+        "body": "Klicken Sie auf den Anfang des Balkens und dann auf sein Ende. Die Enden rasten am Raster ein."
+      },
+      "supports": {
+        "title": "Balken lagern",
+        "body": "Klicken Sie auf das linke Ende, öffnen Sie {defineSupports} und aktivieren Sie Dx und D{v} für ein Festlager. Klicken Sie dann auf das rechte Ende und aktivieren Sie D{v} für ein Loslager."
+      },
+      "load": {
+        "title": "Balken belasten",
+        "body": "Klicken Sie auf den Balken, wählen Sie {addLoad}, geben Sie einen Wert bei f{v} ein und bestätigen Sie."
+      },
+      "display": {
+        "title": "Anzeige wählen",
+        "body": "Das Zahnrad oben rechts öffnet die Anzeigeoptionen: Schnittgrößen, Verformungsfigur, Auflagerreaktionen und mehr. Öffnen Sie es jetzt."
+      },
+      "fit": {
+        "title": "An den Bildschirm anpassen",
+        "body": "Die Schaltflächen oben rechts passen das Modell an den Bildschirm an oder zentrieren es. Drücken Sie jetzt auf Anpassen – und immer dann, wenn die Zeichnung aus dem Blick gerät."
+      },
+      "results": {
+        "title": "Ergebnisse ablesen",
+        "body": "Biegemoment und Verformungsfigur sind am Balken gezeichnet und ändern sich bei jeder Bearbeitung. Alle Knoten, Elemente und Lasten stehen auch in den Tabellen unten, wo Sie genaue Werte eingeben können. {undo} holt Ihr vorheriges Modell zurück."
+      }
+    }
+  },
+  "welcome": {
+    "title": "Willkommen bei <span class=\"edubeam\">EduBeam</span>! 🚀",
+    "description": "Modellieren Sie Balken, Rahmen und Fachwerke und sehen Sie die Schnittgrößen schon beim Zeichnen.",
+    "start": "Wie möchten Sie beginnen?",
+    "showAround": "Rundgang starten",
+    "showAroundHint": "Ein kurzer Blick auf die Ansicht, die Anzeigeoptionen und die untere Leiste.",
+    "drawFirstBeam": "Ersten Balken zeichnen",
+    "drawFirstBeamHint": "Eine kurze Anleitung: Balken zeichnen, lagern und belasten.",
+    "openExample": "Beispiel öffnen",
+    "openExampleHint": "Mit einem fertigen Modell beginnen und es anpassen.",
+    "skip": "Vorerst überspringen"
+  },
+  "confirmation": {
+    "clearMesh": {
+      "message": "Möchten Sie das Modell wirklich löschen? Mit Ctrl+Z erhalten Sie es zurück, und es bleibt unter „Zuletzt verwendete Modelle“.",
+      "title": "Modell löschen?",
+      "materials": "Materialien löschen",
+      "crossSections": "Querschnitte löschen"
+    },
+    "resetSettings": {
+      "title": "Einstellungen zurücksetzen?",
+      "message": "Möchten Sie wirklich alle Einstellungen auf die Standardwerte zurücksetzen? Diese Aktion kann nicht rückgängig gemacht werden."
+    },
+    "splitElementAndPlaceNode": {
+      "title": "Knotenplatzierung bestätigen",
+      "message": "<p>Es scheint, dass Sie einen Knoten auf dem Träger {label} platzieren.</p><p class=\"mt-3\">Möchten Sie das Element teilen und den Knoten verbinden oder den Knoten unverbunden in der Struktur platzieren?</p>",
+      "split": "Mit Struktur verbinden"
+    },
+    "placeIndividualNode": "Einzelnen Knoten platzieren"
+  },
+  "selection": {
+    "node": "Knoten",
+    "element": "Element",
+    "dimension": "Bemaßungslinie",
+    "nodal-load": "Knotenlast",
+    "element-load": "Elementlast",
+    "prescribedbc-load": "Vorgegebene Verschiebung",
+    "nodal-mass": "Knotenmasse",
+    "element-mass": "Elementmasse"
+  },
+  "validators": {
+    "enterValue": "Wert eingeben",
+    "invalidNumber": "Ungültige Zahl",
+    "positiveNumber": "Geben Sie eine Zahl größer als null ein",
+    "between": "Geben Sie einen Wert zwischen {min} und {max} ein",
+    "sameNodes": "Ein Element muss zwei verschiedene Knoten verbinden",
+    "materialInUse": "Das Material wird von Element {elements} verwendet. Weisen Sie diesem vor dem Löschen ein anderes zu. | Das Material wird von den Elementen {elements} verwendet. Weisen Sie diesen vor dem Löschen ein anderes zu.",
+    "crossSectionInUse": "Der Querschnitt wird von Element {elements} verwendet. Weisen Sie diesem vor dem Löschen einen anderen zu. | Der Querschnitt wird von den Elementen {elements} verwendet. Weisen Sie diesen vor dem Löschen einen anderen zu."
+  },
+  "solveDiagnostics": {
+    "summaryErrors": "Fehler im Modell: {errors}",
+    "summaryWarnings": "Warnungen im Modell: {warnings}",
+    "summaryIncomplete": "{count} Teile der Struktur brauchen Lager.",
+    "incompleteChip": "Lager fehlen",
+    "hideMotion": "Bewegung ausblenden",
+    "showMotion": "Bewegung anzeigen",
+    "dismissWarnings": "Diese Warnungen ausblenden",
+    "collapseErrors": "Diese Meldung verkleinern",
+    "showDetails": "Details anzeigen",
+    "blockedTitle": "Modell kann nicht berechnet werden",
+    "blockedDescription": "Beheben Sie die aufgeführten Fehler, bevor Sie das Modell berechnen.",
+    "warningsTitle": "Warnungen zum Modell",
+    "warningsDescription": "Das Modell wurde berechnet, es wurden jedoch folgende Warnungen festgestellt.",
+    "incompleteTitle": "Noch nicht berechenbar",
+    "incompleteDescription": "Ergebnisse erscheinen, sobald die Struktur gehalten wird. Die gestrichelte Kontur zeigt, wie sie sich noch bewegen kann.",
+    "errors": "Fehler",
+    "warnings": "Warnungen",
+    "incomplete": "Noch erforderlich",
+    "issues": {
+      "elementNodeCount": "Element {element} muss genau 2 Knoten referenzieren.",
+      "elementSameNode": "Element {element} referenziert an beiden Enden denselben Knoten.",
+      "elementZeroLength": "Element {element} hat die Länge null: Die Knoten {start} und {end} liegen im selben Punkt.",
+      "elementMissingNode": "Element {element} referenziert den fehlenden Knoten {node}.",
+      "elementMissingMaterial": "Element {element} referenziert das fehlende Material {material}.",
+      "elementMissingCrossSection": "Element {element} referenziert den fehlenden Querschnitt {crossSection}.",
+      "materialNotPositive": "Material {material}: {property} muss größer als null sein.",
+      "crossSectionNotPositive": "Querschnitt {crossSection}: {property} muss größer als null sein.",
+      "nodalLoadMissingNode": "Knotenlast #{index} referenziert den fehlenden Knoten {node}.",
+      "nodalLoadInvalid": "Knotenlast #{index} enthält ungültige Werte.",
+      "prescribedMissingNode": "Vorgegebene Verschiebung #{index} referenziert den fehlenden Knoten {node}.",
+      "prescribedInvalid": "Vorgegebene Verschiebung #{index} enthält ungültige Werte.",
+      "elementLoadMissingElement": "Elementlast #{index} referenziert das fehlende Element {element}.",
+      "supportedNodeNotConnected": "Knoten {node} ist gelagert, aber mit keinem Element verbunden, daher trägt das Lager nichts.",
+      "nodeNotConnected": "Knoten {node} ist mit keinem Element verbunden und wird bei der Berechnung ignoriert.",
+      "insufficientSupports": "Für die Stabilität in der ebenen Berechnung braucht das Modell mindestens 3 gelagerte Freiheitsgrade.",
+      "needsSupports": "Die Struktur braucht Lager, bevor sie berechnet werden kann.",
+      "partUnsupported": "Ein separater Teil der Struktur (Knoten {nodes}) hat weniger als 3 gelagerte Freiheitsgrade und kann sich frei bewegen.",
+      "partNeedsSupports": "Der Teil mit den Knoten {nodes} braucht Lager.",
+      "mechanism": "Die Struktur hat genügend Lager, die sie aber nicht festhalten: Sie kann sich noch {motion}. Lager, die alle parallel sind oder deren Wirkungslinien sich in einem Punkt schneiden, lassen die Struktur beweglich.",
+      "mechanismShort": "Die Lager halten die Struktur nicht: Sie kann sich noch {motion}.",
+      "partMechanism": "Ein separater Teil der Struktur (Knoten {nodes}) hat genügend Lager, die ihn aber nicht festhalten: Er kann sich noch {motion}. Lager, die alle parallel sind oder deren Wirkungslinien sich in einem Punkt schneiden, lassen die Struktur beweglich.",
+      "partMechanismShort": "Der Teil mit den Knoten {nodes} wird nicht gehalten: Er kann sich noch {motion}.",
+      "hingeMechanism": "Die Lager halten die Struktur, sie ist aber trotzdem ein Mechanismus: Ihre Stäbe können sich um die Gelenke am Knoten {nodes} drehen. Entfernen Sie ein Gelenk oder fügen Sie einen Stab oder ein Lager hinzu, das die Bewegung verhindert. | Die Lager halten die Struktur, sie ist aber trotzdem ein Mechanismus: Ihre Stäbe können sich um die Gelenke an den Knoten {nodes} drehen. Entfernen Sie ein Gelenk oder fügen Sie einen Stab oder ein Lager hinzu, das die Bewegung verhindert.",
+      "hingeMechanismShort": "Die Gelenke am Knoten {nodes} lassen die Struktur sich bewegen. | Die Gelenke an den Knoten {nodes} lassen die Struktur sich bewegen.",
+      "motion": {
+        "horizontal": "horizontal verschieben",
+        "vertical": "vertikal verschieben",
+        "rotation": "frei verdrehen",
+        "mixed": "als starrer Körper bewegen"
+      },
+      "unstable": "Die Struktur ist instabil. Praktisch ohne Widerstand beweglich: {dofs}. Fügen Sie ein Lager oder ein Element hinzu, entfernen Sie ein Endgelenk oder prüfen Sie die Steifigkeit des Querschnitts.",
+      "unstableShort": "Die Struktur ist instabil: Sie bewegt sich fast ohne Widerstand.",
+      "unstableDof": {
+        "dx": "Knoten {node} horizontal (Dx)",
+        "dz": "Knoten {node} vertikal (D{v})",
+        "ry": "Knoten {node} in Verdrehung (R{r})",
+        "other": "Knoten {node} im Freiheitsgrad {dof}"
+      },
+      "unstableMore": "{list} und {count} weitere",
+      "singularMatrix": "Die Struktur ist kinematisch: Die Steifigkeitsmatrix ist singulär. Prüfen Sie, ob jeder Teil durch mindestens 3 Bindungen gehalten wird und ob Endgelenke keinen Stab frei drehbar lassen.",
+      "singularMatrixShort": "Die Struktur ist ein Mechanismus: Sie kann sich ohne Widerstand bewegen.",
+      "solverFailed": "Die Berechnung ist wegen einer internen Inkonsistenz des Modells fehlgeschlagen. Bitte überprüfen Sie die Referenzen und Lasten im Modell."
+    }
+  },
+  "loadType": {
+    "loadType": "Lasttyp",
+    "concentrated": "Einzellast",
+    "trapezoidal": "Trapezlast",
+    "udl": "Gleichmäßig verteilte Last",
+    "temperature": "Temperaturlast"
+  },
+  "dimensioning": {
+    "add_dimension": "Bemaßung hinzufügen",
+    "add_along_element": "Element {label} bemaßen"
+  },
+  "warnings": {
+    "noMaterialsDefined": "Keine Materialien definiert.",
+    "noCrossSectionsDefined": "Keine Querschnitte definiert.",
+    "importFailed": "Die Datei konnte nicht importiert werden. Bitte überprüfen Sie das Dateiformat.",
+    "sessionLoadCasesSkipped": "Diese EduBeam-Sitzung enthält mehrere Lastfälle, es kann aber nur einer geöffnet werden. Geöffnet: {loaded}. Nicht geöffnet: {skipped}.",
+    "prescribedDisplacementExists": "Für diesen Knoten ist bereits eine Verschiebung vorgegeben. Bitte entfernen Sie diese zuerst.",
+    "addMaterialFirst": "Bitte fügen Sie zuerst ein Material hinzu.",
+    "addCrossSectionFirst": "Bitte fügen Sie zuerst einen Querschnitt hinzu.",
+    "selectMaterialAndCrossSection": "Bitte wählen Sie ein Material und einen Querschnitt aus.",
+    "labelInUse": "Die Bezeichnung {label} ist bereits vergeben.",
+    "noMaterialOrCrossSection": "Für das Element ist kein Material oder Querschnitt angegeben.",
+    "elementMissing": "Element {label} existiert nicht mehr.",
+    "nodeMissing": "Knoten {label} existiert nicht mehr."
+  },
+  "help": {
+    "aria": "Hilfe anzeigen",
+    "readMore": "Mehr in der Dokumentation",
+    "troubleshooting": "Fehlerbehebung",
+    "nodes": {
+      "title": "Knoten",
+      "body": "Knoten halten die Struktur zusammen. Koordinaten, Lager, Gelenke und die dort angreifenden Lasten werden je Knoten festgelegt."
+    },
+    "supports": {
+      "title": "Lager",
+      "body": "Ein angehakter Freiheitsgrad wird festgehalten: Dx und D{v} sperren die Verschiebung, R{r} die Verdrehung. Eine Struktur braucht mindestens drei unabhängige Bindungen."
+    },
+    "elements": {
+      "title": "Elemente",
+      "body": "Elemente verbinden zwei Knoten und tragen ein Material und einen Querschnitt. Ein freigegebenes Ende macht aus dem Balken einen Gelenk- oder Fachwerkstab."
+    },
+    "loads": {
+      "title": "Lasten",
+      "body": "Lasten wirken in Knoten oder entlang der Elemente. Positive Werte folgen den globalen Achsen, wobei z nach unten zeigt.",
+      "bodyYUp": "Lasten wirken in Knoten oder entlang der Elemente. Positive Werte folgen den globalen Achsen, wobei y nach oben zeigt."
+    },
+    "nodalLoads": {
+      "title": "Knotenlasten",
+      "body": "Eine Knotenlast bringt eine Kraft oder ein Moment direkt im Knoten auf. Mit vorgeschriebenen Verschiebungen lässt sich stattdessen eine Lagersenkung aufbringen."
+    },
+    "elementLoads": {
+      "title": "Elementlasten",
+      "body": "Elementlasten wirken entlang des Stabes: gleichmäßig, trapezförmig, konzentriert oder als Temperatur. Sie können in globalen oder lokalen Achsen angegeben werden."
+    },
+    "materials": {
+      "title": "Materialien",
+      "body": "Ein Material trägt Elastizitätsmodul, Schubmodul, Dichte und Wärmeausdehnung. Eine statische Berechnung verwendet E, G für die Schubverformung und α für Temperaturlasten; die Dichte geht nicht ein."
+    },
+    "crossSections": {
+      "title": "Querschnitte",
+      "body": "Der Querschnitt liefert Fläche und Flächenträgheitsmoment für die Steifigkeit. Wähle einen aus der Bibliothek oder zeichne ein eigenes Polygon."
+    },
+    "hinges": {
+      "title": "Endgelenke",
+      "body": "Ein Haken gibt das Biegemoment an diesem Elementende frei. Beide Enden ergeben einen Fachwerkstab, ein Ende ein Gelenk im Rahmen."
+    },
+    "signConvention": {
+      "title": "Vorzeichenkonvention",
+      "body": "Die globale z-Achse zeigt nach unten, ein positives Fz oder fz wirkt also nach unten; My ist gegen den Uhrzeigersinn positiv. Lasten im lokalen System folgen dem Element.",
+      "bodyYUp": "Die globale y-Achse zeigt nach oben, ein positives Fy oder fy wirkt also nach oben; Mz ist gegen den Uhrzeigersinn positiv. Lasten im lokalen System folgen dem Element."
+    },
+    "results": {
+      "title": "Ergebnisse",
+      "body": "Nach der Berechnung gibt es Normalkraft, Querkraft, Biegemoment, verformte Figur und Auflagerkräfte – als Diagramme und als Tabellen."
+    },
+    "diagrams": {
+      "title": "Ergebnisdarstellung",
+      "body": "Diese Schalter zeichnen Normalkraft, Querkraft, Biegemoment, verformte Figur und Auflagerkräfte über dem Modell. N ist im Zug positiv, M{r} bei Zug an der Unterseite."
+    },
+    "endForces": {
+      "title": "Endkräfte",
+      "body": "X12, Z12 und M12 wirken im Anfangsknoten, X21, Z21 und M21 im Endknoten – stets im lokalen System des Elements, das vom Anfangs- zum Endknoten verläuft."
+    },
+    "settings": {
+      "title": "Einheiten & Einstellungen",
+      "body": "Sprache, Einheiten, Maßstab der Ansicht, Farben und Tastenkürzel sind hier. Einheiten rechnen die Werte nur um, das Modell ändern sie nicht."
+    },
+    "sharing": {
+      "title": "Speichern & Teilen",
+      "body": "Speichere das Modell als Datei, kopiere einen Link, der die ganze Struktur enthält, oder binde eine schreibgeschützte Ansicht in eine eigene Seite ein."
+    }
+  },
+  "exportImage": {
+    "title": "Bild exportieren",
+    "transparentBackground": "Transparenter Hintergrund",
+    "download": "PNG herunterladen",
+    "downloadSvg": "SVG herunterladen",
+    "copyToClipboard": "In Zwischenablage kopieren",
+    "copied": "Bild in die Zwischenablage kopiert",
+    "exported": "Bild exportiert",
+    "failed": "Das Bild konnte nicht erzeugt werden.",
+    "previewAlt": "Vorschau des exportierten Bildes",
+    "instructions": "Die Zeichnung wird für die gewählte Größe neu aufgebaut, sodass Linien und Beschriftungen ihre tatsächliche Stärke behalten. Dieselbe Größe zeigt die Struktur immer im selben Ausschnitt – praktisch, um M, N und V nebeneinander zu exportieren.",
+    "width": "Breite",
+    "height": "Höhe",
+    "lockAspect": "Seitenverhältnis beibehalten",
+    "fitPreview": "Einpassen",
+    "actualSize": "Originalgröße",
+    "preview": "Vorschau",
+    "fitAll": "Alles einpassen",
+    "window": "Ausschnitt…",
+    "pickWindowHint": "Ziehen Sie ein Rechteck über den zu exportierenden Bereich",
+    "dragEdge": "Ziehen, um diese Seite zu erweitern oder zu beschneiden",
+    "scale": "Maßstab",
+    "scaleCaption": "1 m des Modells entspricht {cm} cm auf Papier (96 DPI). Scrollen Sie über der Vorschau zum Zoomen.",
+    "doesNotFit": "Bei dieser Größe passt nicht alles: Diagramme, Lasten und Beschriftungen ragen etwa {px} px über den Rand. Verkleinern Sie die Diagramme (derzeit {diagrams} px) oder vergrößern Sie die Zeichenfläche.",
+    "shrinkDiagrams": "Diagramme verkleinern",
+    "enlargeCanvas": "Zeichenfläche vergrößern",
+    "diagramHeight": "Diagrammhöhe",
+    "shrinkNotEnough": "Kleinere Diagramme reichen hier nicht – schon die Lasten und Beschriftungen brauchen mehr Platz. Vergrößern Sie stattdessen die Zeichenfläche."
+  },
+  "examples": {
+    "title": "Beispiele",
+    "instructions": "Öffnen Sie ein fertiges Modell zum Erkunden. Es ersetzt das aktuelle Modell; mit Ctrl+Z erhalten Sie Ihres zurück.",
+    "moreInDocs": "Weitere Beispiele und Übungen",
+    "items": {
+      "welcome": {
+        "title": "Statisch unbestimmter Träger",
+        "blurb": "Statisch unbestimmter 3-m-Träger, eingespannt und verschieblich gelagert, unter 10 kN/m Gleichlast."
+      },
+      "cantilever": {
+        "title": "Kragträger",
+        "blurb": "4-m-Kragträger unter einer nach unten wirkenden Knotenlast von 18 kN – mit Krümmung und Durchbiegung am Kragende."
+      },
+      "pratt": {
+        "title": "Warren-Fachwerk",
+        "blurb": "Einfaches Warren-Fachwerk mit Knotenlasten von 8 kN – zeigt die Verteilung der Normalkräfte und die Verschiebungen."
+      },
+      "continuous": {
+        "title": "Durchlaufträger über drei Felder",
+        "blurb": "Felder 5+6+5 m mit Gleichlast + Einzellast + Gleichlast, um Krümmung und Auflagerverdrehungen zu vergleichen."
+      },
+      "portal": {
+        "title": "Lastfall Portalrahmen",
+        "blurb": "8-m-Riegel auf 6-m-Stützen unter Dach-Gleichlast sowie horizontalen und vertikalen Eckenlasten – zur Untersuchung von Seitenverschiebung und Biegung."
+      },
+      "temperature": {
+        "title": "Temperaturlast",
+        "blurb": "Einfeldträger mit 8 m Spannweite unter gleichmäßiger und ungleichmäßiger Temperaturlast."
+      },
+      "massOnCantilever": {
+        "title": "Masse am Kragträger",
+        "blurb": "500 kg am Ende eines leichten 3-m-Kragträgers: eine Eigenform quer dazu, von Hand prüfbar, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Zweigeschossiger Rahmen",
+        "blurb": "Steife Decken von 4 t auf nachgiebigen Stützen: in der 1. Eigenform schwingen die Geschosse gemeinsam, in der 2. gegeneinander."
+      },
+      "beamOwnMass": {
+        "title": "Träger mit Eigenmasse",
+        "blurb": "Einfeldträger 6 m mit 50 kg/m: die Eigenformen sind Sinushalbwellen, (nπ/L)²√(EI/μ)."
+      }
+    }
+  },
+  "recentStructures": {
+    "title": "Zuletzt verwendete Modelle",
+    "instructions": "Die letzten {count} gelöschten oder ersetzten Modelle werden in diesem Browser aufbewahrt. Beim Wiederherstellen wird das aktuelle Modell ersetzt; mit Ctrl+Z erhalten Sie es zurück.",
+    "empty": "Noch nichts vorhanden. Wenn Sie ein Modell löschen oder ein anderes darüber öffnen, wird es hier aufbewahrt.",
+    "restore": "Wiederherstellen",
+    "remove": "Entfernen",
+    "counts": "Knoten: {nodes} · Elemente: {elements}",
+    "linkNotice": "Geteiltes Modell geöffnet. Ihr vorheriges finden Sie unter „Zuletzt verwendete Modelle“.",
+    "show": "Anzeigen",
+    "reasons": {
+      "clear": "Gelöscht",
+      "link": "Durch geteilten Link ersetzt",
+      "file": "Durch geöffnete Datei ersetzt",
+      "example": "Durch ein Beispiel ersetzt",
+      "firstBeam": "Durch die Aufgabe „Erster Balken“ ersetzt",
+      "restore": "Durch wiederhergestelltes Modell ersetzt"
+    }
+  },
+  "library": {
+    "name": {
+      "steel": "Stahl",
+      "steelHss": "Stahl HSS",
+      "stainlessSteel": "Edelstahl",
+      "aluminum": "Aluminium",
+      "concrete": "Beton",
+      "timber": "Holz",
+      "castIron": "Gusseisen",
+      "copper": "Kupfer",
+      "brass": "Messing",
+      "bronze": "Bronze",
+      "titanium": "Titan",
+      "glass": "Glas",
+      "polycarbonate": "Polycarbonat",
+      "rect": "Rechteck",
+      "square": "Quadrat",
+      "circular": "Kreis"
+    },
+    "qualifier": {
+      "gray": "grau",
+      "lightweight": "leicht",
+      "sodaLime": "Kalk-Natron",
+      "quasiIsotropic": "quasi-isotrop",
+      "rigid": "hart",
+      "acrylic": "Acrylglas",
+      "approx": "ca."
+    }
+  },
+  "report": {
+    "column": "Untereinander",
+    "row": "Nebeneinander",
+    "no_results": "Wird angezeigt, sobald das Tragwerk berechnet ist",
+    "guides": "Hilfslinien",
+    "print": "Drucken",
+    "paper": "Papier",
+    "portrait": "Hochformat",
+    "landscape": "Querformat"
+  },
+  "languageOffer": {
+    "message": "EduBeam gibt es auch auf Deutsch.",
+    "switch": "Auf Deutsch umstellen",
+    "dismiss": "Nein, danke"
+  },
+  "analysis": {
+    "title": "Berechnung",
+    "static": "Linear statisch",
+    "modal": "Modalanalyse",
+    "mode": "Eigenform",
+    "modeOf": "Eigenform {n} von {count}",
+    "previousMode": "Vorherige Eigenform",
+    "nextMode": "Nächste Eigenform",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "noMass": "Setzen Sie eine Masse auf einen Knoten oder entlang eines Elements, um zu sehen, wie das Tragwerk schwingt.",
+    "modeShape": "Eigenform",
+    "masses": "Massen",
+    "noModes": "Die Massen sitzen dort, wo sich nichts bewegen kann: Setzen Sie eine Masse dorthin, wo das Tragwerk schwingen kann.",
+    "shapeNote": "Eigenform {n} an den Knoten, so skaliert, dass die größte Verschiebung 1 ist; die Verdrehungen im selben Verhältnis.",
+    "modes": "Eigenformen"
+  },
+  "aiAssistant": {
+    "title": "AI Assistant",
+    "subtitle": "Explain the current model results and answer beginner questions",
+    "disclaimer": "AI answers are for reference only. Check the design against the applicable code yourself.",
+    "explain": "Explain results",
+    "beginner": "Ask a beginner question",
+    "check": "Check model issues",
+    "placeholder": "Ask a question, e.g. Why is the bending moment largest at midspan?",
+    "send": "Send",
+    "clear": "Clear chat",
+    "thinking": "Analysing the model…",
+    "error": "Request failed",
+    "welcome": "Hi! I can explain the results of the current structure or clarify concepts such as beams, supports and loads. Try one of the questions above."
+  }
+}

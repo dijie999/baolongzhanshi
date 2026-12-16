@@ -1,0 +1,895 @@
+{
+  "tabView": {
+    "viewer": "Estrutura",
+    "settings": "Configurações",
+    "results": "Resultados",
+    "report": "Relatório",
+    "ai": "AI Assistant"
+  },
+  "common": {
+    "label": "Rótulo",
+    "node": "Nó",
+    "element": "Elemento",
+    "crossSection": "Seção",
+    "material": "Material",
+    "settings": "Configurações",
+    "actions": "Ações",
+    "coords": "Coordenadas",
+    "type": "Tipo",
+    "nodes": "Nós",
+    "endHinges": "Rótulas de extremidade",
+    "massMatrix": "Matriz de massa",
+    "target": "Alvo",
+    "components": "Componentes",
+    "loadCase": "Caso de carga",
+    "loads": "Cargas",
+    "clearMesh": "Limpar estrutura",
+    "shareModel": "Compartilhar modelo",
+    "documentation": "Documentação",
+    "addUsingDialog": "Adicionar por diálogo",
+    "addUsingMouse": "Adicionar com o mouse",
+    "edit": "Editar",
+    "copy": "Copiar",
+    "delete": "Excluir",
+    "stiffnessMatrix": "Matriz de rigidez",
+    "normalForce": "Esforço normal",
+    "shearForce": "Esforço cortante",
+    "bendingMoment": "Momento fletor",
+    "deformedShape": "Forma deformada",
+    "reactions": "Reações",
+    "elements": "Elementos",
+    "confirm": "Confirmar",
+    "saveProject": "Salvar projeto",
+    "openProject": "Abrir projeto",
+    "lcs": "Sistema de Coordenadas Local",
+    "paste": "Colar",
+    "addNew": "Adicionar",
+    "whatisnew": "O que há de novo?",
+    "reverse_orientation": "Inverter cota",
+    "undo": "Desfazer",
+    "redo": "Refazer",
+    "ok": "OK",
+    "close": "Fechar"
+  },
+  "nodes": {
+    "addNode": "Adicionar nó",
+    "editNode": "Editar nó",
+    "defineSupports": "Apoios do nó",
+    "lcsAngle": "Ângulo do SCL nodal",
+    "equilibrium": "Equilíbrio do nó",
+    "equilibriumOf": "Equilíbrio do nó {label}",
+    "equilibriumSymbols": "Símbolos",
+    "equilibriumValues": "Valores"
+  },
+  "supports": {
+    "free": "Livre",
+    "pin": "Apoio fixo",
+    "roller": "Apoio móvel",
+    "verticalRoller": "Apoio móvel vertical",
+    "slider": "Engaste deslizante",
+    "verticalSlider": "Engaste deslizante vertical",
+    "rotation": "Apenas rotação impedida",
+    "fixed": "Engaste",
+    "custom": "Personalizado"
+  },
+  "elements": {
+    "addElement": "Adicionar elemento",
+    "editElement": "Editar elemento",
+    "swapNodeOrder": "Inverter nós",
+    "hingeStart": "Rótula no início",
+    "hingeEnd": "Rótula no fim",
+    "hinge": "Rótula",
+    "from": "De",
+    "to": "Para",
+    "splitInHalf": "Dividir ao meio"
+  },
+  "loads": {
+    "addNodalLoad": "Adicionar carga nodal",
+    "addElementLoad": "Adicionar carga de elemento",
+    "addLoad": "Adicionar carga",
+    "nodalLoad": "Carga nodal",
+    "elementLoad": "Carga de elemento",
+    "prescribedDisplacement": "Deslocamento prescrito",
+    "addPrescribedDisplacement": "Prescrever deslocamento",
+    "UDL": "Carga distribuída uniforme",
+    "forceMoment": "Força/Momento",
+    "moment": "Momento",
+    "editLoad": "Editar carga",
+    "loadPositionOnBeam": "Posição da carga a partir do nó inicial",
+    "temperatureAxial": "ΔT<sub>b</sub>-ΔT<sub>t</sub> ... Variação de temperatura da fibra inferior menos superior",
+    "temperatureBending": "ΔT<sub>c</sub> ... Variação axial de temperatura",
+    "temperatureDeltaTbt": "ΔT<sub>b</sub>-ΔT<sub>t</sub>",
+    "temperatureDeltaTs": "ΔT<sub>c</sub>",
+    "temperatureDeltaTsNoHTML": "ΔTc",
+    "temperatureDeltaTbtNoHTML": "ΔTb-ΔTt",
+    "globalAxes": "Eixos globais",
+    "nodeAxes": "Eixos do nó",
+    "alongSupportAxes": "Segundo os eixos próprios do apoio.",
+    "nodalMass": "Massa nodal",
+    "elementMass": "Massa do elemento",
+    "addNodalMass": "Adicionar massa nodal",
+    "addElementMass": "Adicionar massa do elemento",
+    "mass": "Massa"
+  },
+  "tabs": {
+    "nodes": "Nós",
+    "elements": "Elementos",
+    "loads": "Cargas",
+    "materials": "Materiais",
+    "crossSections": "Seções",
+    "results": "Resultados"
+  },
+  "crossSection": {
+    "area": "Área",
+    "h": "Altura",
+    "iy": "Iy",
+    "k": "Coeficiente de cisalhamento",
+    "iz": "Iz",
+    "b": "Largura",
+    "centroid": "Centroide",
+    "alpha": "Ângulo do eixo principal",
+    "radiusOfGyration": "Raio de giração",
+    "polygonal": "Forma poligonal",
+    "derivedFromShape": "Derivado da forma poligonal – edite a forma para alterá-lo"
+  },
+  "material": {
+    "e": "E",
+    "g": "G",
+    "density": "Densidade",
+    "alphaT": "α_T"
+  },
+  "settings": {
+    "results_scale": "Escala de resultados",
+    "grid_snap_step": "Passo do encaixe na grade",
+    "snap_to_grid": "Encaixar na grade",
+    "show_crosshair": "Mostrar mira",
+    "model_checks": "Verificação do modelo",
+    "show_mechanisms": "Mostrar como uma estrutura instável pode se mover",
+    "animate_mechanisms": "Animar o movimento",
+    "number_format": "Formato numérico",
+    "number_format_description": "Como os resultados são escritos; o separador decimal segue o idioma.",
+    "number_format_auto": "Automático",
+    "number_format_scientific": "Científico (1,5 · 10⁴)",
+    "number_format_engineering": "Engenharia (15 · 10³)",
+    "language": "Idioma",
+    "language_and_locale": "Idioma e localidade",
+    "show_normal_force": "Mostrar esforço normal",
+    "show_shear_force": "Mostrar esforço cortante",
+    "show_bending_moment": "Mostrar momento fletor",
+    "show_deformed_shape": "Mostrar forma deformada",
+    "show_loads": "Mostrar cargas",
+    "units": {
+      "units": "Unidades",
+      "length": "Comprimento",
+      "mass": "Massa",
+      "force": "Força",
+      "moment": "Momento fletor",
+      "pressure": "Tensão",
+      "area": "Área",
+      "areaM2": "Segundo momento de área",
+      "system": "Sistema de unidades",
+      "systemSI": "SI (métrico)",
+      "systemUS": "Americano (imperial)",
+      "systemCustom": "Personalizado",
+      "temperature": "Temperatura",
+      "sectionLength": "Dimensões da seção",
+      "displacement": "Deslocamento"
+    },
+    "grid": "Grade",
+    "show_grid": "Mostrar grade",
+    "mouse": {
+      "mouse": "Mouse",
+      "pan_button": "Panorâmica com",
+      "wheel": "Roda do mouse",
+      "right_button": "Botão direito",
+      "all": "Roda do mouse ou botão direito"
+    },
+    "colors": {
+      "colors": "Cores"
+    },
+    "results": {
+      "results": "Resultados"
+    },
+    "viewer_settings": "Configurações de visualização",
+    "controls_and_shortcuts": "Controles e atalhos",
+    "language_and_locale_subtitle": "Idioma, localização e unidades",
+    "viewer_settings_subtitle": "Escala, cores, grade e mais",
+    "controls_and_shortcuts_subtitle": "Configurações de teclado e mouse",
+    "viewer_preview": "Pré-visualização",
+    "language_description": "Selecione o idioma preferido da interface.",
+    "units_description": "Escolha suas unidades de medida preferidas.",
+    "axisConvention": "Sistema de coordenadas",
+    "axisConvention_description": "Para onde aponta o eixo vertical nas entradas e nos resultados. O modelo e os arquivos salvos não mudam.",
+    "axisConvention_zDown": "x para a direita, z para baixo",
+    "axisConvention_yUp": "x para a direita, y para cima",
+    "reset_settings": "Redefinir configurações",
+    "sizes": {
+      "sizes": "Tamanhos",
+      "supportSize": "Tamanho dos apoios"
+    },
+    "font_size": "Tamanho da fonte",
+    "result_label_orientation": "Orientação dos rótulos de resultados",
+    "result_label_orientation_axis": "Perpendicular ao diagrama",
+    "result_label_orientation_horizontal": "Sempre horizontais",
+    "theme": "Tema",
+    "theme_system": "Sistema",
+    "theme_light": "Claro",
+    "theme_dark": "Escuro",
+    "theme_toDark": "Tema escuro",
+    "theme_toLight": "Tema claro",
+    "renderer": "Renderizador",
+    "renderer_classic": "Clássico",
+    "renderer_plot": "Novo (beta)",
+    "show_readout": "Mostrar valores junto ao ponteiro",
+    "result_labels": "Rótulos de resultados",
+    "diagrams": {
+      "title": "Diagramas de esforços internos",
+      "moment": "Momento fletor",
+      "tensionSide": "Lado tracionado",
+      "compressionSide": "Lado comprimido",
+      "normal": "Esforço normal positivo",
+      "shear": "Esforço cortante positivo",
+      "awayFromDashed": "Lado oposto",
+      "dashedSide": "Lado tracejado",
+      "fill": "Preenchimento",
+      "fillSolid": "Sólido",
+      "fillHatch": "Hachurado",
+      "fillNone": "Nenhum",
+      "degrees": "Grau de cada trecho",
+      "dashedHint": "A linha tracejada ao longo de cada elemento marca suas fibras inferiores."
+    }
+  },
+  "sideSettings": {
+    "showDeformedShape": "Forma deformada",
+    "supports": "Apoios",
+    "loads": "Cargas",
+    "nodeLabels": "Rótulos dos nós",
+    "elementLabels": "Rótulos dos elementos",
+    "more_settings": "Mais configurações",
+    "showReactions": "Reações"
+  },
+  "viewer": {
+    "toggleGrid": "Alternar grade (G)",
+    "toggleSnap": "Alternar encaixe na grade (S)",
+    "toggleCrosshair": "Alternar mira",
+    "boxSelect": "Seleção por retângulo",
+    "centerContent": "Centralizar conteúdo",
+    "fitContent": "Ajustar conteúdo à tela",
+    "holdCtrl": "Segure Ctrl para adicionar com o mouse",
+    "select": "Selecionar",
+    "tools": "Ferramentas",
+    "snapMiddle": "Ponto médio",
+    "snapThird": "Terço",
+    "snapOnElement": "No elemento {label}",
+    "placeFreely": "Segure Alt para posicionar livremente"
+  },
+  "dofs": {
+    "bcs": "GLs restringidos"
+  },
+  "results": {
+    "results": "Resultados",
+    "nodal_results": "Resultados nodais",
+    "element_results": "Resultados dos elementos",
+    "end_forces": "Esforços de extremidade (no sistema de coordenadas local)",
+    "exportCsv": "Exportar CSV",
+    "exportHint": "Baixe as duas tabelas de resultados nas unidades exibidas, prontas para uma planilha.",
+    "copied": "Resultados copiados para a área de transferência",
+    "copyFailed": "Não foi possível copiar os resultados para a área de transferência."
+  },
+  "materials": {
+    "addMaterial": "Adicionar material",
+    "material_library": "Biblioteca de materiais",
+    "section_library": "Biblioteca de seções"
+  },
+  "crossSections": {
+    "addCrossSection": "Adicionar seção",
+    "addPolygonal": "Seção poligonal"
+  },
+  "dialogs": {
+    "addNode": {
+      "addNewNode": "Adicionar novo nó",
+      "coordinate_x": "Coordenada X",
+      "coordinate_z": "Coordenada {v}",
+      "addNode": "Adicionar nó"
+    },
+    "common": {
+      "cancel": "Cancelar",
+      "orChooseFromLibrary": "Ou escolha da biblioteca"
+    },
+    "addElement": {
+      "fromNodeId": "Nó inicial",
+      "toNodeId": "Nó final",
+      "addElement": "Adicionar elemento",
+      "addNewElement": "Adicionar novo elemento",
+      "material": "Material",
+      "crossSection": "Seção"
+    },
+    "addNodalLoad": {
+      "addNewNodalLoad": "Adicionar nova carga nodal",
+      "addNodalLoad": "Adicionar carga nodal"
+    },
+    "addElementLoad": {
+      "addNewElementLoad": "Adicionar nova carga de elemento",
+      "addElementLoad": "Adicionar carga de elemento"
+    },
+    "addMaterial": {
+      "addNewMaterial": "Adicionar novo material",
+      "addMaterial": "Adicionar material",
+      "E": "E - Módulo de Young",
+      "G": "G - Módulo de cisalhamento",
+      "density": "ρ - densidade",
+      "alphaT": "α - Coeficiente de dilatação térmica"
+    },
+    "addCrossSection": {
+      "addNewCrossSection": "Adicionar nova seção",
+      "addCrossSection": "Adicionar seção",
+      "orDefinePolygon": "Ou defina uma forma poligonal"
+    },
+    "editNodalLoad": {
+      "editNodalLoad": "Editar carga nodal"
+    },
+    "editElementLoad": {
+      "editElementLoad": "Editar carga de elemento"
+    },
+    "update": {
+      "title": "Atualização disponível",
+      "update": "Atualizar",
+      "text1": "Estamos lançando uma atualização que exige redefinir o aplicativo. Isso significa que qualquer progresso será perdido.",
+      "text2": "Se quiser manter o progresso atual, você pode cancelar a atualização."
+    },
+    "editNode": {
+      "editNode": "Editar nó"
+    },
+    "changelog": {
+      "title": "O que há de novo?",
+      "description": "Novos recursos, melhorias e prévias do que estamos desenvolvendo.",
+      "contributors": "Contribuíram para esta versão: {names}",
+      "comingSoon": "Em breve",
+      "tryIt": "Experimentar",
+      "tried": {
+        "diagramStyles": "Os diagramas hachurados com o grau de cada trecho estão ativados.",
+        "newDrawing": "O novo desenho com diagramas hachurados está ativado."
+      }
+    },
+    "polygonSection": {
+      "title": "Nova seção poligonal",
+      "editTitle": "Editar seção poligonal",
+      "preset": "Modelo",
+      "apply": "Aplicar",
+      "snapStep": "Passo do encaixe",
+      "centerAtCentroid": "Centralizar no centroide",
+      "hint": "Arraste os vértices para movê-los, clique no ponto médio de uma aresta para inserir um vértice e dê um clique duplo num vértice para removê-lo.",
+      "outline": "Contorno",
+      "hole": "Furo",
+      "addHole": "Adicionar furo",
+      "addVertex": "Adicionar vértice",
+      "removeContour": "Remover furo",
+      "properties": "Propriedades da seção",
+      "invalidShape": "A forma deve ser um polígono simples com área positiva: sem arestas que se cruzam, e os furos devem ficar dentro do contorno.",
+      "labelInUse": "Rótulo já está em uso",
+      "save": "Salvar",
+      "editShape": "Editar forma poligonal",
+      "presets": {
+        "rectangle": "Retângulo",
+        "iSection": "Perfil I",
+        "tSection": "Perfil T",
+        "lSection": "Perfil L (cantoneira)",
+        "channel": "Perfil U",
+        "box": "Tubo retangular",
+        "circle": "Círculo",
+        "pipe": "Tubo circular"
+      },
+      "params": {
+        "b": "Largura b",
+        "h": "Altura h",
+        "tw": "Alma tw",
+        "tf": "Mesa tf",
+        "t": "Espessura t",
+        "d": "Diâmetro d",
+        "n": "Segmentos"
+      },
+      "vertices": "Vértices",
+      "legendOutline": "Contorno",
+      "legendHole": "Furo",
+      "legendPrincipal": "Eixos principais e elipse de inércia",
+      "legendCentroid": "Centroide",
+      "shape": "Forma",
+      "noShape": "Sem forma poligonal",
+      "centroidal": "baricêntrico",
+      "centroidalNote": "Todos os momentos de inércia são calculados em relação a eixos que passam pelo centroide; I₁ e I₂ são os valores principais e α é o ângulo do eixo y ao eixo 1.",
+      "outOfPlaneNote": "A seção não é simétrica em relação ao plano do pórtico. Uma análise 2D só é exata se a barra estiver contida contra deslocamento lateral (para fora da tela) e torção em todo o comprimento, por exemplo por uma laje ou por contraventamentos pouco espaçados; apoios nos nós não bastam. Uma barra livre também sofre torção porque as cargas não atuam no seu centro de cisalhamento, e essa torção não está incluída nos deslocamentos.",
+      "outOfPlaneRestrained": "Contida lateralmente e à torção em todo o comprimento: {inertia}",
+      "outOfPlaneFree": "Livre para se deslocar lateralmente (torção ainda não incluída): {inertia}"
+    },
+    "mass": {
+      "edit": "Editar massa"
+    }
+  },
+  "tooltip": {
+    "materials": {},
+    "material": {
+      "alphaT": "O coeficiente de dilatação térmica descreve como o tamanho de um objeto muda com a variação de temperatura.",
+      "e": "O módulo de Young mede a rigidez à tração ou compressão quando a força é aplicada longitudinalmente.",
+      "g": "O módulo de cisalhamento mede a resistência à deformação sob tensão de cisalhamento, indicando a rigidez do material em resposta a forças aplicadas paralelamente à superfície.",
+      "density": "Densidade é uma medida de quanta massa está contida em um determinado volume de uma substância."
+    }
+  },
+  "footer": {
+    "reportIssue": "Relatar problema",
+    "requestFeature": "Solicitar recurso",
+    "released": "lançado"
+  },
+  "sharing": {
+    "shareViaURL": "Compartilhar modelo por URL",
+    "instructions": "Clique em qualquer lugar dentro do campo para copiar o link e depois envie aos seus colaboradores.",
+    "copyCue": "Copiar link",
+    "openLink": "Abrir link",
+    "nativeShare": "Compartilhar via diálogo do sistema",
+    "linkCopied": "Link copiado para a área de transferência",
+    "copyFailed": "Não foi possível copiar automaticamente. Use os atalhos de teclado.",
+    "shortLink": "Link mais curto",
+    "shortLinkHint": "Cerca de metade do comprimento. Quem usa uma versão mais antiga do EduBeam precisa atualizar o aplicativo antes de abri-lo.",
+    "shareLayers": "Mostrar o que eu vejo",
+    "shareLayersHint": "O link abre com os diagramas, cargas e rótulos que você tem ativados."
+  },
+  "shortcuts": {
+    "title": "Atalhos de teclado",
+    "drawing": "Desenho",
+    "editing": "Edição",
+    "cancel": "Voltar a selecionar, cancelar o posicionamento",
+    "placeFreely": "Posicionar livremente, sem ajuste (segurar)",
+    "grid": "Mostrar ou ocultar a grade",
+    "snap": "Ativar ou desativar o ajuste à grade",
+    "zoom": "Aproximar e afastar",
+    "selectAll": "Selecionar tudo",
+    "save": "Salvar o projeto",
+    "exportImage": "Exportar uma imagem"
+  },
+  "tour": {
+    "menu": {
+      "title": "Menu",
+      "description": "Abra, salve e compartilhe seus projetos, exporte uma imagem, carregue um exemplo ou reinicie este tour ou a tarefa da primeira viga."
+    },
+    "undoRedo": {
+      "title": "Desfazer e refazer",
+      "description": "Volte e avance pelas suas alterações. Ctrl+Z e Ctrl+Shift+Z fazem o mesmo."
+    },
+    "tools": {
+      "title": "Ferramentas",
+      "description": "Adicione nós, elementos, apoios e cargas diretamente no desenho. Mantenha uma ferramenta pressionada ou clique no seu canto para escolher o tipo de apoio ou de carga. Os pontos se ajustam aos nós e ao meio e aos terços de um elemento; segure Alt para posicionar livremente. Teclas: V selecionar, N nó, E elemento, U apoio, L carga, D cota, Esc voltar a selecionar.",
+      "descriptionTouch": "Adicione nós, elementos, apoios e cargas diretamente no desenho: toque numa ferramenta, depois no local onde ela vai e, ao terminar, na seta. As ferramentas de apoios e cargas abrem uma lista de tipos. Os pontos se ajustam aos nós e ao meio e aos terços de um elemento. Um dedo move a vista, dois dedos fazem zoom. Arraste um nó para movê-lo, mantenha uma carga pressionada para levantá-la ou mantenha pressionado em outro lugar para abrir o menu."
+    },
+    "viewerControls": {
+      "title": "Botões de visualização",
+      "description": "Os controles do visualizador servem para centralizar ou ajustar a estrutura à tela e selecionar o que será exibido."
+    },
+    "viewerSettings": {
+      "title": "Personalizar opções de exibição",
+      "description": "Escolha o que exibir — esforço normal, esforço cortante, momento fletor, forma deformada ou tudo junto."
+    },
+    "gridUnits": {
+      "title": "Grade, encaixe e unidades",
+      "description": "G mostra a grade e S encaixa os novos nós nela. Clique nas unidades para alterá-las, o idioma ou o sistema de coordenadas."
+    },
+    "bottomBar": {
+      "title": "Adicionar, remover e modificar entidades",
+      "description": "O centro principal onde cada aspecto da sua estrutura pode ser transformado com facilidade. De nós a elementos, cargas, materiais e seções, é o local ideal para mudanças rápidas e completas."
+    },
+    "help": {
+      "title": "Ajuda",
+      "description": "O ? explica a aba aberta. O ? ao lado do título de uma coluna explica essa coluna."
+    },
+    "previousButton": "Anterior",
+    "nextButton": "Próximo",
+    "finishButton": "Concluir",
+    "close": "Fechar tour"
+  },
+  "firstBeam": {
+    "title": "Sua primeira viga",
+    "step": "Passo {n} de {total}",
+    "close": "Fechar o guia",
+    "finish": "Concluir",
+    "next": "Próximo",
+    "steps": {
+      "tool": {
+        "title": "Escolha a ferramenta",
+        "body": "Na aba {elementsTab} abaixo, clique no botão {addElement} com o ícone do cursor."
+      },
+      "draw": {
+        "title": "Desenhe a viga",
+        "body": "Clique onde a viga começa e depois onde ela termina. As extremidades se encaixam na grade."
+      },
+      "supports": {
+        "title": "Apoie a viga",
+        "body": "Clique na extremidade esquerda, abra {defineSupports} e marque Dx e D{v} para um apoio fixo. Depois clique na extremidade direita e marque D{v} para um apoio móvel."
+      },
+      "load": {
+        "title": "Carregue a viga",
+        "body": "Clique na viga, escolha {addLoad}, digite um valor em f{v} e confirme."
+      },
+      "display": {
+        "title": "Escolha o que é exibido",
+        "body": "A engrenagem no canto superior direito abre as opções de exibição: esforços internos, deformada, reações e mais. Abra-a agora."
+      },
+      "fit": {
+        "title": "Ajuste à tela",
+        "body": "Os botões no canto superior direito ajustam o modelo à tela ou o centralizam. Clique agora em ajustar à tela, e sempre que o desenho sair da vista."
+      },
+      "results": {
+        "title": "Leia os resultados",
+        "body": "O momento fletor e a deformada estão desenhados na viga e se atualizam a cada edição. Todos os nós, elementos e cargas também aparecem nas tabelas abaixo, onde você pode digitar valores exatos. {undo} traz de volta o modelo anterior."
+      }
+    }
+  },
+  "welcome": {
+    "title": "Bem-vindo ao <span class=\"edubeam\">EduBeam</span>! 🚀",
+    "description": "Modele vigas, pórticos e treliças e veja os esforços internos enquanto desenha.",
+    "start": "Como você quer começar?",
+    "showAround": "Fazer um tour",
+    "showAroundHint": "Um olhar rápido pelo visualizador, pelas opções de exibição e pela barra inferior.",
+    "drawFirstBeam": "Desenhar sua primeira viga",
+    "drawFirstBeamHint": "Um guia curto: desenhe uma viga, apoie-a e carregue-a.",
+    "openExample": "Abrir um exemplo",
+    "openExampleHint": "Comece com um modelo pronto e altere-o.",
+    "skip": "Pular por enquanto"
+  },
+  "confirmation": {
+    "clearMesh": {
+      "message": "Tem certeza de que deseja limpar a estrutura? Ctrl+Z a recupera, e ela fica em Estruturas recentes.",
+      "title": "Limpar estrutura?",
+      "materials": "Excluir materiais",
+      "crossSections": "Excluir seções"
+    },
+    "resetSettings": {
+      "title": "Redefinir configurações?",
+      "message": "Tem certeza de que deseja restaurar todas as configurações para o padrão? Esta ação não pode ser desfeita."
+    },
+    "splitElementAndPlaceNode": {
+      "title": "Confirmação de posicionamento do nó",
+      "message": "<p>Parece que você está posicionando um nó na viga {label}.</p><p class=\"mt-3\">Deseja dividir o elemento e conectar o nó, ou posicionar um nó desconectado na estrutura?</p>",
+      "split": "Conectar à estrutura"
+    },
+    "placeIndividualNode": "Posicionar nó individual"
+  },
+  "selection": {
+    "node": "Nó",
+    "element": "Elemento",
+    "dimension": "Linha de cota",
+    "nodal-load": "Carga nodal",
+    "element-load": "Carga de elemento",
+    "prescribedbc-load": "Deslocamento prescrito",
+    "nodal-mass": "Massa nodal",
+    "element-mass": "Massa do elemento"
+  },
+  "validators": {
+    "enterValue": "Insira um valor",
+    "invalidNumber": "Número inválido",
+    "positiveNumber": "Insira um número maior que zero",
+    "between": "Insira um valor entre {min} e {max}",
+    "sameNodes": "Um elemento deve ligar dois nós diferentes",
+    "materialInUse": "O material é usado pelo elemento {elements}. Reatribua-o antes de excluir o material. | O material é usado pelos elementos {elements}. Reatribua-os antes de excluí-lo.",
+    "crossSectionInUse": "A seção é usada pelo elemento {elements}. Reatribua-o antes de excluir a seção. | A seção é usada pelos elementos {elements}. Reatribua-os antes de excluí-la."
+  },
+  "solveDiagnostics": {
+    "summaryErrors": "Erros no modelo: {errors}",
+    "summaryWarnings": "Avisos no modelo: {warnings}",
+    "summaryIncomplete": "{count} partes da estrutura precisam de apoios.",
+    "incompleteChip": "Faltam apoios",
+    "hideMotion": "Ocultar o movimento",
+    "showMotion": "Mostrar o movimento",
+    "dismissWarnings": "Ocultar estes avisos",
+    "collapseErrors": "Reduzir esta mensagem",
+    "showDetails": "Mostrar detalhes",
+    "blockedTitle": "Não é possível resolver o modelo",
+    "blockedDescription": "Corrija os erros listados antes de resolver o modelo.",
+    "warningsTitle": "Avisos do modelo",
+    "warningsDescription": "O modelo foi resolvido, mas foram detectados os seguintes avisos.",
+    "incompleteTitle": "Ainda não é possível resolver",
+    "incompleteDescription": "Os resultados aparecem assim que a estrutura estiver fixada. O contorno tracejado mostra como ela ainda pode se mover.",
+    "errors": "Erros",
+    "warnings": "Avisos",
+    "incomplete": "Ainda falta",
+    "issues": {
+      "elementNodeCount": "O elemento {element} deve referenciar exatamente 2 nós.",
+      "elementSameNode": "O elemento {element} referencia o mesmo nó nas duas extremidades.",
+      "elementZeroLength": "O elemento {element} tem comprimento nulo: os nós {start} e {end} estão no mesmo ponto.",
+      "elementMissingNode": "O elemento {element} referencia o nó inexistente {node}.",
+      "elementMissingMaterial": "O elemento {element} referencia o material inexistente {material}.",
+      "elementMissingCrossSection": "O elemento {element} referencia a seção inexistente {crossSection}.",
+      "materialNotPositive": "Material {material}: {property} deve ser maior que zero.",
+      "crossSectionNotPositive": "Seção {crossSection}: {property} deve ser maior que zero.",
+      "nodalLoadMissingNode": "A carga nodal nº {index} referencia o nó inexistente {node}.",
+      "nodalLoadInvalid": "A carga nodal nº {index} contém valores inválidos.",
+      "prescribedMissingNode": "O deslocamento prescrito nº {index} referencia o nó inexistente {node}.",
+      "prescribedInvalid": "O deslocamento prescrito nº {index} contém valores inválidos.",
+      "elementLoadMissingElement": "A carga de elemento nº {index} referencia o elemento inexistente {element}.",
+      "supportedNodeNotConnected": "O nó {node} tem apoio, mas nenhum elemento está ligado a ele, então o apoio não transmite nada.",
+      "nodeNotConnected": "O nó {node} não está ligado a nenhum elemento e é ignorado pelo solver.",
+      "insufficientSupports": "O modelo precisa de pelo menos 3 GLs restringidos para ser estável na análise 2D.",
+      "needsSupports": "A estrutura precisa de apoios para poder ser resolvida.",
+      "partUnsupported": "Uma parte separada da estrutura (nós {nodes}) tem menos de 3 GLs restringidos e pode se mover livremente.",
+      "partNeedsSupports": "A parte com os nós {nodes} precisa de apoios.",
+      "mechanism": "A estrutura tem apoios suficientes, mas eles não a fixam: ela ainda pode {motion}. Apoios todos paralelos, ou cujas linhas de ação se encontram num único ponto, deixam a estrutura livre para se mover.",
+      "mechanismShort": "Os apoios não fixam a estrutura: ela ainda pode {motion}.",
+      "partMechanism": "Uma parte separada da estrutura (nós {nodes}) tem apoios suficientes, mas eles não a fixam: ela ainda pode {motion}. Apoios todos paralelos, ou cujas linhas de ação se encontram num único ponto, deixam a estrutura livre para se mover.",
+      "partMechanismShort": "A parte com os nós {nodes} não está fixada: ela ainda pode {motion}.",
+      "hingeMechanism": "Os apoios fixam a estrutura, mas ela ainda é um mecanismo: suas barras podem girar em torno das articulações do nó {nodes}. Remova uma articulação ou adicione uma barra ou um apoio que impeça o movimento. | Os apoios fixam a estrutura, mas ela ainda é um mecanismo: suas barras podem girar em torno das articulações dos nós {nodes}. Remova uma articulação ou adicione uma barra ou um apoio que impeça o movimento.",
+      "hingeMechanismShort": "As articulações do nó {nodes} deixam a estrutura se mover. | As articulações dos nós {nodes} deixam a estrutura se mover.",
+      "motion": {
+        "horizontal": "deslizar horizontalmente",
+        "vertical": "se mover verticalmente",
+        "rotation": "girar livremente",
+        "mixed": "se mover como corpo rígido"
+      },
+      "unstable": "A estrutura é instável. Movimentos praticamente sem resistência: {dofs}. Adicione um apoio ou um elemento, remova uma rótula de extremidade ou verifique a rigidez da seção.",
+      "unstableShort": "A estrutura é instável: move-se quase sem resistência.",
+      "unstableDof": {
+        "dx": "nó {node} na horizontal (Dx)",
+        "dz": "nó {node} na vertical (D{v})",
+        "ry": "nó {node} em rotação (R{r})",
+        "other": "nó {node} no GL {dof}"
+      },
+      "unstableMore": "{list} e mais {count}",
+      "singularMatrix": "A estrutura é um mecanismo: a matriz de rigidez é singular. Verifique se cada parte está fixada por pelo menos 3 restrições e se as rótulas de extremidade não deixam uma barra livre para girar.",
+      "singularMatrixShort": "A estrutura é um mecanismo: pode se mover sem resistência.",
+      "solverFailed": "O solver falhou devido a uma inconsistência interna do modelo. Revise as referências e as cargas do modelo."
+    }
+  },
+  "loadType": {
+    "loadType": "Tipo de carga",
+    "concentrated": "Carga concentrada",
+    "trapezoidal": "Carga trapezoidal",
+    "udl": "Carga distribuída uniforme",
+    "temperature": "Carga térmica"
+  },
+  "dimensioning": {
+    "add_dimension": "Adicionar cota",
+    "add_along_element": "Cotar o elemento {label}"
+  },
+  "warnings": {
+    "noMaterialsDefined": "Nenhum material definido.",
+    "noCrossSectionsDefined": "Nenhuma seção definida.",
+    "importFailed": "Não foi possível importar o arquivo. Verifique o formato do arquivo.",
+    "sessionLoadCasesSkipped": "Esta sessão do EduBeam tem vários casos de carga, mas só é possível abrir um. Aberto: {loaded}. Não abertos: {skipped}.",
+    "prescribedDisplacementExists": "Já existe um deslocamento prescrito para este nó. Remova-o primeiro.",
+    "addMaterialFirst": "Adicione um material primeiro.",
+    "addCrossSectionFirst": "Adicione uma seção primeiro.",
+    "selectMaterialAndCrossSection": "Selecione um material e uma seção.",
+    "labelInUse": "O rótulo {label} já está em uso.",
+    "noMaterialOrCrossSection": "O elemento não especifica material ou seção.",
+    "elementMissing": "O elemento {label} não existe mais.",
+    "nodeMissing": "O nó {label} não existe mais."
+  },
+  "help": {
+    "aria": "Mostrar ajuda",
+    "readMore": "Saiba mais na documentação",
+    "troubleshooting": "Solução de problemas",
+    "nodes": {
+      "title": "Nós",
+      "body": "Os nós são os pontos que mantêm a estrutura unida. Coordenadas, apoios, rótulas e as cargas aplicadas são definidos nó a nó."
+    },
+    "supports": {
+      "title": "Apoios",
+      "body": "Marque um grau de liberdade para restringi-lo: Dx e D{v} travam a translação e R{r} a rotação. A estrutura precisa de pelo menos três restrições independentes."
+    },
+    "elements": {
+      "title": "Elementos",
+      "body": "Os elementos ligam dois nós e carregam um material e uma seção. Liberar uma extremidade transforma a viga em barra rotulada ou de treliça."
+    },
+    "loads": {
+      "title": "Cargas",
+      "body": "As cargas atuam nos nós ou ao longo dos elementos. Valores positivos seguem os eixos globais, com z apontando para baixo.",
+      "bodyYUp": "As cargas atuam nos nós ou ao longo dos elementos. Valores positivos seguem os eixos globais, com y apontando para cima."
+    },
+    "nodalLoads": {
+      "title": "Cargas nodais",
+      "body": "Uma carga nodal aplica uma força ou um momento diretamente no nó. Deslocamentos prescritos permitem impor um recalque de apoio."
+    },
+    "elementLoads": {
+      "title": "Cargas de elemento",
+      "body": "Atuam ao longo da barra: uniforme, trapezoidal, concentrada ou térmica. Podem ser dadas em eixos globais ou locais."
+    },
+    "materials": {
+      "title": "Materiais",
+      "body": "Um material guarda o módulo de Young, o de cisalhamento, a densidade e a dilatação térmica. Uma análise estática usa E, G para a deformação por cisalhamento e α para as cargas térmicas; a densidade não entra."
+    },
+    "crossSections": {
+      "title": "Seções",
+      "body": "A seção fornece a área e o momento de inércia usados na rigidez. Escolha uma da biblioteca ou desenhe seu próprio polígono."
+    },
+    "hinges": {
+      "title": "Rótulas de extremidade",
+      "body": "A caixa libera o momento fletor naquela extremidade do elemento. Marque as duas para uma barra de treliça e apenas uma para uma rótula no pórtico."
+    },
+    "signConvention": {
+      "title": "Convenção de sinais",
+      "body": "O eixo global z aponta para baixo, então um Fz ou fz positivo age para baixo e My é positivo no sentido anti-horário. Cargas no sistema local acompanham o elemento.",
+      "bodyYUp": "O eixo global y aponta para cima, então um Fy ou fy positivo age para cima e Mz é positivo no sentido anti-horário. Cargas no sistema local acompanham o elemento."
+    },
+    "results": {
+      "title": "Resultados",
+      "body": "Depois de resolver o modelo você tem esforço normal, cortante, momento fletor, deformada e reações, em diagramas e em tabelas."
+    },
+    "diagrams": {
+      "title": "Diagramas de resultados",
+      "body": "Estes botões desenham o esforço normal, o cortante, o momento fletor, a deformada e as reações sobre o modelo. N é positivo à tração e M{r} com tração na fibra inferior."
+    },
+    "endForces": {
+      "title": "Esforços de extremidade",
+      "body": "X12, Z12 e M12 atuam no nó inicial e X21, Z21 e M21 no nó final, sempre no sistema local do elemento, que vai do nó inicial ao final."
+    },
+    "settings": {
+      "title": "Unidades e configurações",
+      "body": "Idioma, unidades, escala da visualização, cores e atalhos ficam aqui. As unidades apenas convertem os valores, não alteram o modelo."
+    },
+    "sharing": {
+      "title": "Salvar e compartilhar",
+      "body": "Salve o modelo como arquivo, copie um link que carrega toda a estrutura ou incorpore um visualizador somente leitura na sua página."
+    }
+  },
+  "exportImage": {
+    "title": "Exportar imagem",
+    "transparentBackground": "Fundo transparente",
+    "download": "Baixar PNG",
+    "downloadSvg": "Baixar SVG",
+    "copyToClipboard": "Copiar para a área de transferência",
+    "copied": "Imagem copiada para a área de transferência",
+    "exported": "Imagem exportada",
+    "failed": "Não foi possível renderizar a imagem.",
+    "previewAlt": "Pré-visualização da imagem exportada",
+    "instructions": "O desenho é refeito para o tamanho escolhido, então linhas e rótulos mantêm sua espessura real. O mesmo tamanho sempre enquadra a estrutura da mesma forma — útil para exportar M, N e V lado a lado.",
+    "width": "Largura",
+    "height": "Altura",
+    "lockAspect": "Manter proporção",
+    "fitPreview": "Ajustar",
+    "actualSize": "Tamanho real",
+    "preview": "Pré-visualização",
+    "fitAll": "Ajustar tudo",
+    "window": "Janela…",
+    "pickWindowHint": "Arraste um retângulo sobre o desenho para exportar",
+    "dragEdge": "Arraste para expandir ou recortar este lado",
+    "scale": "Escala",
+    "scaleCaption": "1 m do modelo equivale a {cm} cm no papel (96 DPI). Role sobre a pré-visualização para aplicar zoom.",
+    "doesNotFit": "Nem tudo cabe neste tamanho: os diagramas, cargas e rótulos ultrapassam a borda em cerca de {px} px. Reduza os diagramas (agora {diagrams} px) ou aumente a tela.",
+    "shrinkDiagrams": "Reduzir diagramas",
+    "enlargeCanvas": "Aumentar tela",
+    "diagramHeight": "Altura dos diagramas",
+    "shrinkNotEnough": "Diagramas menores não bastam aqui — só as cargas e os rótulos já precisam de mais espaço. Aumente a tela."
+  },
+  "examples": {
+    "title": "Exemplos",
+    "instructions": "Abra um modelo pronto para explorar. Ele substitui o atual, e Ctrl+Z traz o seu de volta.",
+    "moreInDocs": "Mais exemplos e exercícios",
+    "items": {
+      "welcome": {
+        "title": "Viga hiperestática",
+        "blurb": "Viga hiperestática de 3 m, engastada e com apoio móvel, sob carga distribuída uniforme de 10 kN/m."
+      },
+      "cantilever": {
+        "title": "Viga em balanço",
+        "blurb": "Balanço de 4 m resistindo a uma carga nodal de 18 kN para baixo, destacando a curvatura e o deslocamento da extremidade."
+      },
+      "pratt": {
+        "title": "Treliça Warren",
+        "blurb": "Treliça Warren simples com cargas de 8 kN nos nós, mostrando a distribuição dos esforços normais e os deslocamentos."
+      },
+      "continuous": {
+        "title": "Viga contínua de três vãos",
+        "blurb": "Vãos de 5+6+5 m com carga distribuída + concentrada + distribuída para comparar a curvatura e as rotações nos apoios."
+      },
+      "portal": {
+        "title": "Pórtico sob caso de carga",
+        "blurb": "Viga de 8 m sobre pilares de 6 m sob carga distribuída de cobertura e cargas lateral e vertical nos nós de canto, para verificar deslocamento lateral e flexão."
+      },
+      "temperature": {
+        "title": "Carga térmica",
+        "blurb": "Viga biapoiada de 8 m com carga térmica uniforme e não uniforme."
+      },
+      "massOnCantilever": {
+        "title": "Massa numa consola",
+        "blurb": "Uma massa de 500 kg numa consola leve de 3 m: um modo transversal para verificar à mão, ω² = 3EI/mL³."
+      },
+      "shearFrame": {
+        "title": "Pórtico de dois pisos",
+        "blurb": "Lajes rígidas de 4 t sobre pilares flexíveis: no 1.º modo os pisos oscilam juntos, no 2.º em oposição."
+      },
+      "beamOwnMass": {
+        "title": "Viga com massa própria",
+        "blurb": "Viga simplesmente apoiada de 6 m com 50 kg/m: os seus modos são meias ondas senoidais, (nπ/L)²√(EI/μ)."
+      }
+    }
+  },
+  "recentStructures": {
+    "title": "Estruturas recentes",
+    "instructions": "As últimas {count} estruturas limpas ou substituídas ficam guardadas neste navegador. Restaurar uma substitui a estrutura atual, e Ctrl+Z a recupera.",
+    "empty": "Ainda não há nada. Quando você limpar uma estrutura ou abrir outra por cima, ela ficará guardada aqui.",
+    "restore": "Restaurar",
+    "remove": "Remover",
+    "counts": "Nós: {nodes} · Elementos: {elements}",
+    "linkNotice": "Estrutura compartilhada aberta. A anterior está em Estruturas recentes.",
+    "show": "Mostrar",
+    "reasons": {
+      "clear": "Limpa",
+      "link": "Substituída por um link compartilhado",
+      "file": "Substituída por um arquivo aberto",
+      "example": "Substituída por um exemplo",
+      "firstBeam": "Substituída pela tarefa “primeira viga”",
+      "restore": "Substituída por uma estrutura restaurada"
+    }
+  },
+  "library": {
+    "name": {
+      "steel": "Aço",
+      "steelHss": "Aço HSS",
+      "stainlessSteel": "Aço inoxidável",
+      "aluminum": "Alumínio",
+      "concrete": "Concreto",
+      "timber": "Madeira",
+      "castIron": "Ferro fundido",
+      "copper": "Cobre",
+      "brass": "Latão",
+      "bronze": "Bronze",
+      "titanium": "Titânio",
+      "glass": "Vidro",
+      "polycarbonate": "Policarbonato",
+      "rect": "Retângulo",
+      "square": "Quadrado",
+      "circular": "Circular"
+    },
+    "qualifier": {
+      "gray": "cinzento",
+      "lightweight": "leve",
+      "sodaLime": "sodocálcico",
+      "quasiIsotropic": "quase isotrópico",
+      "rigid": "rígido",
+      "acrylic": "acrílico",
+      "approx": "aprox."
+    }
+  },
+  "report": {
+    "column": "Em coluna",
+    "row": "Em linha",
+    "no_results": "Exibido depois de resolvida a estrutura",
+    "guides": "Linhas de guia",
+    "print": "Imprimir",
+    "paper": "Papel",
+    "portrait": "Retrato",
+    "landscape": "Paisagem"
+  },
+  "languageOffer": {
+    "message": "O EduBeam está disponível em português.",
+    "switch": "Mudar para português",
+    "dismiss": "Não, obrigado"
+  },
+  "analysis": {
+    "title": "Análise",
+    "static": "Estática linear",
+    "modal": "Modal",
+    "mode": "Modo",
+    "modeOf": "Modo {n} de {count}",
+    "previousMode": "Modo anterior",
+    "nextMode": "Próximo modo",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "noMass": "Coloque uma massa num nó ou ao longo de um elemento para ver como a estrutura vibra.",
+    "modeShape": "Forma modal",
+    "masses": "Massas",
+    "noModes": "As massas estão onde nada se pode mover: coloque uma onde a estrutura possa vibrar.",
+    "shapeNote": "Modo {n} nos nós, escalado para que o maior deslocamento seja 1; as rotações na mesma proporção.",
+    "modes": "Modos"
+  },
+  "aiAssistant": {
+    "title": "AI Assistant",
+    "subtitle": "Explain the current model results and answer beginner questions",
+    "disclaimer": "AI answers are for reference only. Check the design against the applicable code yourself.",
+    "explain": "Explain results",
+    "beginner": "Ask a beginner question",
+    "check": "Check model issues",
+    "placeholder": "Ask a question, e.g. Why is the bending moment largest at midspan?",
+    "send": "Send",
+    "clear": "Clear chat",
+    "thinking": "Analysing the model…",
+    "error": "Request failed",
+    "welcome": "Hi! I can explain the results of the current structure or clarify concepts such as beams, supports and loads. Try one of the questions above."
+  }
+}

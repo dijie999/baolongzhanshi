@@ -1,0 +1,610 @@
+// assets/vuetifyTheme.scss
+$font: 'Barlow', sans-serif;
+
+@use 'vuetify' with (
+  $body-font-family: $font
+);
+
+@import url('https://fonts.googleapis.com/css?family=Barlow:300,400,500,700|Lobster&display=swap');
+
+:root {
+  --mx-menu-backgroud-radius: 8px;
+}
+
+.v-main {
+  height: 100dvh !important; /* Fallback for browsers that do not support Custom Properties */
+  height: calc(var(--dvh, 1dvh) * 100 - 48px) !important;
+}
+
+.app-title,
+.edubeam {
+  font-family: 'Lobster', 'Barlow', sans-serif;
+  font-weight: normal;
+}
+
+html,
+body,
+#app,
+.v-application,
+.v-application__wrap,
+.v-navigation-drawer {
+  height: 100dvh !important; /* Fallback for browsers that do not support Custom Properties */
+  height: calc(var(--dvh, 1dvh) * 100) !important;
+  min-height: 100dvh !important; /* Fallback for browsers that do not support Custom Properties */
+  min-height: calc(var(--dvh, 1dvh) * 100) !important;
+  overflow: hidden;
+}
+
+/*
+ * No double-tap zoom: on an iPhone two quick taps on undo or on a table's buttons zoomed the page
+ * instead of pressing the button twice. Pinching the page still zooms.
+ */
+html {
+  touch-action: manipulation;
+}
+
+.pointer-events-none {
+  pointer-events: none;
+}
+
+/* Transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Popper Transition */
+
+.v-popper__popper {
+  font-size: 14px !important;
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+/*
+ * The app's own fields, tables and lines: the light values as they always were, and the dark theme's
+ * a step up from the website's night page (www.edubeam.app), so a table reads as a sheet on it.
+ */
+:root {
+  --eb-ui-field: #fff;
+  --eb-ui-field-muted: #eee;
+  --eb-ui-field-disabled: #f5f5f5;
+  --eb-ui-disabled-text: rgba(0, 0, 0, 0.38);
+  --eb-ui-line: #ddd;
+  --eb-ui-row: #ffffff;
+  --eb-ui-row-alt: #f8f8f8;
+  --eb-ui-row-hover: #eee;
+  --eb-ui-row-selected: #ecedf7;
+  --eb-ui-scrollbar: #c9d1d4;
+  --eb-ui-scrollbar-hover: #a8bbbf;
+}
+
+.v-theme--dark {
+  --eb-ui-field: #0d1019;
+  --eb-ui-field-muted: #1c2030;
+  --eb-ui-field-disabled: #10131c;
+  --eb-ui-disabled-text: rgba(228, 230, 236, 0.38);
+  --eb-ui-line: #232838;
+  --eb-ui-row: #131623;
+  --eb-ui-row-alt: #161a27;
+  --eb-ui-row-hover: #1d2131;
+  --eb-ui-row-selected: #24284a;
+  --eb-ui-scrollbar: #262b3b;
+  --eb-ui-scrollbar-hover: #343a4f;
+
+  // Checked boxes, radios and switches in the brand's violet, as the website's controls are: white
+  // ones were the brightest thing on the screen. One given a colour of its own keeps it.
+  .v-selection-control--dirty .v-selection-control__wrapper:not([class*='text-']) .v-selection-control__input {
+    color: rgb(var(--v-theme-primary));
+  }
+
+  // The header and the bars of tabs: lines, not slabs, and the open tab underlined in the brand's violet
+  .v-app-bar.bg-appbar {
+    border-bottom: 1px solid var(--eb-ui-line);
+  }
+
+  .v-tabs:is(.bg-appbar, .bg-secondary) .v-tab.v-tab--selected {
+    background: rgba(111, 115, 242, 0.1) !important;
+    box-shadow: inset 0 -2px 0 rgb(var(--v-theme-primary));
+  }
+
+  .v-tab__slider {
+    color: rgb(var(--v-theme-primary));
+  }
+
+  // What floats over the drawing outlined, as a shadow does not show on the dark
+  .svg-viewer :is(.bg-panel, #toolRail, .tool-rail) {
+    outline: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  // A table's buttons a step behind its values, coming forward to the pointer
+  .v-table .v-btn .v-icon {
+    opacity: 0.72;
+    transition: opacity 0.12s;
+  }
+
+  .v-table .v-btn:hover .v-icon {
+    opacity: 1;
+  }
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--eb-ui-scrollbar);
+  border-radius: 20px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--eb-ui-scrollbar-hover);
+}
+
+.shape-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 28px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:hover {
+    background: rgba(var(--v-theme-primary), 0.1);
+  }
+}
+
+.derived-value {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-left: 4px;
+  opacity: 0.8;
+  cursor: help;
+}
+
+.inline-edit {
+  display: flex;
+  align-items: center;
+  background: var(--eb-ui-field);
+  border: thin solid var(--eb-ui-line);
+  border-radius: 4px;
+  box-sizing: content-box;
+  width: 100%;
+
+  .v-selection-control--density-compact {
+    margin-right: 8px;
+    height: 20px !important;
+    width: 20px !important;
+  }
+}
+
+input.inline-edit:disabled {
+  background: var(--eb-ui-field-disabled);
+  color: var(--eb-ui-disabled-text);
+  cursor: not-allowed;
+}
+
+.inline-edit-group.disabled {
+  .input-before,
+  .input-after {
+    color: var(--eb-ui-disabled-text);
+    background: var(--eb-ui-field-disabled);
+  }
+}
+
+.hinges .v-selection-control--density-compact {
+  height: 20px !important;
+  width: 20px !important;
+
+  > * {
+    height: 20px !important;
+    width: 20px !important;
+  }
+}
+
+input.inline-edit {
+  padding: 1px 6px;
+}
+
+div.inline-edit.fw {
+  width: 90px;
+}
+
+.inline-edit-group {
+  display: flex;
+  &:has(.input-before) .inline-edit {
+    border-left: none;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+
+  &:has(.input-after) {
+    .inline-edit {
+      border-right: none;
+      border-top-right-radius: 0;
+      border-bottom-right-radius: 0;
+    }
+  }
+}
+
+.inline-edit-group.load {
+  .input-before,
+  .input-after {
+    min-width: 28px;
+  }
+  &:has(.input-before) .inline-edit {
+    width: 60px;
+  }
+
+  &:has(.input-after) {
+    .input-after {
+      width: 48px;
+    }
+  }
+}
+
+.input-before,
+.input-after {
+  border: thin solid var(--eb-ui-line);
+  border-radius: 4px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  background: var(--eb-ui-field-muted);
+  padding: 0 5px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.input-after {
+  border-radius: 0px;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  font-weight: normal;
+  background: var(--eb-ui-field);
+}
+
+select.mini-select {
+  background-color: var(--eb-ui-field);
+  color: inherit;
+  border: thin solid var(--eb-ui-line);
+  border-radius: 4px;
+  display: inline-block;
+  font: inherit;
+  line-height: 1.5em;
+  padding: 1px 6px;
+  padding-right: 24px;
+  min-width: 100px;
+
+  background-image:
+    linear-gradient(45deg, transparent 50%, gray 50%), linear-gradient(135deg, gray 50%, transparent 50%),
+    linear-gradient(to right, var(--eb-ui-line), var(--eb-ui-line));
+  background-position:
+    calc(100% - 12px) calc(0.5em + 2px),
+    calc(100% - 7px) calc(0.5em + 2px),
+    calc(100% - 1.5em) 0em;
+  background-size:
+    5.25px 5px,
+    5.25px 5px,
+    1px 1.75em;
+  background-repeat: no-repeat;
+}
+
+.v-btn {
+  letter-spacing: -0.5px;
+  word-spacing: 2px;
+}
+
+.v-label {
+  letter-spacing: -0.5px;
+}
+
+.v-data-table-footer {
+  display: none !important;
+}
+
+.no-overlay {
+  .v-overlay__scrim {
+    display: none !important;
+  }
+
+  justify-content: start;
+  align-items: start;
+}
+
+.selection-tooltip {
+  //border: thin solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgb(var(--v-theme-surface));
+  z-index: 101;
+  width: 210px;
+}
+
+.v-window__container {
+  transition: none;
+}
+
+.v-tabs:is(.bg-primary, .bg-appbar) {
+  .v-tab-item--selected,
+  .v-tab.v-tab--selected {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06)) !important;
+    box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.35);
+  }
+}
+
+// Bottom bar table
+.v-table {
+  --v-table-header-height: 26px;
+  --v-table-row-height: 32px;
+  --fixed-column-size: 48px;
+  overflow-x: visible;
+  position: relative;
+  .v-table__wrapper {
+    overflow-x: auto;
+    //padding-left: var(--fixed-column-size);
+  }
+  table {
+    border-bottom: 1px solid var(--eb-ui-line);
+  }
+  thead {
+  }
+  table tr:nth-child(even) td {
+    background: var(--eb-ui-row) !important;
+  }
+  table tr:nth-child(odd) td {
+    background: var(--eb-ui-row-alt) !important;
+  }
+  table tr:hover td {
+    background: var(--eb-ui-row-hover) !important;
+  }
+  &.fixed-left-col {
+    th:nth-of-type(1),
+    td:nth-of-type(1) {
+      position: sticky !important;
+      min-width: var(--fixed-column-size);
+      left: 0px;
+      z-index: 1;
+    }
+  }
+  th {
+    z-index: 2;
+  }
+}
+
+.v-table table tr.selected td {
+  background: var(--eb-ui-row-selected) !important;
+}
+
+.v-table > .v-table__wrapper > table > tbody > tr > td,
+.v-table > .v-table__wrapper > table > tbody > tr > th,
+.v-table > .v-table__wrapper > table > thead > tr > td,
+.v-table > .v-table__wrapper > table > thead > tr > th,
+.v-table > .v-table__wrapper > table > tfoot > tr > td,
+.v-table > .v-table__wrapper > table > tfoot > tr > th {
+  //padding: 0 4px;
+}
+
+.v-toolbar.w-auto .v-toolbar__content {
+  width: auto !important;
+}
+
+.v-table {
+  //min-width: fit-content !important;
+  //overflow-x: auto !important;
+
+  th {
+    white-space: nowrap;
+  }
+}
+
+.widget__modal-container__item.modal-container {
+  display: none;
+}
+
+.draggable .drag-handle {
+  cursor: pointer;
+}
+
+.draggable {
+  top: 0;
+  position: absolute;
+
+  z-index: 300 !important;
+  &:hover {
+    z-index: 1000 !important;
+  }
+}
+
+.menu-select .v-field {
+  border-radius: 0 !important;
+}
+
+// The canvas menu's dark look in the app's colours, not the library's grey (see optionsCtxMenu.theme)
+.mx-context-menu.dark {
+  --mx-menu-backgroud: #191d2c;
+  --mx-menu-hover-backgroud: #24284a;
+  --mx-menu-active-backgroud: #2b3060;
+  --mx-menu-open-backgroud: #24284a;
+  --mx-menu-open-hover-backgroud: #24284a;
+  --mx-menu-divider: #232838;
+  --mx-menu-text: #e4e6ec;
+  --mx-menu-hover-text: #ffffff;
+  --mx-menu-active-text: #ffffff;
+  --mx-menu-disabled-text: #6b7186;
+  outline: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.mx-context-menu {
+  padding: 0;
+  //overflow: hidden;
+  box-shadow:
+    0px 2px 1px -1px var(--v-shadow-key-umbra-opacity, rgba(0, 0, 0, 0.2)),
+    0px 1px 1px 0px var(--v-shadow-key-penumbra-opacity, rgba(0, 0, 0, 0.14)),
+    0px 1px 3px 0px var(--v-shadow-key-ambient-opacity, rgba(0, 0, 0, 0.12)) !important;
+  .mx-context-menu-items {
+    .mx-context-menu-item-wrapper:first-child .mx-context-menu-item {
+      border-top-left-radius: var(--mx-menu-backgroud-radius);
+      border-top-right-radius: var(--mx-menu-backgroud-radius);
+    }
+    .mx-context-menu-item-wrapper:last-child .mx-context-menu-item {
+      border-bottom-left-radius: var(--mx-menu-backgroud-radius);
+      border-bottom-right-radius: var(--mx-menu-backgroud-radius);
+    }
+  }
+
+  .mx-context-menu-item-sperator {
+    padding: 0;
+  }
+
+  .mx-context-menu-item .mx-item-row:first-child {
+    flex-grow: 1;
+  }
+}
+
+.v-list-item--density-compact.v-list-item--one-line {
+  min-height: 33px;
+}
+
+// fix dialog
+.v-dialog > .v-overlay__content > .v-card > .v-card-text,
+.v-dialog > .v-overlay__content > form > .v-card > .v-card-text {
+  padding: 0px 16px 10px;
+  letter-spacing: normal;
+}
+
+.v-dialog > .v-overlay__content > .v-card > .v-card-title {
+  font-weight: bold;
+}
+
+// onboarding
+:root {
+  --v-onboarding-overlay-z: 1000;
+  --v-onboarding-step-z: 1001;
+}
+
+// TODO: Hack, v-window-item has inline style of display none, unable to determine why
+.v-window-item.v-window-item--active {
+  display: block !important;
+}
+
+.warning {
+  position: absolute;
+  top: 64px;
+  left: 24px;
+  z-index: 55;
+}
+
+// On a phone the display options fill the top of the viewer, so the model's messages go to the
+// bottom, above the axis icon, where nothing covers them.
+@media (max-width: 599.98px) {
+  .warning {
+    top: auto;
+    bottom: 96px;
+    right: 16px;
+    left: 16px;
+  }
+}
+
+// Prevent line wrap in selection label
+.v-selection-control .v-label {
+  white-space: nowrap !important;
+}
+
+// SVGViewer related classes
+// TODO: Must be moved here from scoped component styles
+
+.dimensioning {
+  pointer-events: none;
+
+  polyline.drawable {
+    stroke: var(--eb-ink, #000);
+    stroke-width: 1px;
+    fill: none;
+    vector-effect: non-scaling-stroke;
+  }
+
+  text {
+    text-anchor: middle;
+    dominant-baseline: text-bottom;
+    pointer-events: visiblePainted;
+    cursor: inherit;
+  }
+
+  &.dimensioning--interactive {
+    pointer-events: auto;
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &:hover:not(.selected) {
+      polyline.drawable {
+        stroke: var(--eb-ink-hover, #222);
+        stroke-width: 2px;
+      }
+
+      text {
+        fill: var(--eb-ink-hover, #222);
+      }
+    }
+  }
+
+  &.selected {
+    polyline.drawable {
+      stroke-width: 2px;
+      stroke: var(--eb-select, rgb(0, 94, 255));
+    }
+
+    text {
+      fill: var(--eb-select, rgb(0, 94, 255));
+      font-weight: 600;
+    }
+  }
+
+  .handle {
+    pointer-events: stroke;
+  }
+
+  .endpoint {
+    stroke: var(--eb-ink, #000);
+    stroke-width: 1.5px;
+    fill: var(--eb-paper, #fff);
+    vector-effect: non-scaling-stroke;
+    pointer-events: all;
+    cursor: move;
+
+    &.snapped {
+      fill: var(--eb-select, rgb(0, 94, 255));
+      stroke: var(--eb-select, rgb(0, 94, 255));
+    }
+  }
+
+  &.selected {
+    .endpoint.free {
+      stroke: var(--eb-select, rgb(0, 94, 255));
+    }
+  }
+}
+
+#sentry-feedback {
+  --background: rgb(var(--v-theme-primary));
+  --font-size: 14px;
+  --font-family: 'Barlow', sans-serif;
+}
