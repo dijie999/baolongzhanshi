@@ -118,6 +118,15 @@ export default defineConfig({
     },
   },
 
+  preview: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8787',
+        changeOrigin: true,
+      },
+    },
+  },
+
   build: {
     /*
      * Generated for Sentry, but not pointed at from the bundle.
