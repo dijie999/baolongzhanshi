@@ -92,6 +92,16 @@ Rules:
 
 - SVG export (`src/utils/exportImage.ts`) is validated against Word and Inkscape/Overleaf. Don't change serialization rules on theory alone: export a real file, inspect it, and render it (e.g. with `cairosvg`) before and after.
 
+## Development Log (DEVLOG.md)
+
+Process traceability is required for this project: two contributors make changes through WorkBuddy independently and merge later.
+
+- After completing ANY code change (feature, fix, refactor, config), append one entry to `DEVLOG.md` at the repo root, appended at the very end (never rewrite or delete earlier entries).
+- Entry format is documented at the top of `DEVLOG.md`: date/time, contributor name, request, what changed, files touched, and commit hash (`pending` if not committed yet).
+- Ask the contributor for their name if unknown; do not guess or use an AI name as the author.
+- Keep each entry to 3-6 lines, in the language the contributor used.
+- This log is the human-readable process record; git commit subjects still follow the convention below.
+
 ## Commits, PRs and Releases
 
 - Work on `dev`. `main` is production (run.edubeam.app); both branches deploy to Cloudflare Pages on push.
