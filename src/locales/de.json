@@ -893,6 +893,9 @@
     "welcome": "Hi! I can explain the results of the current structure or clarify concepts such as beams, supports and loads. Try one of the questions above.",
     "promptGuide": "Guide me step by step through the current model: first list the applicable formulas and their conditions, then let me substitute values and check each step. Do not reveal the final numerical answer until I have worked it out and you reach the review stage.",
     "promptFormula": "Only list the applicable formulas and their conditions for the current model. Do not substitute numbers and do not give any result.",
-    "promptVerify": "I will submit my calculation step. Check my formula choice, substitution, units, signs and arithmetic. If something is wrong, point out the problem and give a hint only - do not give the correct answer."
+    "promptVerify": "I will submit my calculation step. Check my formula choice, substitution, units, signs and arithmetic. If something is wrong, point out the problem and give a hint only - do not give the correct answer.",
+    "showPanel": "KI-Assistent anzeigen",
+    "hidePanel": "KI-Assistent ausblenden",
+    "choose": "Schritt wählen oder selbst eingeben:"
   }
 }

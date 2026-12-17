@@ -2,6 +2,7 @@ import type { AiMessage } from '@/utils/aiContext';
 
 export interface AiReply {
   reply: string;
+  choices: string[];
   usage: Record<string, unknown> | null;
   model: string;
 }
@@ -30,5 +31,8 @@ export async function askAI(messages: readonly AiMessage[], context: string, sig
   const result = data as Partial<AiReply>;
   if (typeof result.reply !== 'string') throw new Error('AI 响应中没有可用内容');
 
-  return { reply: result.reply, usage: result.usage ?? null, model: result.model ?? 'deepseek' };
+  const choices = Array.isArray(result.choices)
+    ? result.choices.filter((c): c is string => typeof c === 'string' && c.trim().length > 0).slice(0, 6)
+    : [];
+  return { reply: result.reply, choices, usage: result.usage ?? null, model: result.model ?? 'deepseek' };
 }

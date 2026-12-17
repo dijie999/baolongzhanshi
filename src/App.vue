@@ -40,6 +40,7 @@ import RecentStructures from '@/components/dialogs/RecentStructures.vue';
 import ExportImage from '@/components/dialogs/ExportImage.vue';
 import Changelog from '@/components/dialogs/Changelog.vue';
 import Editor from '@/views/Editor.vue';
+import AIAssistant from '@/components/AIAssistant.vue';
 import { useProjectStore } from './store/project';
 import { useAppStore } from './store/app';
 import { startFirstBeam } from './utils/startFirstBeam';
@@ -241,6 +242,34 @@ onMounted(() => {
 });
 
 const appStore = useAppStore();
+
+// The AI tutor sits beside the drawing. Its divider is dragged like the bottom bar's,
+// but horizontally and over the whole window so the pointer cannot outrun a small element.
+const aiResizing = ref(false);
+const AI_PANEL_MIN = 320;
+const onAiResizeStart = (e: PointerEvent) => {
+  if (!(e.target instanceof Element) || !e.target.closest('[data-ai-resizer]')) return;
+  aiResizing.value = true;
+  document.getSelection()?.removeAllRanges();
+};
+const onAiResizeMove = (e: PointerEvent) => {
+  if (!aiResizing.value) return;
+  const max = Math.max(AI_PANEL_MIN, window.innerWidth - 420);
+  appStore.aiPanelWidth = Math.min(max, Math.max(AI_PANEL_MIN, window.innerWidth - e.clientX));
+};
+const onAiResizeEnd = () => {
+  aiResizing.value = false;
+};
+onMounted(() => {
+  window.addEventListener('pointermove', onAiResizeMove);
+  window.addEventListener('pointerup', onAiResizeEnd);
+  window.addEventListener('pointercancel', onAiResizeEnd);
+});
+onUnmounted(() => {
+  window.removeEventListener('pointermove', onAiResizeMove);
+  window.removeEventListener('pointerup', onAiResizeEnd);
+  window.removeEventListener('pointercancel', onAiResizeEnd);
+});
 
 /** From the notice of a feature tried from the changelog: where it is set for good. */
 const openTriedSettings = () => {
@@ -589,6 +618,17 @@ const app_commit = APP_COMMIT;
 
       <!-- Light or dark at a click, as the website's header has it; System is in the settings -->
       <v-btn
+        v-if="!appStore.inViewerMode"
+        icon
+        :color="appStore.aiPanelOpen ? 'primary' : undefined"
+        :title="appStore.aiPanelOpen ? $t('aiAssistant.hidePanel') : $t('aiAssistant.showPanel')"
+        :aria-label="appStore.aiPanelOpen ? $t('aiAssistant.hidePanel') : $t('aiAssistant.showPanel')"
+        @click="appStore.aiPanelOpen = !appStore.aiPanelOpen"
+      >
+        <v-icon>mdi-robot</v-icon>
+      </v-btn>
+
+      <v-btn
         icon
         :title="themeName === 'dark' ? $t('settings.theme_toLight') : $t('settings.theme_toDark')"
         :aria-label="themeName === 'dark' ? $t('settings.theme_toLight') : $t('settings.theme_toDark')"
@@ -695,7 +735,24 @@ const app_commit = APP_COMMIT;
     </v-navigation-drawer>
 
     <v-main>
-      <Editor />
+      <div class="d-flex fill-height" style="overflow: hidden">
+        <div class="flex-grow-1" style="min-width: 0; position: relative">
+          <Editor />
+        </div>
+        <div
+          v-if="appStore.aiPanelOpen && !appStore.inViewerMode"
+          class="ai-panel-divider"
+          data-ai-resizer
+          @pointerdown="onAiResizeStart"
+        ></div>
+        <div
+          v-if="appStore.aiPanelOpen && !appStore.inViewerMode"
+          class="ai-panel-host flex-shrink-0"
+          :style="{ width: appStore.aiPanelWidth + 'px' }"
+        >
+          <AIAssistant />
+        </div>
+      </div>
     </v-main>
 
     <widget-container-modal />
@@ -825,5 +882,22 @@ svg text {
   .v-input--selection-controls__input {
     margin-right: 0px !important;
   }
+}
+
+.ai-panel-divider {
+  width: 5px;
+  flex: 0 0 5px;
+  background-color: rgb(var(--v-theme-primary));
+  opacity: 0.25;
+  touch-action: none;
+  transition: opacity 0.15s ease;
+}
+.ai-panel-divider:hover {
+  opacity: 0.7;
+}
+.ai-panel-host {
+  height: 100%;
+  min-width: 0;
+  border-left: 1px solid rgba(var(--v-theme-on-surface), 0.12);
 }
 </style>

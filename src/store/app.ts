@@ -6,7 +6,6 @@ import SVGViewer from '../components/SVGViewer.vue';
 // import Results from "../components/Results.vue";
 import Settings from '../components/settings/Settings.vue';
 import Report from '../components/Report.vue';
-import AIAssistant from '../components/AIAssistant.vue';
 import { MouseMode } from '@/mouse';
 import { setLocale } from '@/plugins/i18n';
 import { openModal } from 'jenesius-vue-modal';
@@ -52,6 +51,10 @@ export const useAppStore = defineStore(
 
     const drawerOpen = ref(false);
     const rightDrawerOpen = ref(false);
+
+    // AI tutor lives beside the drawing, not as a tab, so model and explanation share the screen.
+    const aiPanelOpen = ref(true);
+    const aiPanelWidth = ref(420);
 
     const bottomBarOpen = ref(!isMobile());
     const bottomBarHeight = ref(226);
@@ -270,7 +273,6 @@ export const useAppStore = defineStore(
       { title: 'tabView.viewer', component: markRaw(SVGViewer), props: { id: 'viewer' }, closable: false, value: 0 },
       // Next to the drawing it reports on
       { title: 'tabView.report', component: markRaw(Report), props: { id: 'report' }, closable: false, value: 2 },
-      { title: 'tabView.ai', component: markRaw(AIAssistant), props: { id: 'ai' }, closable: false, value: 3 },
       //{ title: "tabView.results", component: markRaw(Results), props: {}, closable: true },
       /*
        * Not closable: closing it was a one way door, since nothing ever put it back - the gear opens
@@ -336,6 +338,8 @@ export const useAppStore = defineStore(
       firstBeamActive,
       drawerOpen,
       rightDrawerOpen,
+      aiPanelOpen,
+      aiPanelWidth,
       bottomBarOpen,
       bottomBarHeight,
       locale,
@@ -416,6 +420,8 @@ export const useAppStore = defineStore(
         'numberStyle',
         'tab',
         'bottomBarHeight',
+        'aiPanelOpen',
+        'aiPanelWidth',
         'units.Length',
         'units.SectionLength',
         'units.Displacement',
@@ -437,6 +443,8 @@ export const useAppStore = defineStore(
       afterHydrate: ({ store }) => {
         store.sanitizeUnits();
         store.sanitizeTheme();
+        // The AI assistant used to be a tab (value 3); it now lives in its own side panel.
+        if (store.tab === 3) store.tab = 0;
       },
     },
   }
