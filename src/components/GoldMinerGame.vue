@@ -5,12 +5,27 @@
  * 重量决定收回速度，达到目标分数过关。纯 Canvas 绘制，不依赖外部素材。
  */
 import { onMounted, onUnmounted, ref } from 'vue';
+import minerUrl from '@/assets/miner.jpg';
+import cashUrl from '@/assets/cash.jpg';
+import bucketUrl from '@/assets/bucket.png';
+import overtimeUrl from '@/assets/overtime_cut.png';
+import laughUrl from '@/assets/laugh.m4a';
+import cryUrl from '@/assets/cry.m4a';
 
 const W = 900;
 const H = 600;
 const GROUND_Y = 108; // 地面线（矿工站立处）
 const MAX_LEN = 520;
 const MIN_LEN = 44;
+
+// 矿工图片绘制区域（保持原图 856×937 的比例），绳子起点锚定在握扳手的黄手套手部
+// 底边精确落在黄绿草地分界线（GROUND_Y + 4 = 112），避免人物陷进土层穿模
+const IMG_H = 114;
+const IMG_W = 104;
+const IMG_X = W / 2 - IMG_W / 2;
+const IMG_Y = GROUND_Y + 4 - IMG_H; // 112 - 114 = -2，顶部贴画布边不被裁
+const HAND_RX = 0.52; // 手部在原图的横向比例
+const HAND_RY = 0.85; // 手部在原图的纵向比例
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 let ctx: CanvasRenderingContext2D | null = null;
@@ -19,7 +34,7 @@ let lastTime = 0;
 
 type Phase = 'ready' | 'playing' | 'won' | 'lost';
 type HookState = 'swing' | 'extend' | 'retract';
-type ObjType = 'goldS' | 'goldM' | 'goldL' | 'diamond' | 'rock';
+type ObjType = 'goldS' | 'goldM' | 'goldL' | 'diamond' | 'rock' | 'bucket' | 'overtime';
 
 interface GameObject {
   x: number;
@@ -33,24 +48,199 @@ interface GameObject {
 }
 
 const SPEC: Record<ObjType, { r: number; value: number; weight: number; color: string }> = {
-  goldS: { r: 14, value: 50, weight: 1, color: '#ffd54a' },
-  goldM: { r: 22, value: 120, weight: 2, color: '#ffc107' },
-  goldL: { r: 31, value: 250, weight: 4, color: '#ffb300' },
-  diamond: { r: 13, value: 400, weight: 1, color: '#4dd0e1' },
-  rock: { r: 28, value: 20, weight: 7, color: '#93a0ad' },
+  // 三种现金统一半径与分值，画面里尺寸一致
+  goldS: { r: 20, value: 50, weight: 1, color: '#ffd54a' },
+  goldM: { r: 20, value: 50, weight: 2, color: '#ffc107' },
+  goldL: { r: 20, value: 50, weight: 4, color: '#ffb300' },
+  diamond: { r: 13, value: 200, weight: 1, color: '#4dd0e1' },
+  // 水桶加分；石头、加班扣分
+  rock: { r: 28, value: -100, weight: 7, color: '#93a0ad' },
+  bucket: { r: 30, value: 150, weight: 3, color: '#90a4ae' },
+  overtime: { r: 20, value: -50, weight: 1, color: '#e53935' },
 };
 
 const phase = ref<Phase>('ready');
 const score = ref(0);
-const target = ref(650);
+const target = ref(450);
 const level = ref(1);
 const timeLeft = ref(60);
 
-const pivot = { x: W / 2, y: 74 };
+// 绳子原点 = 图片里手部的位置，钩子就像握在手里甩出去
+const pivot = { x: IMG_X + HAND_RX * IMG_W, y: IMG_Y + HAND_RY * IMG_H };
 const hook = { angle: 0, dir: 1, length: MIN_LEN, state: 'swing' as HookState };
 let objects: GameObject[] = [];
 let grabbedObj: GameObject | null = null;
 let speckles: { x: number; y: number; r: number; c: string }[] = [];
+let minerSprite: HTMLCanvasElement | null = null; // 抠掉蓝底后的矿工图
+let cashSprite: HTMLCanvasElement | null = null; // 抠掉白底后的现金捆图
+let bucketImg: HTMLImageElement | null = null; // 已离线抠好背景的水桶图
+let overtimeImg: HTMLImageElement | null = null; // 已抠好背景的"加班"字图
+
+// 抓取结果漂浮表情：加分弹笑脸，扣分哭脸（手绘表情脸，不依赖系统 emoji 字体）
+interface Floater { x: number; y: number; good: boolean; star: boolean; text: string; color: string; t: number }
+let floaters: Floater[] = [];
+
+function spawnFloater(o: GameObject) {
+  // 加分物品：现金/桶/钻石；扣分物品：石头/加班。以分值正负判定，规则集中不散落。
+  const good = o.value >= 0;
+  // 表情固定在人物头部右上角，不在手部下方（脸部半径 20，留出边距避免贴边被裁）
+  const hx = IMG_X + IMG_W + 26;
+  const hy = IMG_Y + 30;
+  floaters.push({
+    x: hx,
+    y: hy,
+    good,
+    star: false,
+    text: '', // 表情不再显示加分/减分数值，只展示脸
+    color: good ? '#ffe066' : '#ff9a9a',
+    t: 0,
+  });
+}
+
+/** 手绘一张表情脸：开心（黄脸大笑）或难过（蓝脸流泪） */
+function drawFace(c: CanvasRenderingContext2D, good: boolean, star: boolean) {
+  const faceY = 0;
+  // 脸
+  c.fillStyle = good ? '#ffd23f' : '#9fc5e8';
+  c.strokeStyle = good ? '#c89000' : '#5b7fa6';
+  c.lineWidth = 2;
+  c.beginPath();
+  c.arc(0, faceY, 20, 0, Math.PI * 2);
+  c.fill();
+  c.stroke();
+  if (good) {
+    // 更醒目的大笑脸：眯成 ^ ^ 的粗笑眼 + 张大嘴露舌 + 红腮红 + 高光
+    c.strokeStyle = '#4a3000';
+    c.lineWidth = 3.4;
+    c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(-12, faceY - 2); c.quadraticCurveTo(-8, faceY - 9, -4, faceY - 2);
+    c.moveTo(4, faceY - 2); c.quadraticCurveTo(8, faceY - 9, 12, faceY - 2);
+    c.stroke();
+    // 张大嘴（张开的黑色笑口）
+    c.fillStyle = '#5a2400';
+    c.beginPath();
+    c.arc(0, faceY + 4, 11, 0.08 * Math.PI, 0.92 * Math.PI);
+    c.closePath();
+    c.fill();
+    // 舌头
+    c.fillStyle = '#ff6b7a';
+    c.beginPath();
+    c.ellipse(0, faceY + 13, 5.5, 3.2, 0, 0, Math.PI * 2);
+    c.fill();
+    // 红腮红
+    c.fillStyle = 'rgba(255,90,90,0.55)';
+    c.beginPath();
+    c.ellipse(-13, faceY + 5, 4, 2.6, 0, 0, Math.PI * 2);
+    c.ellipse(13, faceY + 5, 4, 2.6, 0, 0, Math.PI * 2);
+    c.fill();
+    // 额头高光
+    c.fillStyle = 'rgba(255,255,255,0.6)';
+    c.beginPath();
+    c.ellipse(-7, faceY - 10, 4, 2.2, -0.5, 0, Math.PI * 2);
+    c.fill();
+  } else {
+    // 难过眼（点 + 八字眉）
+    c.fillStyle = '#33475b';
+    c.beginPath();
+    c.arc(-7, faceY - 2, 2, 0, Math.PI * 2);
+    c.arc(7, faceY - 2, 2, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = '#33475b';
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(-12, faceY - 8); c.lineTo(-4, faceY - 5);
+    c.moveTo(12, faceY - 8); c.lineTo(4, faceY - 5);
+    c.stroke();
+    // 下弯嘴
+    c.strokeStyle = '#33475b';
+    c.lineWidth = 2.4;
+    c.beginPath();
+    c.arc(0, faceY + 14, 6, 1.15 * Math.PI, 1.85 * Math.PI);
+    c.stroke();
+    // 眼泪
+    c.fillStyle = '#4fc3f7';
+    c.beginPath();
+    c.ellipse(-11, faceY + 6, 2.6, 4, 0.2, 0, Math.PI * 2);
+    c.fill();
+  }
+}
+
+/**
+ * 加载矿工照片，用色键把纯蓝背景抠成透明，生成离屏精灵图。
+ * 蓝底判定：蓝色分量明显高于红绿、且为较亮的蓝（避开深蓝色工装）。
+ */
+function loadMinerSprite() {
+  const img = new Image();
+  img.onload = () => {
+    const off = document.createElement('canvas');
+    off.width = img.naturalWidth;
+    off.height = img.naturalHeight;
+    const oc = off.getContext('2d');
+    if (!oc) return;
+    oc.drawImage(img, 0, 0);
+    const frame = oc.getImageData(0, 0, off.width, off.height);
+    const px = frame.data;
+    for (let i = 0; i < px.length; i += 4) {
+      const r = px[i];
+      const g = px[i + 1];
+      const b = px[i + 2];
+      // 背景天蓝：蓝显著大于红，且蓝大于绿一定幅度，整体偏亮
+      if (b > 120 && b - r > 35 && b - g > 15) px[i + 3] = 0;
+    }
+    oc.putImageData(frame, 0, 0);
+    minerSprite = off;
+  };
+  img.src = minerUrl;
+}
+
+/**
+ * 加载现金捆图片，把纯白/近白背景抠成透明，生成离屏精灵图。
+ */
+function loadCashSprite() {
+  const img = new Image();
+  img.onload = () => {
+    const off = document.createElement('canvas');
+    off.width = img.naturalWidth;
+    off.height = img.naturalHeight;
+    const oc = off.getContext('2d');
+    if (!oc) return;
+    oc.drawImage(img, 0, 0);
+    const frame = oc.getImageData(0, 0, off.width, off.height);
+    const px = frame.data;
+    // 先把近白背景标为透明（不直接置 0，避免影响后续邻域判断）
+    const clear = new Uint8Array(off.width * off.height);
+    for (let p = 0; p < clear.length; p++) {
+      const i = p * 4;
+      const r = px[i], g = px[i + 1], b = px[i + 2];
+      // 白底：三通道都很高且彼此接近；钞票绿色/深色不会命中
+      if (r > 232 && g > 232 && b > 228 && Math.max(r, g, b) - Math.min(r, g, b) < 18) clear[p] = 1;
+    }
+    // 轻微羽化边缘：清除邻接透明的近白像素，去掉 JPEG 白边残留
+    for (let p = 0; p < clear.length; p++) {
+      if (!clear[p]) continue;
+      const i = p * 4;
+      px[i + 3] = 0;
+    }
+    oc.putImageData(frame, 0, 0);
+    cashSprite = off;
+  };
+  img.src = cashUrl;
+}
+
+/** 加载已抠好透明背景的水桶 PNG */
+function loadBucketImg() {
+  const img = new Image();
+  img.onload = () => { bucketImg = img; };
+  img.src = bucketUrl;
+}
+
+/** 加载已抠好透明背景的"加班"字 PNG */
+function loadOvertimeImg() {
+  const img = new Image();
+  img.onload = () => { overtimeImg = img; };
+  img.src = overtimeUrl;
+}
 
 function beep(freq: number, ms: number, volume = 0.05) {
   try {
@@ -71,6 +261,107 @@ function beep(freq: number, ms: number, volume = 0.05) {
   }
 }
 
+// ===== 抓取结果音效：加分放笑声、扣分放哭声（跟随音乐开关）=====
+const laughAudio = new Audio(laughUrl);
+const cryAudio = new Audio(cryUrl);
+
+function playReaction(good: boolean) {
+  if (!musicOn.value) return;
+  const a = good ? laughAudio : cryAudio;
+  try {
+    a.pause();
+    a.currentTime = 0;
+    void a.play().catch(() => {});
+  } catch {
+    // 音效不可播放不影响游戏
+  }
+}
+
+// ===== 背景音乐：Web Audio 程序化循环旋律，无需外部音频素材 =====
+const musicOn = ref(true);
+let musicCtx: AudioContext | null = null;
+let musicMaster: GainNode | null = null;
+let musicTimer = 0;
+let nextNoteTime = 0;
+let noteIndex = 0;
+
+const MELODY = [
+  72, 76, 79, 76, 72, 76, 79, 76, // C 大调琶音
+  77, 81, 84, 81, 77, 81, 84, 81, // F 大调琶音
+  74, 77, 79, 77, 74, 77, 79, 77, // G 大调琶音
+  76, 79, 83, 79, 77, 76, 74, 72, // 回到主和弦
+];
+const BAR_ROOTS = [48, 53, 55, 48]; // C3 F3 G3 C3
+const STEP_DUR = 0.24; // 每个八分音符时长（秒）
+
+function midiFreq(m: number) {
+  return 440 * Math.pow(2, (m - 69) / 12);
+}
+
+function scheduleNote(midi: number, when: number, dur: number, type: OscillatorType, vol: number) {
+  if (!musicCtx || !musicMaster) return;
+  const osc = musicCtx.createOscillator();
+  const g = musicCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(midiFreq(midi), when);
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(vol, when + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + dur);
+  osc.connect(g).connect(musicMaster);
+  osc.start(when);
+  osc.stop(when + dur + 0.03);
+}
+
+function musicScheduler() {
+  if (!musicCtx || !musicOn.value) return;
+  while (nextNoteTime < musicCtx.currentTime + 0.12) {
+    const step = noteIndex % MELODY.length;
+    scheduleNote(MELODY[step], nextNoteTime, STEP_DUR * 0.9, 'triangle', 0.05);
+    if (step % 4 === 0) {
+      const root = BAR_ROOTS[Math.floor(step / 8) % BAR_ROOTS.length];
+      scheduleNote(root, nextNoteTime, STEP_DUR * 3.2, 'sine', 0.07);
+    }
+    nextNoteTime += STEP_DUR;
+    noteIndex++;
+  }
+}
+
+function startMusic() {
+  try {
+    const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!musicCtx) {
+      musicCtx = new AudioCtx();
+      musicMaster = musicCtx.createGain();
+      musicMaster.gain.value = 0.6;
+      musicMaster.connect(musicCtx.destination);
+    }
+    void musicCtx.resume();
+    if (musicOn.value) {
+      nextNoteTime = musicCtx.currentTime + 0.06;
+      if (!musicTimer) musicTimer = window.setInterval(musicScheduler, 50);
+    }
+  } catch {
+    // 音乐不可用不影响游戏
+  }
+}
+
+function stopMusic() {
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = 0;
+  }
+}
+
+function toggleMusic() {
+  musicOn.value = !musicOn.value;
+  if (musicOn.value) {
+    startMusic();
+  } else {
+    stopMusic();
+  }
+}
+
 function makeSpeckles() {
   speckles = [];
   for (let i = 0; i < 90; i++) {
@@ -85,33 +376,91 @@ function makeSpeckles() {
 
 function generateObjects() {
   objects = [];
-  const counts: [ObjType, number][] = [
+  const left = 34, right = W - 34;
+  const top = GROUND_Y + 116, bottom = H - 42;
+
+  // 通用摆放校验：任何两个物体之间都必须留出空隙，绝不重叠（钻石 / 石头也不例外）
+  const GAP = 6;
+  const canPlace = (type: ObjType, x: number, y: number) => {
+    const r = SPEC[type].r;
+    if (x - r < left - 8 || x + r > right + 8 || y - r < top - 8 || y + r > bottom + 8) return false;
+    return !objects.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + r + GAP);
+  };
+  const add = (type: ObjType, x: number, y: number) => {
+    const s = SPEC[type];
+    objects.push({ x, y, r: s.r, type, value: s.value, weight: s.weight, grabbed: false, seed: Math.random() });
+  };
+
+  // 奖励物：网格分区均匀撒布，避免全挤在一处
+  const rewards: [ObjType, number][] = [
     ['goldS', 4],
     ['goldM', 3],
     ['goldL', 1 + Math.min(2, level.value - 1)],
     ['diamond', level.value >= 2 ? 2 : 1],
-    ['rock', 2 + Math.min(2, level.value - 1)],
+    ['bucket', 3],
+    ['overtime', 2],
   ];
-  for (const [type, n] of counts) {
-    const s = SPEC[type];
+  const cols = 6, rows = 3;
+  const cells: { c: number; r: number }[] = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push({ c, r });
+  for (let i = cells.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cells[i], cells[j]] = [cells[j], cells[i]];
+  }
+  const cw = (right - left) / cols, ch = (bottom - top) / rows;
+  // 桶固定分到左/中/右间隔列、行错开，避免几个桶挤在一起
+  const bucketCols = Math.random() < 0.5 ? [0, 2, 4] : [1, 3, 5];
+  const bucketRows = [0, 1, 2].sort(() => Math.random() - 0.5);
+  const bucketCells = bucketCols.map((c, i) => ({ c, r: bucketRows[i] }));
+  const bucketKeys = new Set(bucketCells.map((b) => `${b.c},${b.r}`));
+  const available = cells.filter((cell) => !bucketKeys.has(`${cell.c},${cell.r}`));
+  let ci = 0;
+  for (const [type, n] of rewards) {
     for (let i = 0; i < n; i++) {
-      let placed = false;
+      const cell = type === 'bucket' ? bucketCells[i % bucketCells.length] : available[ci++ % available.length];
+      let x = 0, y = 0, placed = false;
       for (let attempt = 0; attempt < 60 && !placed; attempt++) {
-        const x = s.r + 14 + Math.random() * (W - 2 * (s.r + 14));
-        const y = GROUND_Y + 120 + Math.random() * (H - GROUND_Y - 150 - s.r);
-        const overlaps = objects.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + s.r + 12);
-        if (!overlaps) {
-          objects.push({ x, y, r: s.r, type, value: s.value, weight: s.weight, grabbed: false, seed: Math.random() });
-          placed = true;
-        }
+        x = left + cell.c * cw + cw * (0.28 + Math.random() * 0.44);
+        y = top + cell.r * ch + ch * (0.28 + Math.random() * 0.44);
+        placed = canPlace(type, x, y);
+      }
+      if (placed) add(type, x, y);
+    }
+  }
+
+  // 石头：4~5 个。钻石上方仍优先放一块石头提升难度，但必须留出空隙、绝不压在钻石上；
+  // 其余石头随机散落。所有石头都统一经过 canPlace 校验。
+  const rs = SPEC.rock.r;
+  let rockCount = 4 + Math.floor(Math.random() * 2);
+  const diamonds = objects.filter((o) => o.type === 'diamond');
+  for (const d of diamonds) {
+    if (rockCount <= 0) break;
+    const dy = SPEC.diamond.r + rs + GAP + 6; // 边缘留约 12px，贴近但不重叠
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const x = Math.max(left + rs, Math.min(right - rs, d.x + (Math.random() - 0.5) * 24));
+      const y = Math.max(top + rs, Math.min(bottom - rs, d.y - dy - Math.random() * 8));
+      if (canPlace('rock', x, y)) {
+        add('rock', x, y);
+        rockCount--;
+        break;
       }
     }
+  }
+  // 剩余石头随机散落
+  for (let i = 0; i < rockCount; i++) {
+    let x = 0, y = 0, ok = false;
+    for (let attempt = 0; attempt < 100 && !ok; attempt++) {
+      x = left + Math.random() * (right - left);
+      y = top + Math.random() * (bottom - top);
+      ok = canPlace('rock', x, y);
+    }
+    if (ok) add('rock', x, y);
   }
 }
 
 function startLevel(lv: number) {
   level.value = lv;
-  target.value = 650 + (lv - 1) * 400;
+  target.value = 450 + (lv - 1) * 300;
   score.value = 0;
   timeLeft.value = 60;
   hook.angle = 0;
@@ -119,10 +468,12 @@ function startLevel(lv: number) {
   hook.length = MIN_LEN;
   hook.state = 'swing';
   grabbedObj = null;
+  floaters = [];
   makeSpeckles();
   generateObjects();
   phase.value = 'playing';
   beep(660, 90);
+  startMusic();
 }
 
 function dropHook() {
@@ -150,6 +501,10 @@ function lose() {
 }
 
 function update(dt: number) {
+  // 表情动画独立于游戏阶段，过关/失败也会播完
+  for (const f of floaters) f.t += dt;
+  floaters = floaters.filter((f) => f.t < 2);
+
   if (phase.value !== 'playing') return;
 
   timeLeft.value = Math.max(0, timeLeft.value - dt);
@@ -190,9 +545,12 @@ function update(dt: number) {
     }
     if (hook.length <= MIN_LEN) {
       if (grabbedObj) {
-        score.value += grabbedObj.value;
+        spawnFloater(grabbedObj);
+        // 扣分物品会让分数下降，但不允许低于 0
+        score.value = Math.max(0, score.value + grabbedObj.value);
         objects = objects.filter((o) => o !== grabbedObj);
-        beep(grabbedObj.value >= 250 ? 990 : 720, 110);
+        // 加分放笑声、扣分放哭声，配合右上角表情
+        playReaction(grabbedObj.value >= 0);
         grabbedObj = null;
         if (score.value >= target.value) {
           win();
@@ -218,7 +576,17 @@ function roundRect(c: CanvasRenderingContext2D, x: number, y: number, w: number,
 function drawObject(c: CanvasRenderingContext2D, o: GameObject) {
   c.save();
   c.translate(o.x, o.y);
-  if (o.type === 'diamond') {
+  if (o.type === 'bucket' && bucketImg) {
+    // 水桶：已抠好背景的 PNG，按碰撞半径等比缩放
+    const w = o.r * 2.7;
+    const h = w * (bucketImg.naturalHeight / bucketImg.naturalWidth);
+    c.drawImage(bucketImg, -w / 2, -h / 2, w, h);
+  } else if (o.type === 'overtime' && overtimeImg) {
+    // 加班字：和现金一样大小（o.r * 2.5），等比缩放
+    const w = o.r * 2.5;
+    const h = w * (overtimeImg.naturalHeight / overtimeImg.naturalWidth);
+    c.drawImage(overtimeImg, -w / 2, -h / 2, w, h);
+  } else if (o.type === 'diamond') {
     const g = c.createLinearGradient(-o.r, -o.r, o.r, o.r);
     g.addColorStop(0, '#e8ffff');
     g.addColorStop(0.5, SPEC.diamond.color);
@@ -261,6 +629,11 @@ function drawObject(c: CanvasRenderingContext2D, o: GameObject) {
     c.strokeStyle = 'rgba(0,0,0,0.25)';
     c.lineWidth = 2;
     c.stroke();
+  } else if (cashSprite) {
+    // 现金捆：按比例缩放，宽度略大于碰撞半径让钞票清晰可见
+    const w = o.r * 2.5;
+    const h = w * (cashSprite.height / cashSprite.width);
+    c.drawImage(cashSprite, -w / 2, -h / 2, w, h);
   } else {
     const g = c.createRadialGradient(-o.r * 0.35, -o.r * 0.4, 1, 0, 0, o.r * 1.2);
     g.addColorStop(0, '#fff6b0');
@@ -321,31 +694,35 @@ function draw() {
     c.fill();
   }
 
-  // 矿工
-  c.save();
-  c.translate(pivot.x, pivot.y - 6);
-  c.fillStyle = '#3f6fb5';
-  roundRect(c, -22, -6, 44, 40, 8);
-  c.fill();
-  c.fillStyle = '#f0c9a0';
-  c.beginPath();
-  c.arc(0, -18, 16, 0, Math.PI * 2);
-  c.fill();
-  c.fillStyle = '#f7b71e';
-  c.beginPath();
-  c.arc(0, -24, 18, Math.PI, 0);
-  c.fill();
-  c.fillRect(-22, -26, 44, 5);
-  c.fillStyle = '#5a3a1a';
-  c.beginPath();
-  c.arc(-5, -18, 1.8, 0, Math.PI * 2);
-  c.arc(5, -18, 1.8, 0, Math.PI * 2);
-  c.fill();
-  c.restore();
+  // 矿工：优先用照片（已抠蓝底），绳子从图中手部位置发出；未加载完时回退简笔画
+  if (minerSprite) {
+    c.drawImage(minerSprite, IMG_X, IMG_Y, IMG_W, IMG_H);
+  } else {
+    c.save();
+    c.translate(pivot.x, pivot.y - 6);
+    c.fillStyle = '#3f6fb5';
+    roundRect(c, -22, -6, 44, 40, 8);
+    c.fill();
+    c.fillStyle = '#f0c9a0';
+    c.beginPath();
+    c.arc(0, -18, 16, 0, Math.PI * 2);
+    c.fill();
+    c.fillStyle = '#f7b71e';
+    c.beginPath();
+    c.arc(0, -24, 18, Math.PI, 0);
+    c.fill();
+    c.fillRect(-22, -26, 44, 5);
+    c.fillStyle = '#5a3a1a';
+    c.beginPath();
+    c.arc(-5, -18, 1.8, 0, Math.PI * 2);
+    c.arc(5, -18, 1.8, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+  }
 
-  // 绳子与钩子
+  // 绳子与镐子：把柄沿发射方向（绳子方向）延伸，始终与绳子在同一直线上
   const p = tip();
-  c.strokeStyle = '#5b3a1d';
+  c.strokeStyle = '#6b4a28';
   c.lineWidth = 3;
   c.beginPath();
   c.moveTo(pivot.x, pivot.y);
@@ -353,19 +730,82 @@ function draw() {
   c.stroke();
   c.save();
   c.translate(p.x, p.y);
-  c.rotate(hook.angle);
-  c.strokeStyle = '#cfd8e0';
-  c.lineWidth = 5;
-  c.lineCap = 'round';
-  c.beginPath();
-  c.moveTo(0, 0);
-  c.lineTo(0, 12);
-  c.arc(0, 8, 9, 0, Math.PI * 0.85);
+  // 绳子方向是 (sin a, cos a)，canvas 的 +y 经 rotate(θ) 后为 (-sin θ, cos θ)，
+  // 故要用 -angle 才能让局部 +y 指向发射方向（远离矿工），把柄（-y）才与绳子严格共线。
+  c.rotate(-hook.angle);
+
+  // 木质把柄（从抓取点朝矿工方向延伸，覆盖在绳子上）
+  const wood = c.createLinearGradient(-6, 0, 6, 0);
+  wood.addColorStop(0, '#3f2716');
+  wood.addColorStop(0.45, '#946334');
+  wood.addColorStop(1, '#33200f');
+  c.fillStyle = wood;
+  roundRect(c, -5, -40, 10, 40, 3);
+  c.fill();
+  c.strokeStyle = 'rgba(0,0,0,0.35)';
+  c.lineWidth = 1;
   c.stroke();
+  // 金色装饰环 + 尾端金帽
+  c.fillStyle = '#e0b23c';
+  roundRect(c, -6, -17, 12, 4, 2);
+  c.fill();
+  roundRect(c, -6, -31, 12, 4, 2);
+  c.fill();
+  roundRect(c, -6, -41, 12, 5, 2);
+  c.fill();
+
+  // 镐头：相对木柄左右对称的双尖十字镐，两尖朝发射方向(+y)弯曲（与参考图一致）
+  const metal = c.createLinearGradient(-26, -6, 26, 6);
+  metal.addColorStop(0, '#a67c2e');
+  metal.addColorStop(0.3, '#ffe9a8');
+  metal.addColorStop(0.5, '#ffd24a');
+  metal.addColorStop(0.7, '#ffe9a8');
+  metal.addColorStop(1, '#a67c2e');
+  c.fillStyle = metal;
+  c.beginPath();
+  c.moveTo(0, -9);
+  c.lineTo(-7, -9);
+  c.quadraticCurveTo(-15, -8, -19, -1);
+  c.quadraticCurveTo(-26, 12, -23, 21);
+  c.lineTo(-17, 15);
+  c.quadraticCurveTo(-13, 5, -7, 4);
+  c.lineTo(7, 4);
+  c.quadraticCurveTo(13, 5, 17, 15);
+  c.lineTo(23, 21);
+  c.quadraticCurveTo(26, 12, 19, -1);
+  c.quadraticCurveTo(15, -8, 7, -9);
+  c.closePath();
+  c.fill();
+  c.strokeStyle = 'rgba(90,60,10,0.6)';
+  c.lineWidth = 1.5;
+  c.stroke();
+  // 镐头中央的金色固定块（对称）
+  c.fillStyle = '#e9bb46';
+  roundRect(c, -8, -8, 16, 14, 3);
+  c.fill();
   c.restore();
 
   for (const o of objects) if (!o.grabbed) drawObject(c, o);
   if (grabbedObj) drawObject(c, grabbedObj);
+
+  // 抓取结果表情：固定在人头右上角维持 2 秒，末尾 0.35 秒淡出
+  for (const f of floaters) {
+    const k = Math.min(1, f.t / 2);
+    const scale = 1 + 0.25 * Math.sin(Math.min(1, f.t / 0.3) * Math.PI / 2);
+    c.save();
+    c.globalAlpha = k < 0.82 ? 1 : 1 - (k - 0.82) / 0.18;
+    c.translate(f.x, f.y);
+    c.scale(scale, scale);
+    c.textAlign = 'center';
+    drawFace(c, f.good, f.star);
+    c.font = 'bold 18px "Segoe UI", sans-serif';
+    c.lineWidth = 4;
+    c.strokeStyle = 'rgba(0,0,0,0.55)';
+    c.strokeText(f.text, 0, 24);
+    c.fillStyle = f.color;
+    c.fillText(f.text, 0, 24);
+    c.restore();
+  }
 }
 
 function loop(now: number) {
@@ -393,6 +833,10 @@ onMounted(() => {
   canvas.width = W * dpr;
   canvas.height = H * dpr;
   ctx?.scale(dpr, dpr);
+  loadMinerSprite();
+  loadCashSprite();
+  loadBucketImg();
+  loadOvertimeImg();
   makeSpeckles();
   generateObjects();
   lastTime = performance.now();
@@ -403,6 +847,13 @@ onMounted(() => {
 onUnmounted(() => {
   cancelAnimationFrame(raf);
   window.removeEventListener('keydown', onKey);
+  laughAudio.pause();
+  cryAudio.pause();
+  stopMusic();
+  if (musicCtx) {
+    void musicCtx.close();
+    musicCtx = null;
+  }
 });
 
 defineExpose({ dropHook });
@@ -433,6 +884,15 @@ defineExpose({ dropHook });
         <v-btn v-if="phase === 'playing'" size="small" color="primary" variant="flat" @click="dropHook">
           <v-icon start>mdi-hook</v-icon>放钩子
         </v-btn>
+        <v-btn
+          size="small"
+          variant="text"
+          :color="musicOn ? 'primary' : 'white'"
+          :title="musicOn ? '关闭背景音乐' : '开启背景音乐'"
+          @click="toggleMusic"
+        >
+          <v-icon start>{{ musicOn ? 'mdi-music' : 'mdi-music-off' }}</v-icon>音乐
+        </v-btn>
         <v-btn size="small" variant="text" color="white" @click="$emit('close')">
           <v-icon start>mdi-close</v-icon>返回
         </v-btn>
@@ -443,7 +903,7 @@ defineExpose({ dropHook });
           <template v-if="phase === 'ready'">
             <div class="gm-emoji">⛏️</div>
             <h2 class="gm-title">黄金矿工</h2>
-            <p class="gm-desc">钩子左右摆动，点画布或按 <b>空格</b> 放下。<br />金块和钻石值钱，石头又重又不值钱。<br />在 60 秒内攒够目标分数即可过关！</p>
+            <p class="gm-desc">钩子左右摆动，点画布或按 <b>空格</b> 放下。<br /><span style="color:#ffd54a">💰 现金、水桶、钻石加分</span>，<span style="color:#ff9a9a">🪨 石头、加班扣分</span>。<br />抓到加分弹笑脸、扣分弹哭脸，60 秒内攒够目标分数过关！</p>
             <v-btn color="primary" size="large" variant="flat" @click="startLevel(1)">开始挖矿</v-btn>
           </template>
           <template v-else-if="phase === 'won'">
