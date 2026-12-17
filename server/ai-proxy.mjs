@@ -184,13 +184,31 @@ Mmax = P L / 4
  * Pull the machine-readable choice block out of the reply. The model renders it in every guided
  * turn; the UI turns each line into a button. Kept out of the visible text so the prose stays clean.
  */
+/**
+ * When the model forgets the <<<CHOICES>>> block, build a useful default set from the question
+ * text instead of leaving a single lonely "give me a hint" button. Options never contain a
+ * numeric result — they are generic answers to the small question the tutor just asked.
+ */
+function fallbackChoices(text) {
+  const zh = /[\u4e00-\u9fff]/.test(text);
+  if (!zh) return ['Yes', 'No, let me clarify', 'Not sure — give me a hint'];
+
+  if (/代入|算出|计算|结果是多少|等于多少|写代入式|报.*数值/.test(text)) {
+    return ['我算好了，让我输入', '这一步给点提示', '换个方式再讲一遍', '我不确定'];
+  }
+  if (/正弯矩|负弯矩|受拉|受压|正还是负|上缘|下缘|方向/.test(text)) {
+    return ['正弯矩，下缘受拉', '负弯矩，上缘受拉', '不确定，给点提示'];
+  }
+  if (/单位|换算|kN|mm|自洽/.test(text)) {
+    return ['是，单位自洽', '不是，需要先换算', '不确定，给点提示'];
+  }
+  return ['对，继续', '不对，我补充说明', '不确定，给点提示'];
+}
+
 function extractChoices(text) {
   const match = /<<<CHOICES>>>\s*([\s\S]*?)\s*<<<END>>>/.exec(text);
   if (!match) {
-    // The model sometimes omits the block. Keep click-to-answer usable with a language-matched
-    // fallback so the user is never forced to type when it forgot.
-    const fallback = /[\u4e00-\u9fff]/.test(text) ? '我不确定，给点提示' : 'Not sure — give me a hint';
-    return { reply: text.trim(), choices: [fallback] };
+    return { reply: text.trim(), choices: fallbackChoices(text) };
   }
 
   const choices = match[1]
