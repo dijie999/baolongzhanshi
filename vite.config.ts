@@ -13,8 +13,17 @@ import { defineConfig } from 'vite';
 import { fileURLToPath, URL } from 'node:url';
 import { execSync } from 'child_process';
 
-const commitDate = execSync('git log -1 --format=%cI').toString().trimEnd();
-const commitHash = execSync('git rev-parse HEAD').toString().trimEnd();
+// Deploy sandboxes ship the source without .git, so these commands can fail there.
+// Fall back to harmless placeholders instead of throwing and breaking the whole build.
+function safeGit(args: string, fallback: string): string {
+  try {
+    return execSync(args, { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trimEnd();
+  } catch {
+    return fallback;
+  }
+}
+const commitDate = safeGit('git log -1 --format=%cI', new Date(0).toISOString());
+const commitHash = safeGit('git rev-parse HEAD', 'unknown');
 
 // https://vitejs.dev/config/
 /*
@@ -86,10 +95,10 @@ export default defineConfig({
         ],
       },
     }),
-    sentryVitePlugin({
-      org: 'ctu-prague',
-      project: 'edubeam-app',
-    }),
+    // Sentry needs auth + network; skip it in sandboxes/CI without a token so the build finishes.
+    ...(process.env.SENTRY_AUTH_TOKEN
+      ? [sentryVitePlugin({ org: 'ctu-prague', project: 'edubeam-app' })]
+      : []),
   ],
 
   define: {
