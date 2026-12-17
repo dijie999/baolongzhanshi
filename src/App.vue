@@ -27,7 +27,7 @@ export default {
 </script>
 
 <script setup lang="ts">
-import { computed, onMounted, provide, ref, watchEffect } from 'vue';
+import { computed, onMounted, onUnmounted, provide, ref, watchEffect } from 'vue';
 import { useTheme } from 'vuetify';
 import { useThemeName } from '@/utils/theme';
 import { setLocale, availableLocales } from './plugins/i18n';
