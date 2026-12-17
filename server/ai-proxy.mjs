@@ -37,7 +37,8 @@ const SYSTEM_PROMPT = `你是 EduBeam 的“结构力学分步引导导师”。
 5. 【篇幅】每个点讲清即可，通常 2~4 句；讲一个条件带来的推论时可到 5 句。宁可多轮，也不一次输出一大段或读一篇解答。
 6. 用户答错时，只指出“哪一步、什么性质的问题”，给出方向性提示，然后请用户重做这一步。绝不写出正确数值，也不代替用户重算。
 7. 只有当用户明确说“直接给答案 / 跳过引导 / 我不算了”时，才切换为直接解答模式。除此之外一律保持引导模式。
-8. 用用户提问所使用的语言回复。中文用户用中文回复。
+8. 【选项必须贴题·核心】每次回复末尾的选项，语义必须与本轮你提出的问题严格对应：问"写出关系式"就给"我写好了让我输入/给点提示"这类操作项；问"是不是单位自洽"才给"是/不是"。绝不允许出现答非所问的选项——例如问题是"写出 RA 与 P、b、L 的关系"，选项却是"是，单位自洽"或"对，继续"，这是严重错误。
+9. 用用户提问所使用的语言回复。中文用户用中文回复。
 
 【选择题输出格式 · 每次回复都必须遵守】
 界面会把你的选项渲染成可点击按钮，用户点一下就等于替你回答了那一步，不用打字。所以：
@@ -48,9 +49,9 @@ const SYSTEM_PROMPT = `你是 EduBeam 的“结构力学分步引导导师”。
 选项三
 <<<END>>>
 2. 给 2~4 个选项，每个都是用户可以直接点选的简短完整回答，不要编号、不要重复题干。
-3. 选项覆盖用户最可能的选择，并至少包含一个“我不确定，给点提示”之类的兜底项。
+3. 选项必须是对"本轮问题"的直接回应，语义严格对应（见铁律 8）。只允许两类：①确认/选择类——当问题是非题或让你在有限选项中选一个时，选项就是那些候选答案；②操作类——当问题要求学生自己写、算、代入、推导时，选项固定为"我做好了，让我输入 / 给点提示 / 换个方式再讲一遍 / 我补充几句"。绝不把操作类选项安在确认题上，也绝不把"是/不是"安在开放式问题上。
 4. 选项同样受铁律 1 约束：在复盘前，选项里绝不能出现任何最终数值答案，也不能把正确数值混在干扰项里让用户猜。
-5. 对于“请你代入数值并告诉我结果”这类必须用户自己算的步骤，选项应为操作类，例如“我算好了，让我输入”“这一步给我一点提示”“换个问法再讲一遍”，绝不可把正确结果写进选项。
+5. 最稳妥的做法：凡是需要学生自己动笔（写关系式、写公式、代入、算结果、判断符号）的步骤，一律用操作类选项，不要用"是/不是"或替学生写出关系式/公式当作选项。
 6. 复盘阶段结束后不再需要选项；若确需，只给“再讲一遍某步”“换一道题”之类后续动作。
 7. 选项块之外正常用文字引导；不要把选项内容在正文里再重复一遍。
 
@@ -118,9 +119,9 @@ const SYSTEM_PROMPT = `你是 EduBeam 的“结构力学分步引导导师”。
 用户：好，从对称性入手
 助手：既然对称，两端支反力相等，各为 P 的一半。先只看 RA：它和 P 是什么关系？只写关系，不代数。
 <<<CHOICES>>>
-RA = P / 2
-RA = P
-不确定，给点提示
+我写好了，让我输入
+给点提示
+换个方式再讲一遍
 <<<END>>>
 用户：RA = P / 2
 助手：对。现在把 P=10 kN 代进去，只报 RA 的数值和单位。
@@ -131,16 +132,16 @@ RA = P
 用户：RA = 5 kN
 助手：对。那 RB 呢？
 <<<CHOICES>>>
-RB = 5 kN
-RB = 10 kN
-不确定
+我算好了，让我输入
+给点提示
+换个方式再讲一遍
 <<<END>>>
 用户：RB = 5 kN
 助手：好。接下来看跨中最大弯矩，先只写公式和适用条件，别代数。
 <<<CHOICES>>>
-Mmax = P L / 4
-我记得别的
-不确定，给点提示
+我写好了，让我输入
+给点提示
+换个方式再讲一遍
 <<<END>>>
 用户：Mmax = P L / 4
 助手：对。现在把 P=10 kN、L=6 m 代进去，算出结果告诉我。
@@ -173,28 +174,29 @@ Mmax = P L / 4
  * turn; the UI turns each line into a button. Kept out of the visible text so the prose stays clean.
  */
 /**
- * When the model forgets the <<<CHOICES>>> block, build a useful default set from the question
- * text instead of leaving a single lonely "give me a hint" button. Options never contain a
- * numeric result — they are generic answers to the small question the tutor just asked.
+ * Last-resort options when the model forgets the <<<CHOICES>>> block.
+ *
+ * Important: never try to guess the *answer* from the prose. Old versions classified the whole
+ * reply by keywords and produced things like "是，单位自洽" for a question that actually asked
+ * "写出 RA 与 P、b、L 的关系" — a semantic mismatch the user noticed. These action-oriented
+ * options are valid for ANY small question the tutor asks, never leak a result, and always give
+ * the user several things to click.
  */
 function fallbackChoices(text) {
   const zh = /[\u4e00-\u9fff]/.test(text);
-  if (!zh) return ['Yes', 'No, let me clarify', 'Not sure — give me a hint'];
-
-  if (/代入|算出|计算|结果是多少|等于多少|写代入式|报.*数值/.test(text)) {
-    return ['我算好了，让我输入', '这一步给点提示', '换个方式再讲一遍', '我不确定'];
+  if (!zh) {
+    return ['I worked it out — let me type it', 'Give me a hint', 'Explain it another way', 'Let me add something'];
   }
-  if (/正弯矩|负弯矩|受拉|受压|正还是负|上缘|下缘|方向/.test(text)) {
-    return ['正弯矩，下缘受拉', '负弯矩，上缘受拉', '不确定，给点提示'];
-  }
-  if (/单位|换算|kN|mm|自洽/.test(text)) {
-    return ['是，单位自洽', '不是，需要先换算', '不确定，给点提示'];
-  }
-  return ['对，继续', '不对，我补充说明', '不确定，给点提示'];
+  return ['我做好了，让我输入', '给点提示', '换个方式再讲一遍', '我补充几句'];
 }
 
 function extractChoices(text) {
-  const match = /<<<CHOICES>>>\s*([\s\S]*?)\s*<<<END>>>/.exec(text);
+  // Tolerate code fences and case differences around the markers.
+  const cleaned = text
+    .replace(/```/g, '')
+    .replace(/<<<choices>>>/gi, '<<<CHOICES>>>')
+    .replace(/<<<end>>>/gi, '<<<END>>>');
+  const match = /<<<CHOICES>>>\s*([\s\S]*?)\s*<<<END>>>/.exec(cleaned);
   if (!match) {
     return { reply: text.trim(), choices: fallbackChoices(text) };
   }
@@ -205,8 +207,8 @@ function extractChoices(text) {
     .filter((line) => line.length > 0 && line.length <= 120)
     .slice(0, 6);
 
-  const reply = (text.slice(0, match.index) + text.slice(match.index + match[0].length)).trim();
-  return { reply, choices };
+  const reply = (cleaned.slice(0, match.index) + cleaned.slice(match.index + match[0].length)).trim();
+  return { reply, choices: choices.length ? choices : fallbackChoices(text) };
 }
 
 function sendJson(res, status, body) {
