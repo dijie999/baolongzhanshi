@@ -56,6 +56,9 @@ export const useAppStore = defineStore(
     const aiPanelOpen = ref(true);
     const aiPanelWidth = ref(420);
 
+    // 黄金矿工小游戏：与主画布互斥显示，AI 面板依然保留在右侧。
+    const gameOpen = ref(false);
+
     const bottomBarOpen = ref(!isMobile());
     const bottomBarHeight = ref(226);
 
@@ -340,6 +343,7 @@ export const useAppStore = defineStore(
       rightDrawerOpen,
       aiPanelOpen,
       aiPanelWidth,
+      gameOpen,
       bottomBarOpen,
       bottomBarHeight,
       locale,

@@ -31,3 +31,9 @@
 - 改动：把本地 EduBeam AI 辅导版推送到 GitHub（dijie999/baolongzhanshi），新增本开发记录，并在 AGENTS.md 中加入自动记录规则
 - 文件：全项目（355 个文件）、DEVLOG.md、AGENTS.md
 - 提交：76ef4c7（初始推送），本次记录规则提交见下一条之后补记
+
+### 2026-12-17 15:30 · 彭孝全
+- 需求：在 EduBeam 网页里加一款"黄金矿工"小游戏，作为独立模块，不改动结构分析功能
+- 改动：用 Canvas 实现经典黄金矿工（摆动钩子、抓取金块/钻石/石头、重量影响收回速度、倒计时、目标分数、过关与重玩）；顶栏加镐子图标入口，主区域在画布与游戏间切换，右侧 AI 面板保留；经浏览器实测可正常渲染与交互
+- 文件：src/components/GoldMinerGame.vue（新增）、src/store/app.ts、src/App.vue
+- 提交：待补

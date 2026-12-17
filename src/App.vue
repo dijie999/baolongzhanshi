@@ -40,6 +40,7 @@ import ExportImage from '@/components/dialogs/ExportImage.vue';
 import Changelog from '@/components/dialogs/Changelog.vue';
 import Editor from '@/views/Editor.vue';
 import AIAssistant from '@/components/AIAssistant.vue';
+import GoldMinerGame from '@/components/GoldMinerGame.vue';
 import { useProjectStore } from './store/project';
 import { useAppStore } from './store/app';
 import { startFirstBeam } from './utils/startFirstBeam';
@@ -615,6 +616,18 @@ const app_commit = APP_COMMIT;
         <v-icon class="ml-1">mdi-open-in-new</v-icon>
       </v-btn>
 
+      <!-- 黄金矿工小游戏 -->
+      <v-btn
+        v-if="!appStore.inViewerMode"
+        icon
+        :color="appStore.gameOpen ? 'primary' : undefined"
+        title="黄金矿工"
+        aria-label="黄金矿工"
+        @click="appStore.gameOpen = !appStore.gameOpen"
+      >
+        <v-icon>mdi-pickaxe</v-icon>
+      </v-btn>
+
       <!-- Light or dark at a click, as the website's header has it; System is in the settings -->
       <v-btn
         v-if="!appStore.inViewerMode"
@@ -736,7 +749,8 @@ const app_commit = APP_COMMIT;
     <v-main>
       <div class="d-flex fill-height" style="overflow: hidden">
         <div class="flex-grow-1" style="min-width: 0; position: relative">
-          <Editor />
+          <GoldMinerGame v-if="appStore.gameOpen" @close="appStore.gameOpen = false" />
+          <Editor v-else />
         </div>
         <div
           v-if="appStore.aiPanelOpen && !appStore.inViewerMode"
