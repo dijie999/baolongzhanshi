@@ -13,7 +13,6 @@ import {
 import { nextTick } from 'vue';
 import { useViewerStore } from './store/viewer';
 import Confirmation from './components/dialogs/Confirmation.vue';
-import ReloadPrompt from './components/ReloadPrompt.vue';
 import LanguageOffer from './components/LanguageOffer.vue';
 import { buildStarterModel } from './utils/starterModel';
 import { fromShareParam } from './utils/serializeModel';
@@ -777,7 +776,6 @@ const app_commit = APP_COMMIT;
       </div>
       <div>edubeam v{{ app_version }} {{ $t("footer.released") }} {{ app_released }}</div>
     </div> -->
-    <ReloadPrompt />
     <LanguageOffer />
     <v-snackbar v-model="previousModelSaved" :timeout="10000" location="bottom">
       {{ $t('recentStructures.linkNotice') }}

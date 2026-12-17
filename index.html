@@ -4,6 +4,37 @@
 <html lang="en" translate="no">
   <head>
     <meta charset="UTF-8" />
+    <!-- Local preview has no offline PWA: drop any stale service worker / cache so a rebuild
+         can never serve an old HTML that references already-deleted JS chunks (white screen). -->
+    <script>
+      (function () {
+        if (!('serviceWorker' in navigator) && !('caches' in window)) return;
+        var reloaded = sessionStorage.getItem('__edubeam_sw_cleaned');
+        function purge() {
+          if ('caches' in window) {
+            caches.keys().then(function (keys) { keys.forEach(function (k) { caches.delete(k); }); });
+          }
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              regs.forEach(function (r) { r.unregister(); });
+            });
+          }
+        }
+        purge();
+        // If an old worker still controls this page, reload once to escape it.
+        if (!reloaded && navigator.serviceWorker && navigator.serviceWorker.controller) {
+          sessionStorage.setItem('__edubeam_sw_cleaned', '1');
+          navigator.serviceWorker.addEventListener('controllerchange', function () {
+            window.location.reload();
+          });
+          navigator.serviceWorker.getRegistrations().then(function (regs) {
+            Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
+              window.location.reload();
+            });
+          });
+        }
+      })();
+    </script>
     <meta name="google" content="notranslate" />
     <meta name="description" content="Free 2D structural analysis in your browser. Draw beams, frames and trusses, add loads and get N, V, M diagrams, reactions and deflections instantly.">
     <link rel="icon" href="/favicon.ico" />
