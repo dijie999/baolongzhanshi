@@ -151,4 +151,4 @@
 - 改动：server/ai-proxy.mjs 给识图与对话两处 fetch 增加 AbortSignal.timeout（AI_CHAT_TIMEOUT_MS=90s / AI_VISION_TIMEOUT_MS=120s，可通过环境变量配置）；catch 中对超时返回 504 + 中文明确提示"本次请求已安全中断，页面不会卡住"。.env.example 补充两个超时参数说明。
 - 验证：node --check server/ai-proxy.mjs 通过；npm run build 通过；静态资源与 AI 代理分离架构保证页面始终可打开。
 - 文件：server/ai-proxy.mjs、.env.example
-- 提交：待补
+- 提交：fc60569
