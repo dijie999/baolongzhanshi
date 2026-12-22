@@ -921,7 +921,8 @@
     "planTitle": "Rozpoznaný plán modelu",
     "applyPlan": "Použiť plán modelu",
     "planApplied": "Plán modelu použitý. Dá sa vrátiť späť.",
-    "recognizing": "Rozpoznávanie zadania, čakajte…"
+    "recognizing": "Rozpoznávanie zadania, čakajte…",
+    "nextStep": "Rozumiem tomuto kroku, prosím začnite ďalším krokom"
   },
   "favorites": {
     "title": "Drawing favorites",

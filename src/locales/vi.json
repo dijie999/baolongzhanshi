@@ -921,7 +921,8 @@
     "planTitle": "Kế hoạch mô hình đã nhận diện",
     "applyPlan": "Áp dụng kế hoạch mô hình",
     "planApplied": "Đã áp dụng kế hoạch mô hình. Có thể hoàn tác.",
-    "recognizing": "Đang nhận diện đề bài, vui lòng đợi…"
+    "recognizing": "Đang nhận diện đề bài, vui lòng đợi…",
+    "nextStep": "Tôi đã hiểu bước này, vui lòng bắt đầu bước tiếp theo"
   },
   "favorites": {
     "title": "Drawing favorites",

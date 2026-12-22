@@ -921,7 +921,8 @@
     "planTitle": "Plan de model recunoscut",
     "applyPlan": "Aplică planul modelului",
     "planApplied": "Planul modelului a fost aplicat. Se poate anula.",
-    "recognizing": "Recunoașterea enunțului, vă rugăm așteptați…"
+    "recognizing": "Recunoașterea enunțului, vă rugăm așteptați…",
+    "nextStep": "Am înțeles acest pas, vă rog să începeți pasul următor"
   },
   "favorites": {
     "title": "Drawing favorites",

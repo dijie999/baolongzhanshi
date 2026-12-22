@@ -921,7 +921,8 @@
     "planTitle": "Felismert modellterv",
     "applyPlan": "Modellterv alkalmazása",
     "planApplied": "Modellterv alkalmazva. Visszaállítható.",
-    "recognizing": "A feladat felismerése, kérem várjon…"
+    "recognizing": "A feladat felismerése, kérem várjon…",
+    "nextStep": "Értem ezt a lépést, kérem, kezdje el a következő lépést"
   },
   "favorites": {
     "title": "Drawing favorites",

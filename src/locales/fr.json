@@ -921,7 +921,8 @@
     "planTitle": "Plan de modèle reconnu",
     "applyPlan": "Appliquer le plan de modèle",
     "planApplied": "Plan de modèle appliqué. Annulable.",
-    "recognizing": "Lecture de l’énoncé, veuillez patienter…"
+    "recognizing": "Lecture de l’énoncé, veuillez patienter…",
+    "nextStep": "J'ai compris cette étape, veuillez passer à l'étape suivante"
   },
   "favorites": {
     "title": "Drawing favorites",

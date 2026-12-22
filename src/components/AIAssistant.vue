@@ -150,7 +150,7 @@
 
         <!-- Clickable choices: only the newest assistant turn in guided mode offers them -->
         <div
-          v-if="message.role === 'assistant' && appStore.aiMode === 'guided' && index === messages.length - 1 && message.choices?.length"
+          v-if="message.role === 'assistant' && appStore.aiMode === 'guided' && index === messages.length - 1 && (message.choices?.length || !message.done)"
           class="d-flex flex-column ga-1 mt-3"
         >
           <div class="text-caption text-medium-emphasis">{{ $t('aiAssistant.choose') }}</div>
@@ -167,6 +167,20 @@
           >
             <v-icon icon="mdi-arrow-right-circle-outline" size="x-small" class="mr-2" />
             {{ choice }}
+          </v-btn>
+          <!-- Fixed advance option: confirm this micro-step and move on to the next teaching step -->
+          <v-btn
+            v-if="!message.done"
+            color="primary"
+            variant="tonal"
+            size="small"
+            block
+            class="ai-choice ai-next-step justify-start text-none"
+            :disabled="loading"
+            @click="send(t('aiAssistant.nextStep'))"
+          >
+            <v-icon icon="mdi-check-circle-outline" size="x-small" class="mr-2" />
+            {{ $t('aiAssistant.nextStep') }}
           </v-btn>
         </div>
 
@@ -448,6 +462,10 @@ onUnmounted(() => controller?.abort());
 .ai-choice {
   min-height: 32px;
   border-color: rgba(var(--v-theme-primary), 0.4);
+}
+.ai-next-step {
+  border-color: rgba(var(--v-theme-primary), 0.7);
+  font-weight: 500;
 }
 .ai-mode-toggle {
   width: 100%;

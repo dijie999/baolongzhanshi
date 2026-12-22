@@ -921,7 +921,8 @@
     "planTitle": "Erkannter Modellplan",
     "applyPlan": "Modellplan anwenden",
     "planApplied": "Modellplan angewendet. Kann rückgängig gemacht werden.",
-    "recognizing": "Aufgabentext wird erkannt, bitte warten…"
+    "recognizing": "Aufgabentext wird erkannt, bitte warten…",
+    "nextStep": "Ich habe diesen Schritt verstanden, bitte mit dem nächsten Schritt fortfahren"
   },
   "favorites": {
     "title": "Drawing favorites",

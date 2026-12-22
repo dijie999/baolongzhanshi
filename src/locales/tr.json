@@ -921,7 +921,8 @@
     "planTitle": "Tanınan model planı",
     "applyPlan": "Model planını uygula",
     "planApplied": "Model planı uygulandı. Geri alınabilir.",
-    "recognizing": "Soru okunuyor, lütfen bekleyin…"
+    "recognizing": "Soru okunuyor, lütfen bekleyin…",
+    "nextStep": "Bu adımı anladım, lütfen sonraki adıma geçin"
   },
   "favorites": {
     "title": "Drawing favorites",

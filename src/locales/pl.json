@@ -921,7 +921,8 @@
     "planTitle": "Rozpoznany plan modelu",
     "applyPlan": "Zastosuj plan modelu",
     "planApplied": "Plan modelu zastosowany. Można cofnąć.",
-    "recognizing": "Rozpoznawanie treści zadania, proszę czekać…"
+    "recognizing": "Rozpoznawanie treści zadania, proszę czekać…",
+    "nextStep": "Rozumiem ten krok, proszę przejść do następnego kroku"
   },
   "favorites": {
     "title": "Drawing favorites",

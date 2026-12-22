@@ -152,3 +152,12 @@
 - 验证：node --check server/ai-proxy.mjs 通过；npm run build 通过；静态资源与 AI 代理分离架构保证页面始终可打开。
 - 文件：server/ai-proxy.mjs、.env.example
 - 提交：fc60569
+
+
+### 2026-12-22 21:42 · 彭孝全
+- 需求：AI 回答增加一个固定选项"我已明白这一步，请开始下一步"，点击后进入下一步的计算教学。
+- 思路：选择题由服务端 <<<CHOICES>>> 生成、点击即把选项文本作为用户消息发送。为保证该推进选项每次必现且与 AI 语义选项解耦，采用前端固定追加按钮（不依赖模型是否产出），点击 send(t('aiAssistant.nextStep'))；服务端提示词加"4a 用户确认推进信号"规则识别该句并推进六阶段下一微步骤的具体计算教学（代入/验算），仍禁报最终数值。
+- 改动：AIAssistant.vue 选项块条件放宽为 choices?.length || !done，追加 .ai-next-step 固定按钮（tonal + 对勾图标）；ai-proxy.mjs SYSTEM_PROMPT_GUIDED 铁律 4a 识别中英等价推进信号；22 语言 locales 新增 aiAssistant.nextStep（中文精确为"我已明白这一步，请开始下一步"）。
+- 验证：node --check server/ai-proxy.mjs 通过；npm run test:run 96 文件 822 项全通过；npm run build 通过；22 语言 JSON 校验通过；真实 AI 对话实测：发"我已明白这一步，请开始下一步"后 AI 回"好，这一步过了。接着看第二个条件…"推进到下一微步骤、未报最终数值、仍带选项块。
+- 文件：src/components/AIAssistant.vue、server/ai-proxy.mjs、src/locales/*.json
+- 提交：待补

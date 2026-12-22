@@ -921,7 +921,8 @@
     "planTitle": "Plano de modelo reconhecido",
     "applyPlan": "Aplicar plano de modelo",
     "planApplied": "Plano de modelo aplicado. Pode ser desfeito.",
-    "recognizing": "Lendo o enunciado, aguarde…"
+    "recognizing": "Lendo o enunciado, aguarde…",
+    "nextStep": "Entendi este passo, por favor comece o próximo passo"
   },
   "favorites": {
     "title": "Drawing favorites",

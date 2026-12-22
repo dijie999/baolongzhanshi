@@ -921,7 +921,8 @@
     "planTitle": "Rencana model dikenali",
     "applyPlan": "Terapkan rencana model",
     "planApplied": "Rencana model diterapkan. Dapat dibatalkan.",
-    "recognizing": "Membaca soal, harap tunggu…"
+    "recognizing": "Membaca soal, harap tunggu…",
+    "nextStep": "Saya sudah memahami langkah ini, silakan mulai langkah berikutnya"
   },
   "favorites": {
     "title": "Drawing favorites",

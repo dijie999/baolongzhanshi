@@ -921,7 +921,8 @@
     "planTitle": "認識されたモデル計画",
     "applyPlan": "モデル計画を適用",
     "planApplied": "モデル計画を適用しました。元に戻せます。",
-    "recognizing": "問題を読み取っています。お待ちください…"
+    "recognizing": "問題を読み取っています。お待ちください…",
+    "nextStep": "このステップを理解しました。次のステップを始めてください"
   },
   "favorites": {
     "title": "Drawing favorites",

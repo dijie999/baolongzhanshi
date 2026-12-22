@@ -921,7 +921,8 @@
     "planTitle": "Rozpoznaný plán modelu",
     "applyPlan": "Použít plán modelu",
     "planApplied": "Plán modelu použit. Lze vrátit zpět.",
-    "recognizing": "Načítání zadání, čekejte…"
+    "recognizing": "Načítání zadání, čekejte…",
+    "nextStep": "Rozumím tomuto kroku, začněte prosím dalším krokem"
   },
   "favorites": {
     "title": "Drawing favorites",

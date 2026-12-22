@@ -921,7 +921,8 @@
     "planTitle": "Recognized model plan",
     "applyPlan": "Apply model plan",
     "planApplied": "Model plan applied. You can undo it.",
-    "recognizing": "Reading the problem, please wait…"
+    "recognizing": "Reading the problem, please wait…",
+    "nextStep": "I understand this step, please start the next step"
   },
   "favorites": {
     "title": "Drawing favorites",
