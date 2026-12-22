@@ -160,4 +160,4 @@
 - 改动：AIAssistant.vue 选项块条件放宽为 choices?.length || !done，追加 .ai-next-step 固定按钮（tonal + 对勾图标）；ai-proxy.mjs SYSTEM_PROMPT_GUIDED 铁律 4a 识别中英等价推进信号；22 语言 locales 新增 aiAssistant.nextStep（中文精确为"我已明白这一步，请开始下一步"）。
 - 验证：node --check server/ai-proxy.mjs 通过；npm run test:run 96 文件 822 项全通过；npm run build 通过；22 语言 JSON 校验通过；真实 AI 对话实测：发"我已明白这一步，请开始下一步"后 AI 回"好，这一步过了。接着看第二个条件…"推进到下一微步骤、未报最终数值、仍带选项块。
 - 文件：src/components/AIAssistant.vue、server/ai-proxy.mjs、src/locales/*.json
-- 提交：待补
+- 提交：923c4aa
