@@ -78,6 +78,13 @@ export const useViewerStore = defineStore(
     /** The plot renderer reads the values of the member under the pointer beside its diagrams */
     const showReadout = ref(true);
 
+    /**
+     * Teaching guard: while off, the drawing keeps its geometry (members, supports, loads, diagrams)
+     * but hides every numeric/label annotation. Turning it on asks the learner to confirm they have
+     * worked the problem out on their own first. Off by default so a fresh drawing shows no answers.
+     */
+    const showData = ref(false);
+
     /** The Report tab: its figures one under another, or side by side */
     const reportLayout = ref<'column' | 'row'>('column');
     /** and which figures it shows */
@@ -125,6 +132,7 @@ export const useViewerStore = defineStore(
       if (typeof animateModes.value !== 'boolean') animateModes.value = false;
       if (typeof showModeShape.value !== 'boolean') showModeShape.value = true;
       if (typeof showReadout.value !== 'boolean') showReadout.value = true;
+      if (typeof showData.value !== 'boolean') showData.value = false;
       if (reportLayout.value !== 'column' && reportLayout.value !== 'row') reportLayout.value = 'column';
       const figures: unknown = reportFigures.value;
       reportFigures.value = Array.isArray(figures)
@@ -174,6 +182,7 @@ export const useViewerStore = defineStore(
       fontSize.value = 14;
       renderer.value = NEW_USER_DEFAULTS.renderer;
       showReadout.value = true;
+      showData.value = false;
       reportLayout.value = 'column';
       reportFigures.value = [...DEFAULT_REPORT_FIGURES];
       reportGuides.value = true;
@@ -230,6 +239,7 @@ export const useViewerStore = defineStore(
       fontSize,
       renderer,
       showReadout,
+      showData,
       reportLayout,
       reportFigures,
       reportGuides,

@@ -6,7 +6,7 @@ import { buildStarterModel } from '@/utils/starterModel';
 import type { DimensionLine } from '@/types/dimension';
 
 /** What replaced the structure that was saved. */
-export type RecentStructureReason = 'clear' | 'link' | 'file' | 'example' | 'firstBeam' | 'restore';
+export type RecentStructureReason = 'clear' | 'link' | 'file' | 'example' | 'firstBeam' | 'restore' | 'aiPlan';
 
 export type RecentStructure = {
   id: string;
@@ -21,7 +21,7 @@ export type RecentStructure = {
 export const RECENT_STRUCTURES_LIMIT = 10;
 export const RECENT_STRUCTURES_KEY = 'recentStructures';
 
-const reasons: RecentStructureReason[] = ['clear', 'link', 'file', 'example', 'firstBeam', 'restore'];
+const reasons: RecentStructureReason[] = ['clear', 'link', 'file', 'example', 'firstBeam', 'restore', 'aiPlan'];
 
 const isEntry = (v: unknown): v is RecentStructure => {
   if (typeof v !== 'object' || v === null) return false;

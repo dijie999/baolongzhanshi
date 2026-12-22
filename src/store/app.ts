@@ -56,6 +56,13 @@ export const useAppStore = defineStore(
     const aiPanelOpen = ref(true);
     const aiPanelWidth = ref(420);
 
+    // AI 教学双模式：guided=模式一零基础分步引导（带选项）；socratic=模式二反问式诘问（无选项、不给答案）。
+    type AiMode = 'guided' | 'socratic';
+    const aiMode = ref<AiMode>('guided');
+
+    // 拍照识题得到的题面：注入 aiContext，让导师围绕原题而不是凭空猜测来反问。
+    const aiProblem = ref('');
+
     // 黄金矿工小游戏：与主画布互斥显示，AI 面板依然保留在右侧。
     const gameOpen = ref(false);
 
@@ -343,6 +350,8 @@ export const useAppStore = defineStore(
       rightDrawerOpen,
       aiPanelOpen,
       aiPanelWidth,
+      aiMode,
+      aiProblem,
       gameOpen,
       bottomBarOpen,
       bottomBarHeight,
@@ -356,6 +365,8 @@ export const useAppStore = defineStore(
       formatResultText,
       units,
       momentUnits,
+      unitChoice,
+      applyUnitChoice,
       unitSystem,
       setLengthUnit,
       sanitizeUnits,
@@ -426,6 +437,8 @@ export const useAppStore = defineStore(
         'bottomBarHeight',
         'aiPanelOpen',
         'aiPanelWidth',
+        'aiMode',
+        'aiProblem',
         'units.Length',
         'units.SectionLength',
         'units.Displacement',

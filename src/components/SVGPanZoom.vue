@@ -109,6 +109,19 @@ const updateMatrix = (zooming = false): void => {
   emit('update', zooming);
 };
 
+const getViewBox = () => ({ ...viewBox });
+
+/** Restore a saved camera without fitting over it on the next resize. */
+const setViewBox = (box: { x: number; y: number; w: number; h: number }): boolean => {
+  if (![box.x, box.y, box.w, box.h].every(Number.isFinite) || box.w <= 0 || box.h <= 0) return false;
+  viewBox = { ...box };
+  scale.value = svgRef.value ? svgRef.value.clientWidth / box.w : 1;
+  fitted.value = true;
+  autoFit.value = false;
+  updateMatrix(true);
+  return true;
+};
+
 /** Zoom about a screen point; `false` when the zoom limit left nothing to do. */
 const zoom = (mx: number, my: number, deltaY: number): boolean => {
   if (deltaY === 0) return false;
@@ -439,7 +452,20 @@ onUnmounted(() => {
   window.removeEventListener('blur', onGlobalPointerUp);
 });
 
-defineExpose({ scale, fitted, centerContent, fitContent, updateMatrix, onWindowResize, zoom, reset, zooming, panning });
+defineExpose({
+  scale,
+  fitted,
+  centerContent,
+  fitContent,
+  updateMatrix,
+  onWindowResize,
+  zoom,
+  reset,
+  zooming,
+  panning,
+  getViewBox,
+  setViewBox,
+});
 </script>
 
 <template>

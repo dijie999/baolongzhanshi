@@ -246,7 +246,8 @@
     "nodeLabels": "Etiquetas de nodos",
     "elementLabels": "Etiquetas de elementos",
     "more_settings": "Más ajustes",
-    "showReactions": "Reacciones"
+    "showReactions": "Reacciones",
+    "showData": "Show data"
   },
   "viewer": {
     "toggleGrid": "Mostrar/ocultar cuadrícula (G)",
@@ -549,7 +550,11 @@
       "message": "<p>Parece que está colocando un nodo sobre la viga {label}.</p><p class=\"mt-3\">¿Desea dividir el elemento y conectar el nodo, o colocar el nodo sin conexión en la estructura?</p>",
       "split": "Conectar a la estructura"
     },
-    "placeIndividualNode": "Colocar nodo independiente"
+    "placeIndividualNode": "Colocar nodo independiente",
+    "showData": {
+      "title": "Confirm you understood the derivation",
+      "message": "Before showing the data, confirm that you have understood the figure and worked through the derivation on your own. The data is only for checking your result and locating gaps — do not copy the answer."
+    }
   },
   "selection": {
     "node": "Nodo",
@@ -896,6 +901,44 @@
     "promptVerify": "I will submit my calculation step. Check my formula choice, substitution, units, signs and arithmetic. If something is wrong, point out the problem and give a hint only - do not give the correct answer.",
     "showPanel": "Mostrar asistente IA",
     "hidePanel": "Ocultar asistente IA",
-    "choose": "Elige un paso o escribe el tuyo:"
+    "choose": "Elige un paso o escribe el tuyo:",
+    "modeGuided": "Mode 1 · Guided",
+    "modeSocratic": "Mode 2 · Socratic",
+    "modeGuidedDesc": "Beginner-friendly: first walk through the given conditions one by one, then formulas, substitution and checking, with a review at the end. Small buttons help you advance.",
+    "modeSocraticDesc": "For learners with a base: no fixed options and no direct answers. It compares the model you drew and the conditions you describe against the original problem, then uses questions to push you to derive it yourself.",
+    "welcomeSocratic": "Socratic mode. Tell me the problem and the model you have in mind (you can also edit the model on the canvas). I'll compare what you drew and said against the original; where they disagree I'll only ask you questions - no answers, no options. Ready when you are.",
+    "mode1Done": "You've completed the full guided walkthrough! To level up, switch to Mode 2 and let questions push you to derive it on your own.",
+    "switchToSocratic": "Switch to Mode 2",
+    "photoSolve": "Resolver desde foto",
+    "uploadImage": "Subir imagen",
+    "pasteHint": "Ctrl+V pegar captura",
+    "dropHint": "Arrastra una imagen aquí",
+    "recognizePrompt": "Identifica el enunciado y propón un plan de modelo. No lo resuelvas.",
+    "imageOnly": "Solo se admiten archivos de imagen",
+    "imageAttached": "Imagen del problema añadida",
+    "recognized": "Enunciado identificado:",
+    "noPlan": "No se encontró un enunciado legible ni un plan de modelo",
+    "planTitle": "Plan de modelo reconocido",
+    "applyPlan": "Aplicar plan de modelo",
+    "planApplied": "Plan de modelo aplicado. Se puede deshacer.",
+    "recognizing": "Identificando el enunciado, espera…"
+  },
+  "favorites": {
+    "title": "Drawing favorites",
+    "save": "Favorite drawing",
+    "saveCurrent": "Favorite current drawing",
+    "instructions": "Favorites keep the complete model, loads, units, layers and camera view. Click a preview to restore it; this replaces the current drawing.",
+    "name": "Drawing name",
+    "defaultName": "My drawing",
+    "empty": "No favorites yet. Save an important drawing to reuse it here.",
+    "restore": "Restore drawing",
+    "rename": "Rename",
+    "remove": "Delete favorite",
+    "confirmRemove": "Delete this favorite? This cannot be undone.",
+    "saved": "Drawing saved to favorites",
+    "evicted": "Browser storage is full, so the oldest favorite was removed.",
+    "saveFailed": "Could not save: browser storage is full or the drawing is invalid.",
+    "restoreFailed": "Could not restore: the saved drawing may be damaged.",
+    "counts": "{nodes} nodes · {elements} members"
   }
 }

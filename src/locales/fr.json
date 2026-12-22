@@ -246,7 +246,8 @@
     "nodeLabels": "Étiquettes des nœuds",
     "elementLabels": "Étiquettes des éléments",
     "more_settings": "Plus de paramètres",
-    "showReactions": "Réactions"
+    "showReactions": "Réactions",
+    "showData": "Show data"
   },
   "viewer": {
     "toggleGrid": "Afficher/masquer la grille (G)",
@@ -549,7 +550,11 @@
       "message": "<p>Vous êtes en train de placer un nœud sur la poutre {label}.</p><p class=\"mt-3\">Souhaitez-vous scinder l'élément et connecter le nœud, ou placer un nœud non connecté sur la structure ?</p>",
       "split": "Connecter à la structure"
     },
-    "placeIndividualNode": "Placer un nœud isolé"
+    "placeIndividualNode": "Placer un nœud isolé",
+    "showData": {
+      "title": "Confirm you understood the derivation",
+      "message": "Before showing the data, confirm that you have understood the figure and worked through the derivation on your own. The data is only for checking your result and locating gaps — do not copy the answer."
+    }
   },
   "selection": {
     "node": "Nœud",
@@ -896,6 +901,44 @@
     "promptVerify": "I will submit my calculation step. Check my formula choice, substitution, units, signs and arithmetic. If something is wrong, point out the problem and give a hint only - do not give the correct answer.",
     "showPanel": "Afficher l’assistant IA",
     "hidePanel": "Masquer l’assistant IA",
-    "choose": "Choisissez une étape ou écrivez la vôtre :"
+    "choose": "Choisissez une étape ou écrivez la vôtre :",
+    "modeGuided": "Mode 1 · Guided",
+    "modeSocratic": "Mode 2 · Socratic",
+    "modeGuidedDesc": "Beginner-friendly: first walk through the given conditions one by one, then formulas, substitution and checking, with a review at the end. Small buttons help you advance.",
+    "modeSocraticDesc": "For learners with a base: no fixed options and no direct answers. It compares the model you drew and the conditions you describe against the original problem, then uses questions to push you to derive it yourself.",
+    "welcomeSocratic": "Socratic mode. Tell me the problem and the model you have in mind (you can also edit the model on the canvas). I'll compare what you drew and said against the original; where they disagree I'll only ask you questions - no answers, no options. Ready when you are.",
+    "mode1Done": "You've completed the full guided walkthrough! To level up, switch to Mode 2 and let questions push you to derive it on your own.",
+    "switchToSocratic": "Switch to Mode 2",
+    "photoSolve": "Résoudre à partir d’une photo",
+    "uploadImage": "Téléverser une image",
+    "pasteHint": "Ctrl+V coller une capture",
+    "dropHint": "Déposez une image ici",
+    "recognizePrompt": "Identifiez l’énoncé et proposez un plan de modèle. Ne résolvez pas l’exercice.",
+    "imageOnly": "Seuls les fichiers image sont pris en charge",
+    "imageAttached": "Image du sujet ajoutée",
+    "recognized": "Énoncé identifié :",
+    "noPlan": "Aucun énoncé lisible ni plan de modèle trouvé",
+    "planTitle": "Plan de modèle reconnu",
+    "applyPlan": "Appliquer le plan de modèle",
+    "planApplied": "Plan de modèle appliqué. Annulable.",
+    "recognizing": "Lecture de l’énoncé, veuillez patienter…"
+  },
+  "favorites": {
+    "title": "Drawing favorites",
+    "save": "Favorite drawing",
+    "saveCurrent": "Favorite current drawing",
+    "instructions": "Favorites keep the complete model, loads, units, layers and camera view. Click a preview to restore it; this replaces the current drawing.",
+    "name": "Drawing name",
+    "defaultName": "My drawing",
+    "empty": "No favorites yet. Save an important drawing to reuse it here.",
+    "restore": "Restore drawing",
+    "rename": "Rename",
+    "remove": "Delete favorite",
+    "confirmRemove": "Delete this favorite? This cannot be undone.",
+    "saved": "Drawing saved to favorites",
+    "evicted": "Browser storage is full, so the oldest favorite was removed.",
+    "saveFailed": "Could not save: browser storage is full or the drawing is invalid.",
+    "restoreFailed": "Could not restore: the saved drawing may be damaged.",
+    "counts": "{nodes} nodes · {elements} members"
   }
 }

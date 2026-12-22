@@ -163,6 +163,40 @@ const appStore = useAppStore();
 const projectStore = useProjectStore();
 const viewerStore = useViewerStore();
 
+/**
+ * Teaching guard for the "show data" switch: hiding numbers is the default, and showing them asks
+ * the learner to first confirm they have worked the problem through. Turning it off is immediate;
+ * only turning it on needs the confirmation. Binding through a handler keeps the checkbox truthful
+ * when the learner cancels the dialog.
+ */
+const showDataChecked = ref(viewerStore.showData);
+watch(
+  () => viewerStore.showData,
+  (v) => {
+    showDataChecked.value = v;
+  }
+);
+const onShowDataToggle = (wanted: unknown) => {
+  const next = Boolean(wanted);
+  // Follow the click immediately so the checkbox is stable; roll it back on cancel.
+  showDataChecked.value = next;
+  if (!next) {
+    viewerStore.showData = false;
+    return;
+  }
+  if (viewerStore.showData) return;
+  openModal(Confirmation, {
+    title: t('confirmation.showData.title'),
+    message: t('confirmation.showData.message'),
+    success: () => {
+      viewerStore.showData = true;
+    },
+    cancel: () => {
+      showDataChecked.value = false;
+    },
+  });
+};
+
 /* Light or dark (see useThemeName): the drawing's colours, and the diagrams' with the dark stand-ins */
 const themeName = useThemeName();
 const colors = computed(() => themedColors(viewerStore.colors, themeName.value));
@@ -420,11 +454,16 @@ const releaseOutside = (e: PointerEvent) => {
   }
 };
 
+const restoreViewport = (box: { x: number; y: number; w: number; h: number }) => {
+  if (panZoom.value?.setViewBox(box)) grid.value?.refreshGrid(true);
+};
+
 onMounted(() => {
   window.addEventListener('keydown', zoom);
   window.addEventListener('pointerup', releaseOutside);
   eventBus.on(EventType.FIT_CONTENT, resetAndFit);
   eventBus.on(EventType.REQUEST_VIEWER_SVG, provideSvgForExport);
+  eventBus.on(EventType.RESTORE_VIEWPORT, restoreViewport);
 });
 
 onUnmounted(() => {
@@ -433,6 +472,7 @@ onUnmounted(() => {
   window.removeEventListener('pointerup', releaseOutside);
   eventBus.off(EventType.FIT_CONTENT, resetAndFit);
   eventBus.off(EventType.REQUEST_VIEWER_SVG, provideSvgForExport);
+  eventBus.off(EventType.RESTORE_VIEWPORT, restoreViewport);
 });
 
 // The tab is mounted when first opened: a page opened on Report or Settings asked for its fit before
@@ -4292,7 +4332,11 @@ defineExpose({ centerContent, fitContent });
           '--filter-text-label': markerTextLabel,
           '--colors-loads': colors.loads,
         }"
-        :class="{ 'plot-renderer': plotRendererReady, 'load-dragging': loadDrag?.started }"
+        :class="{
+          'plot-renderer': plotRendererReady,
+          'load-dragging': loadDrag?.started,
+          'hide-data': !viewerStore.showData,
+        }"
         @click.right.prevent="openCtxMenu($event)"
         @pointermove="mouseMove"
         @pointerdown="onMouseDown"
@@ -4942,6 +4986,15 @@ defineExpose({ centerContent, fitContent });
 
         <div color="panel" rounded="lg" height="32" class="d-sm-flex bg-panel elevation-1 rounded">
           <v-checkbox
+            :model-value="showDataChecked"
+            :label="$t('sideSettings.showData')"
+            hide-details
+            density="compact"
+            class="inline-checkbox mr-2 flex-shrink-0 text-no-wrap show-data-toggle"
+            color="warning"
+            @update:model-value="onShowDataToggle"
+          />
+          <v-checkbox
             v-model="useViewerStore().showSupports"
             :label="$t('sideSettings.supports')"
             hide-details
@@ -4991,6 +5044,17 @@ defineExpose({ centerContent, fitContent });
 // The drawing's own SVG only: the icons in the tool rail and the panels draw with fill="none"
 .svg-viewer svg.drawing-svg {
   fill: var(--eb-ink, black);
+}
+
+/*
+ * Teaching guard: with data hidden, keep every bit of geometry (members, supports, load arrows,
+ * deformed shape and the N/V/M/w curves) but remove all the numbers and text labels drawn inside
+ * this canvas. Both renderers put their annotations in <text> nodes here (classic: .reaction /
+ * .moment-label / node & element labels; plot: <text data-g>), so one rule covers them. The axis
+ * letters and support-direction hints live in separate SVGs (AxesHelper / dialogs) and are safe.
+ */
+.svg-viewer svg.drawing-svg.hide-data :deep(text) {
+  display: none;
 }
 /* A long press opens the drawing's menu; iOS would otherwise also pop up its own callout over it. */
 .svg-viewer {

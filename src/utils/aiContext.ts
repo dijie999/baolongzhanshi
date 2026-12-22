@@ -23,6 +23,9 @@ export function buildAIContext(): string {
     items.map((issue) => ({ code: issue.code, message: issue.summary ?? '' }));
 
   const result: Record<string, unknown> = {
+    // The photographed/scanned problem statement, when available. The tutor must reason against
+    // this text instead of inventing conditions or repeatedly asking what the question already says.
+    problem: app.aiProblem.trim(),
     model: {
       nodes: project.nodes.length,
       beams: project.beams.length,

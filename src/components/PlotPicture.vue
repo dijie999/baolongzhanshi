@@ -169,6 +169,7 @@ const readable = computed(() => RESULT_LAYERS.filter((q) => layers.value.has(q))
 const reading = computed(
   () =>
     viewerStore.showReadout &&
+    viewerStore.showData &&
     !props.zooming &&
     (appStore.mouseMode === MouseMode.NONE ||
       appStore.mouseMode === MouseMode.SELECTING ||

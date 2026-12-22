@@ -36,6 +36,8 @@ import Welcome from '@/components/dialogs/Welcome.vue';
 import Share from '@/components/dialogs/Share.vue';
 import Examples from '@/components/dialogs/Examples.vue';
 import RecentStructures from '@/components/dialogs/RecentStructures.vue';
+import Favorites from '@/components/dialogs/Favorites.vue';
+import { useFavoritesStore } from '@/store/favorites';
 import ExportImage from '@/components/dialogs/ExportImage.vue';
 import Changelog from '@/components/dialogs/Changelog.vue';
 import Editor from '@/views/Editor.vue';
@@ -421,6 +423,21 @@ const openExamples = () => {
   openModal(Examples);
 };
 
+const favorites = useFavoritesStore();
+const favoriteNotice = ref(false);
+const favoriteNoticeText = ref('');
+const defaultFavoriteName = () => `${t('favorites.defaultName')} ${new Date().toLocaleString()}`;
+const saveFavorite = () => {
+  const result = favorites.save(defaultFavoriteName());
+  favoriteNoticeText.value = result.ok
+    ? result.evicted
+      ? `${t('favorites.saved')} ${t('favorites.evicted')}`
+      : t('favorites.saved')
+    : t('favorites.saveFailed');
+  favoriteNotice.value = true;
+};
+const openFavorites = () => openModal(Favorites);
+
 const openRecentStructures = () => {
   previousModelSaved.value = false;
   openModal(RecentStructures);
@@ -604,6 +621,13 @@ const app_commit = APP_COMMIT;
         <v-icon>mdi-share</v-icon> {{ $t('common.shareModel') }}
       </v-btn>
 
+      <v-btn class="d-none d-sm-inline-flex" :title="$t('favorites.save')" @click="saveFavorite">
+        <v-icon>mdi-star-outline</v-icon> {{ $t('favorites.save') }}
+      </v-btn>
+      <v-btn icon :title="$t('favorites.title')" :aria-label="$t('favorites.title')" @click="openFavorites">
+        <v-icon>mdi-star-circle-outline</v-icon>
+      </v-btn>
+
       <v-spacer></v-spacer>
 
       <v-btn class="d-none d-sm-inline-flex" @click="openChangelog">
@@ -679,6 +703,12 @@ const app_commit = APP_COMMIT;
           :title="$t('common.saveProject')"
           value="about"
           @click="saveProject"
+        ></v-list-item>
+        <v-list-item
+          prepend-icon="mdi-star-circle-outline"
+          :title="$t('favorites.title')"
+          value="favorites"
+          @click="openFavorites"
         ></v-list-item>
         <v-list-item
           prepend-icon="mdi-backup-restore"
@@ -768,6 +798,7 @@ const app_commit = APP_COMMIT;
       </div>
     </v-main>
 
+    <v-snackbar v-model="favoriteNotice" :timeout="3500" color="info">{{ favoriteNoticeText }}</v-snackbar>
     <widget-container-modal />
 
     <!-- <div

@@ -36,6 +36,7 @@ class EventBus {
 export const enum EventType {
   FIT_CONTENT = 'FIT_CONTENT',
   REQUEST_VIEWER_SVG = 'REQUEST_VIEWER_SVG',
+  RESTORE_VIEWPORT = 'RESTORE_VIEWPORT',
 }
 
 export const eventBus = new EventBus();
