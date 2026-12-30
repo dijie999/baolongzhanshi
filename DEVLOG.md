@@ -179,3 +179,4 @@
 - 验证：npm run test:api-json 6 项全通过（非法 JSON 400、空消息 400、未知路径 404、非法图片 400、超大请求 413、上游挂起 504，均返回 application/json 且含 error 字段）；npm run test:run 97 文件 825 项全通过；npm run build 通过；node --check 两服务端脚本通过。
 - 文件：server/host.mjs、server/ai-proxy.mjs、.env.example、scripts/verify-json-errors.mjs、package.json、DEVLOG.md
 - 提交：待补
+- 提交：79c1284（对应上一条“请求失败返回 JSON 响应”修复）
