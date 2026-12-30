@@ -61,7 +61,9 @@ export const useAppStore = defineStore(
     const aiMode = ref<AiMode>('guided');
 
     // 拍照识题得到的题面：注入 aiContext，让导师围绕原题而不是凭空猜测来反问。
+    // 同时记录识别时的模型指纹；用户重新画图或修改模型后，旧题面不得再注入 AI。
     const aiProblem = ref('');
+    const aiProblemModelKey = ref('');
 
     // 黄金矿工小游戏：与主画布互斥显示，AI 面板依然保留在右侧。
     const gameOpen = ref(false);
@@ -352,6 +354,7 @@ export const useAppStore = defineStore(
       aiPanelWidth,
       aiMode,
       aiProblem,
+      aiProblemModelKey,
       gameOpen,
       bottomBarOpen,
       bottomBarHeight,
@@ -439,6 +442,7 @@ export const useAppStore = defineStore(
         'aiPanelWidth',
         'aiMode',
         'aiProblem',
+        'aiProblemModelKey',
         'units.Length',
         'units.SectionLength',
         'units.Displacement',

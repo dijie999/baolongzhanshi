@@ -7,6 +7,27 @@ type AiMessage = { role: 'user' | 'assistant'; content: string };
 
 const round = (value: number, digits = 4) => Number(value.toFixed(digits));
 
+/** Stable fingerprint of the drawing itself (no solved results), used to reject stale problem text. */
+export function modelKeyFromProject(project: unknown): string {
+  const snapshot = (typeof project === 'object' && project !== null ? project : {}) as {
+    domain?: unknown;
+    dimensions?: unknown;
+  };
+  // exportJSON also carries an export date and app version; neither is part of the drawing.
+  const json = JSON.stringify({ domain: snapshot.domain, dimensions: snapshot.dimensions });
+  let hash = 2166136261;
+  for (let i = 0; i < json.length; i += 1) {
+    hash ^= json.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return `${json.length}:${hash >>> 0}`;
+}
+
+/** Fingerprint of the model currently visible on the canvas. */
+export function currentModelKey(): string {
+  return modelKeyFromProject(exportJSON());
+}
+
 /**
  * A compact, display-unit snapshot of the model and its solved results.
  * The proxy sends this to DeepSeek with the user's question; the full project
@@ -23,9 +44,11 @@ export function buildAIContext(): string {
     items.map((issue) => ({ code: issue.code, message: issue.summary ?? '' }));
 
   const result: Record<string, unknown> = {
-    // The photographed/scanned problem statement, when available. The tutor must reason against
-    // this text instead of inventing conditions or repeatedly asking what the question already says.
-    problem: app.aiProblem.trim(),
+    // The photographed/scanned problem statement is only valid for the exact model it produced.
+    // Once the user edits the canvas, the old text is deliberately omitted to prevent cross-problem teaching.
+    problem: '',
+    problemStatus: 'none' as 'matched' | 'stale' | 'none',
+    modelKey: '',
     model: {
       nodes: project.nodes.length,
       beams: project.beams.length,
@@ -79,8 +102,17 @@ export function buildAIContext(): string {
     };
   }
 
-  // The model topology and loads: enough to explain where numbers come from.
-  result.project = exportJSON();
+  // The model topology and loads: enough to explain where numbers come from. Export metadata
+  // (date/version/commit) is irrelevant to the tutor and is deliberately left out.
+  const exported = exportJSON() as { domain: unknown; dimensions: unknown };
+  const projectJson = { domain: exported.domain, dimensions: exported.dimensions };
+  const modelKey = modelKeyFromProject(projectJson);
+  const recognizedProblem = app.aiProblem.trim();
+  const problemMatches = Boolean(recognizedProblem && app.aiProblemModelKey && app.aiProblemModelKey === modelKey);
+  result.project = projectJson;
+  result.modelKey = modelKey;
+  result.problemStatus = problemMatches ? 'matched' : recognizedProblem ? 'stale' : 'none';
+  if (problemMatches) result.problem = recognizedProblem;
 
   return JSON.stringify(result);
 }

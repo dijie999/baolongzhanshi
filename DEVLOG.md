@@ -161,3 +161,12 @@
 - 验证：node --check server/ai-proxy.mjs 通过；npm run test:run 96 文件 822 项全通过；npm run build 通过；22 语言 JSON 校验通过；真实 AI 对话实测：发"我已明白这一步，请开始下一步"后 AI 回"好，这一步过了。接着看第二个条件…"推进到下一微步骤、未报最终数值、仍带选项块。
 - 文件：src/components/AIAssistant.vue、server/ai-proxy.mjs、src/locales/*.json
 - 提交：923c4aa
+
+
+### 2026-12-30 13:36 · 彭孝全
+- 需求：修复 AI 教学“题不对版”——用户当前画布已经换了结构，AI 仍按上一道题的条件讲解。
+- 根因：上传新图时旧对话未清空；识图题面 aiProblem 长期持久化，用户重新画图后仍作为当前题面注入；服务端把当前模型放在历史消息之前，旧助手回复可能覆盖当前画布；提示词中的数值锚定示例也可能被模型套用。
+- 改动：AIAssistant.vue 上传新图即清空旧对话与旧题面，并用 lastAskedModelKey 检测画布变化，模型变化后自动开始新教学会话；app.ts 新增 aiProblemModelKey 并持久化；aiContext.ts 用排除日期/版本后的模型本体计算稳定指纹，仅当 problemStatus=matched 时发送识图题面，否则发送 stale/none；ai-proxy.mjs 新增当前题目锚定协议，把当前模型放入 system 消息，并对 problemStatus=stale 的请求硬过滤旧历史、只保留最新用户消息；锚定示例改为符号表达并明确禁止套用。
+- 验证：新增 aiContext.test.ts 3 项回归测试；npm run test:run 97 文件 825 项全通过；npm run build 通过；node --check server/ai-proxy.mjs 通过；真实 AI 测试中故意传入“简支梁 L=4m 均布荷载”的旧历史，当前画布为悬臂梁，修复后 AI 正确识别 A 固定/B 自由/端部集中力，未再讲旧题。
+- 文件：src/components/AIAssistant.vue、src/store/app.ts、src/utils/aiContext.ts、src/tests/aiContext.test.ts、server/ai-proxy.mjs
+- 提交：待补

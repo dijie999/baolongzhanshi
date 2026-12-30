@@ -264,7 +264,7 @@ export default { name: 'AIAssistant' };
 import { computed, nextTick, onUnmounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { askAI, recognizeImage } from '@/services/ai';
-import { buildAIContext, type AiMessage } from '@/utils/aiContext';
+import { buildAIContext, currentModelKey, type AiMessage } from '@/utils/aiContext';
 import { applyAiPlan, describePlan, parseModelPlan, type AiModelPlan } from '@/utils/aiModelPlan';
 import { fileToImageDataUrl, isImageFile } from '@/utils/imageInput';
 import { useAppStore } from '@/store/app';
@@ -285,6 +285,9 @@ const cameraInput = ref<HTMLInputElement | null>(null);
 const imageInput = ref<HTMLInputElement | null>(null);
 const dragging = ref(false);
 const pendingPlan = ref<AiModelPlan | null>(null);
+// The conversation belongs to one drawing. If the canvas changes, start a fresh teaching session
+// instead of letting the tutor mix the new geometry with answers about the previous problem.
+const lastAskedModelKey = ref('');
 const pasteHint = computed(() => t('aiAssistant.pasteHint'));
 const dropHint = computed(() => t('aiAssistant.dropHint'));
 const planDescription = computed(() => (pendingPlan.value ? describePlan(pendingPlan.value) : ''));
@@ -302,6 +305,11 @@ const send = async (text: string) => {
 
   stage.value = 'guiding';
   error.value = '';
+  const modelKey = currentModelKey();
+  if (lastAskedModelKey.value && lastAskedModelKey.value !== modelKey) {
+    messages.value = [];
+    pendingPlan.value = null;
+  }
   const history: ChatMessage[] = [...messages.value, { role: 'user', content }];
   messages.value = history;
   question.value = '';
@@ -311,6 +319,7 @@ const send = async (text: string) => {
   controller = new AbortController();
   try {
     const reply = await askAI(history, buildAIContext(), appStore.aiMode, controller.signal);
+    lastAskedModelKey.value = modelKey;
     messages.value = [...history, { role: 'assistant', content: reply.reply, choices: reply.choices, done: reply.done }];
   } catch (e) {
     error.value = `${t('aiAssistant.error')}: ${e instanceof Error ? e.message : String(e)}`;
@@ -333,12 +342,18 @@ const handleImageFile = async (file?: File | null) => {
   error.value = '';
   stage.value = 'recognizing';
   loading.value = true;
+  // A newly uploaded image is a new problem. Never carry the previous problem's teaching history
+  // into recognition or the first guided reply.
+  appStore.aiProblem = '';
+  appStore.aiProblemModelKey = '';
+  pendingPlan.value = null;
+  lastAskedModelKey.value = '';
   await scrollToBottom();
 
   controller = new AbortController();
   try {
     const image = await fileToImageDataUrl(file);
-    const withImage: ChatMessage[] = [...messages.value, { role: 'user', content: t('aiAssistant.imageAttached'), image }];
+    const withImage: ChatMessage[] = [{ role: 'user', content: t('aiAssistant.imageAttached'), image }];
     messages.value = withImage;
     await scrollToBottom();
 
@@ -361,6 +376,11 @@ const handleImageFile = async (file?: File | null) => {
     // structure to be drawn, not for a plan they have to apply by hand. Keep pendingPlan so the
     // card stays visible (and can re-apply after an undo), but apply the model up front.
     if (parsed) applyAiPlan(parsed);
+
+    // Bind the recognised wording to the exact canvas it describes. If the user edits the model
+    // afterwards, buildAIContext will mark this problem as stale and omit it automatically.
+    appStore.aiProblemModelKey = currentModelKey();
+    lastAskedModelKey.value = appStore.aiProblemModelKey;
 
     messages.value = [
       ...withImage,
@@ -435,6 +455,7 @@ const clearChat = () => {
   messages.value = [];
   error.value = '';
   pendingPlan.value = null;
+  lastAskedModelKey.value = '';
 };
 
 /** Switching tutor mode starts a fresh conversation: the two modes teach in fundamentally different ways. */
