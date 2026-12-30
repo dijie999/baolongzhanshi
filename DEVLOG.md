@@ -180,3 +180,12 @@
 - 文件：server/host.mjs、server/ai-proxy.mjs、.env.example、scripts/verify-json-errors.mjs、package.json、DEVLOG.md
 - 提交：待补
 - 提交：79c1284（对应上一条“请求失败返回 JSON 响应”修复）
+
+
+### 2026-12-30 13:57 · 彭孝全
+- 需求：分步引导教学仍偶发“请求失败”。
+- 排查：服务端 explain 接口本身正常（本地/公网带完整上下文实测 200，1.5–2.5s）；失败来自浏览器到网关链路的瞬态故障（沙箱休眠唤醒、网络抖动）以及前端无重试、无超时保护；此外每次引导都把已上传照片的 base64 data URL 随 messages 重新发送（约 400KB+），增大请求体与失败概率。
+- 改动：src/services/ai.ts 新增 postJson() 统一封装，带 AbortSignal.timeout（chat 100s / vision 125s）与 5xx/非 JSON 5xx/网络错误自动重试 1 次（间隔 800ms），4xx 不重试；askAI 剥离 messages 中的 image/choices/done 字段，只发 role/content。新增 src/tests/aiRetry.test.ts 5 项回归测试（剥离图片、504 重试、502 HTML 重试、400 不重试、两次失败抛结构化错误）。
+- 验证：npm run test:run 98 文件 830 项全通过；npm run build 通过；服务端 explain 真实请求 200。
+- 文件：src/services/ai.ts、src/tests/aiRetry.test.ts、DEVLOG.md
+- 提交：待补
