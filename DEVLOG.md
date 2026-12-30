@@ -189,3 +189,4 @@
 - 验证：npm run test:run 98 文件 830 项全通过；npm run build 通过；服务端 explain 真实请求 200。
 - 文件：src/services/ai.ts、src/tests/aiRetry.test.ts、DEVLOG.md
 - 提交：待补
+- 提交：40d29b5（对应上一条“分步引导偶发请求失败”修复）
