@@ -209,3 +209,4 @@
 - 验证：npm run test:run 98 文件 832 项全通过；npm run build 通过；公网 explain 连续 5 次 200。
 - 文件：src/services/ai.ts、src/tests/aiRetry.test.ts、DEVLOG.md
 - 提交：待补
+- 提交：34d22e9（对应上一条「分步引导 500 非 JSON 响应」退避重试修复）
