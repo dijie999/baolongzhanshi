@@ -169,4 +169,4 @@
 - 改动：AIAssistant.vue 上传新图即清空旧对话与旧题面，并用 lastAskedModelKey 检测画布变化，模型变化后自动开始新教学会话；app.ts 新增 aiProblemModelKey 并持久化；aiContext.ts 用排除日期/版本后的模型本体计算稳定指纹，仅当 problemStatus=matched 时发送识图题面，否则发送 stale/none；ai-proxy.mjs 新增当前题目锚定协议，把当前模型放入 system 消息，并对 problemStatus=stale 的请求硬过滤旧历史、只保留最新用户消息；锚定示例改为符号表达并明确禁止套用。
 - 验证：新增 aiContext.test.ts 3 项回归测试；npm run test:run 97 文件 825 项全通过；npm run build 通过；node --check server/ai-proxy.mjs 通过；真实 AI 测试中故意传入“简支梁 L=4m 均布荷载”的旧历史，当前画布为悬臂梁，修复后 AI 正确识别 A 固定/B 自由/端部集中力，未再讲旧题。
 - 文件：src/components/AIAssistant.vue、src/store/app.ts、src/utils/aiContext.ts、src/tests/aiContext.test.ts、server/ai-proxy.mjs
-- 提交：待补
+- 提交：f1a220e
