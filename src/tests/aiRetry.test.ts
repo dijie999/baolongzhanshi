@@ -87,12 +87,21 @@ describe('askAI resilience', () => {
     expect(calls).toHaveLength(1);
   });
 
-  it('surfaces the structured error after both attempts fail', async () => {
+  it('recovers after several 500 gateway HTML pages while a sandbox wakes up', async () => {
     const { calls } = mockFetch([
-      { status: 504, body: JSON.stringify({ error: 'AI 服务响应超时' }) },
-      { status: 504, body: JSON.stringify({ error: 'AI 服务响应超时' }) },
+      { status: 500, body: '<html>502 Bad Gateway</html>' },
+      { status: 500, body: '<html>502 Bad Gateway</html>' },
+      { status: 500, body: '<html>502 Bad Gateway</html>' },
+      { status: 200, body: okBody },
     ]);
-    await expect(askAI([{ role: 'user', content: '下一步' }], '{}', 'guided')).rejects.toThrow('AI 服务响应超时');
-    expect(calls).toHaveLength(2);
-  });
+    const result = await askAI([{ role: 'user', content: '下一步' }], '{}', 'guided');
+    expect(calls).toHaveLength(4);
+    expect(result.reply).toBe('第一步');
+  }, 15000);
+
+  it('surfaces a friendly message after all transient attempts fail', async () => {
+    const { calls } = mockFetch([{ status: 500, body: '<html>502 Bad Gateway</html>' }]);
+    await expect(askAI([{ role: 'user', content: '下一步' }], '{}', 'guided')).rejects.toThrow('服务正在唤醒');
+    expect(calls).toHaveLength(5);
+  }, 15000);
 });

@@ -200,3 +200,12 @@
 - 文件：src/services/ai.ts、src/tests/aiRetry.test.ts、DEVLOG.md
 - 提交：待补
 - 提交：d5419ff（对应上一条 sharecode 透传修复）
+
+
+### 2026-12-30 14:12 · 彭孝全
+- 需求：分步引导再次出现「请求失败: AI 代理返回了非 JSON 响应(500)」。
+- 排查：复现真实分步引导请求（含完整模型上下文）连续 5 次均 200（server=openresty，1.5–2.4s），说明代理本身正常；500 非 JSON 来自公网网关在沙箱休眠唤醒瞬间返回的 HTML 错误页，前端此前仅重试 1 次、间隔 800ms，扛不过冷启动的几秒。
+- 改动：src/services/ai.ts 将 MAX_ATTEMPTS 2→5、RETRY_DELAYS_MS 递增退避 [600,1200,2000,3000]ms，覆盖 5xx 非 JSON 网关页 / 5xx JSON / 网络错误；最终仍失败时给出友好中文提示「服务正在唤醒或短暂繁忙…请稍等几秒再点一次」，4xx 仍不重试。aiRetry.test.ts 新增「多次 500 网关页后恢复」与「全部失败给友好提示」两项回归（共 7 项）。
+- 验证：npm run test:run 98 文件 832 项全通过；npm run build 通过；公网 explain 连续 5 次 200。
+- 文件：src/services/ai.ts、src/tests/aiRetry.test.ts、DEVLOG.md
+- 提交：待补

@@ -20,8 +20,10 @@ export interface RecognizeResult {
 
 export type AiMode = 'guided' | 'socratic';
 
-const MAX_ATTEMPTS = 2;
-const RETRY_DELAY_MS = 800;
+// A sleeping public sandbox can take several seconds to wake up, during which the gateway
+// returns a 500/502 HTML error page. Retry with growing backoff so the user never has to click again.
+const MAX_ATTEMPTS = 5;
+const RETRY_DELAYS_MS = [600, 1200, 2000, 3000];
 // Slightly above the server's own fetch timeouts (90s chat / 120s vision), so the server's
 // structured JSON error normally wins; these are a last-resort guard against a hung connection.
 const CHAT_TIMEOUT_MS = 100000;
@@ -89,28 +91,32 @@ async function postJson(
         isJson = false;
       }
       if (!isJson) {
-        const err = new Error(`${nonJsonLabel}返回了非 JSON 响应 (${response.status})`);
-        // A gateway error page (e.g. sandbox waking up) is often transient.
+        // A gateway error page (e.g. sandbox waking up) is often transient; phrase it gently.
+        const err = new Error(
+          response.status >= 500
+            ? '服务正在唤醒或短暂繁忙，已自动重试仍未连通，请稍等几秒再点一次'
+            : `${nonJsonLabel}返回了非 JSON 响应 (${response.status})`
+        );
         if (response.status >= 500 && attempt + 1 < MAX_ATTEMPTS) {
           lastError = err;
-          await wait(RETRY_DELAY_MS);
+          await wait(RETRY_DELAYS_MS[attempt] ?? 3000);
           continue;
         }
         throw err;
       }
-      // 5xx from the proxy is transient; retry once before surfacing the structured error.
+      // 5xx from the proxy is transient; retry with backoff before surfacing the structured error.
       if (!response.ok && response.status >= 500 && attempt + 1 < MAX_ATTEMPTS) {
         lastError = data;
-        await wait(RETRY_DELAY_MS);
+        await wait(RETRY_DELAYS_MS[attempt] ?? 3000);
         continue;
       }
       return { ok: response.ok, status: response.status, data };
     } catch (e) {
       if (signal?.aborted) throw e;
-      // Network error or timeout: retry once, then surface the original error.
+      // Network error or timeout: retry with backoff, then surface the original error.
       lastError = e;
       if (attempt + 1 < MAX_ATTEMPTS) {
-        await wait(RETRY_DELAY_MS);
+        await wait(RETRY_DELAYS_MS[attempt] ?? 3000);
         continue;
       }
       throw e;
