@@ -199,3 +199,4 @@
 - 验证：npm run test:run 98 文件 831 项全通过；npm run build 通过；公网带 sharecode 的 explain 返回 200 JSON。
 - 文件：src/services/ai.ts、src/tests/aiRetry.test.ts、DEVLOG.md
 - 提交：待补
+- 提交：d5419ff（对应上一条 sharecode 透传修复）
