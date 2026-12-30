@@ -190,3 +190,12 @@
 - 文件：src/services/ai.ts、src/tests/aiRetry.test.ts、DEVLOG.md
 - 提交：待补
 - 提交：40d29b5（对应上一条“分步引导偶发请求失败”修复）
+
+
+### 2026-12-30 14:00 · 彭孝全
+- 需求：分步引导偶发“请求失败”补充修复——网关 sharecode 未就绪时返回 403 HTML。
+- 排查：curl 不带 sharecode/cookie 直呼 /api/ai/explain 返回 403 HTML「链接不完整」；浏览器刚重定向落地、cookie 尚未建立或被拦截时同样命中，前端拿到 HTML 无法解析即报“请求失败”。
+- 改动：src/services/ai.ts 新增 apiUrl()，从 window.location.search 读取 sharecode 并附到 /api/ai/explain 与 /api/ai/recognize 请求 URL，cookie 不可用时也能直达 JSON 代理；aiRetry.test.ts 新增 sharecode 透传回归（共 6 项）。
+- 验证：npm run test:run 98 文件 831 项全通过；npm run build 通过；公网带 sharecode 的 explain 返回 200 JSON。
+- 文件：src/services/ai.ts、src/tests/aiRetry.test.ts、DEVLOG.md
+- 提交：待补

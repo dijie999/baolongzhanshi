@@ -29,6 +29,19 @@ const VISION_TIMEOUT_MS = 125000;
 
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+/**
+ * The published site is behind a sharecode gate. When the browser lands on
+ * `.../?sharecode=XXX`, the gate sets a cookie, but if that cookie is blocked or not yet
+ * established (e.g. first request right after redirect), `/api/*` returns a 403 HTML
+ * "链接不完整" page instead of reaching our JSON proxy. Echoing the sharecode on the API
+ * URL makes the request work regardless of cookie state.
+ */
+function apiUrl(path: string): string {
+  if (typeof window === 'undefined') return path;
+  const sharecode = new URLSearchParams(window.location.search).get('sharecode');
+  return sharecode ? `${path}?sharecode=${encodeURIComponent(sharecode)}` : path;
+}
+
 function combineSignal(signal: AbortSignal | undefined, timeoutMs: number): AbortSignal {
   const timeout = AbortSignal.timeout(timeoutMs);
   if (!signal) return timeout;
@@ -117,7 +130,7 @@ export async function askAI(
   // guided step stays small instead of re-uploading the whole photo on each click.
   const cleanMessages = messages.map((m) => ({ role: m.role, content: m.content }));
   const { ok, status, data } = await postJson(
-    '/api/ai/explain',
+    apiUrl('/api/ai/explain'),
     { messages: cleanMessages, context, mode },
     signal,
     CHAT_TIMEOUT_MS,
@@ -152,7 +165,7 @@ export async function recognizeImage(
   signal?: AbortSignal
 ): Promise<RecognizeResult> {
   const { ok, status, data } = await postJson(
-    '/api/ai/recognize',
+    apiUrl('/api/ai/recognize'),
     { image, prompt },
     signal,
     VISION_TIMEOUT_MS,

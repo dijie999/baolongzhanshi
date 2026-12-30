@@ -26,6 +26,19 @@ afterEach(() => {
 describe('askAI resilience', () => {
   const okBody = JSON.stringify({ reply: '第一步', choices: ['A', 'B'], done: false });
 
+  it('echoes the sharecode from the page URL on API calls', async () => {
+    const original = window.location.href;
+    // happy-dom allows replacing location via history.replaceState on same origin.
+    window.history.replaceState({}, '', '/?sharecode=VIF4G63U25');
+    const { calls } = mockFetch([{ status: 200, body: okBody }]);
+    try {
+      await askAI([{ role: 'user', content: '下一步' }], '{}', 'guided');
+      expect(calls[0].url).toBe('/api/ai/explain?sharecode=VIF4G63U25');
+    } finally {
+      window.history.replaceState({}, '', original);
+    }
+  });
+
   it('strips image data URLs and UI flags from chat history', async () => {
     const { calls } = mockFetch([{ status: 200, body: okBody }]);
     await askAI(
