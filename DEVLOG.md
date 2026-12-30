@@ -170,3 +170,12 @@
 - 验证：新增 aiContext.test.ts 3 项回归测试；npm run test:run 97 文件 825 项全通过；npm run build 通过；node --check server/ai-proxy.mjs 通过；真实 AI 测试中故意传入“简支梁 L=4m 均布荷载”的旧历史，当前画布为悬臂梁，修复后 AI 正确识别 A 固定/B 自由/端部集中力，未再讲旧题。
 - 文件：src/components/AIAssistant.vue、src/store/app.ts、src/utils/aiContext.ts、src/tests/aiContext.test.ts、server/ai-proxy.mjs
 - 提交：f1a220e
+
+
+### 2026-12-30 13:48 · 彭孝全
+- 需求：请求失败时统一返回 JSON 响应（避免非 JSON / 无响应导致前端解析失败、页面卡住）。
+- 排查：本地与公网复核发现几处失败路径并不返回规范 JSON：①server/host.mjs 反代 /api/* 无超时，AI 子进程挂起时前端收到空响应/超时；②server/ai-proxy.mjs 的 readBody 超过 MAX_BODY 直接 req.destroy()，socket 断开导致 413 JSON 发不出去；③请求体非合法 JSON 时落入外层 catch 被误报为 504 而非 400；④外层 catch 对所有异常一律返回 504，状态码语义不准。
+- 改动：host.mjs 新增 sendJson 与 PROXY_TIMEOUT_MS（默认 125s，略高于 ai-proxy 最大 120s 视觉超时），用 finished 标志防止重复写响应，反代超时返回 504 JSON、连接错误返回 502 JSON；ai-proxy.mjs 的 readBody 超限不销毁 socket 而带 status=413 交给外层返回 413 JSON，JSON.parse 失败返回 400 JSON，外层 catch 依据 error.status/超时区分 413/504/502 并统一 JSON 结构；.env.example 补充 PROXY_TIMEOUT_MS；新增 scripts/verify-json-errors.mjs 与 npm run test:api-json 回归脚本。
+- 验证：npm run test:api-json 6 项全通过（非法 JSON 400、空消息 400、未知路径 404、非法图片 400、超大请求 413、上游挂起 504，均返回 application/json 且含 error 字段）；npm run test:run 97 文件 825 项全通过；npm run build 通过；node --check 两服务端脚本通过。
+- 文件：server/host.mjs、server/ai-proxy.mjs、.env.example、scripts/verify-json-errors.mjs、package.json、DEVLOG.md
+- 提交：待补

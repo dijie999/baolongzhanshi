@@ -16,6 +16,10 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const PORT = Number(process.env.PORT ?? 3000);
 const AI_PORT = Number(process.env.AI_PROXY_PORT ?? 8787);
+// Last-resort guard on the /api reverse proxy. Slightly larger than the AI proxy's own max
+// timeout (120s vision) so the proxy normally returns its precise JSON error first; this only
+// fires if the AI child process hangs, ensuring the client always gets a JSON response.
+const PROXY_TIMEOUT_MS = Number(process.env.PROXY_TIMEOUT_MS || 125000);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -48,11 +52,20 @@ aiChild.on('exit', (code) => {
   console.error(`AI proxy exited with code ${code}`);
 });
 
+function sendJson(res, status, body) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Access-Control-Allow-Origin': '*',
+  });
+  res.end(JSON.stringify(body));
+}
+
 function proxyApi(req, res) {
   const chunks = [];
   req.on('data', (chunk) => chunks.push(chunk));
   req.on('end', () => {
     const body = Buffer.concat(chunks);
+    let finished = false;
     const upstream = httpRequest(
       {
         host: '127.0.0.1',
@@ -62,13 +75,30 @@ function proxyApi(req, res) {
         headers: { ...req.headers, host: `127.0.0.1:${AI_PORT}` },
       },
       (up) => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(timer);
         res.writeHead(up.statusCode || 502, up.headers);
         up.pipe(res);
       },
     );
+    // Any failure on the reverse-proxy hop (child not ready, crashed, or hung) must produce a
+    // structured JSON error instead of an empty/hanging response that the browser cannot parse.
+    const timer = setTimeout(() => {
+      if (finished) return;
+      finished = true;
+      upstream.destroy();
+      sendJson(res, 504, {
+        error: 'AI 服务响应超时，请稍后重试（本次请求已安全中断，页面不会卡住）',
+      });
+    }, PROXY_TIMEOUT_MS);
     upstream.on('error', (error) => {
-      res.writeHead(502, { 'Content-Type': 'application/json; charset=utf-8' });
-      res.end(JSON.stringify({ error: `AI proxy unavailable: ${String(error)}` }));
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      sendJson(res, 502, {
+        error: `AI 服务暂时不可用: ${String(error)}`,
+      });
     });
     upstream.end(body);
   });

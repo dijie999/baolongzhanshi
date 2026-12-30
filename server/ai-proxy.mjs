@@ -427,8 +427,10 @@ function readBody(req) {
     req.on('data', (chunk) => {
       size += chunk.length;
       if (size > MAX_BODY) {
-        reject(new Error('请求体过大'));
-        req.destroy();
+        // Do not destroy the socket: the caller still needs to send a 413 JSON error.
+        const error = new Error('请求体过大');
+        error.status = 413;
+        reject(error);
         return;
       }
       chunks.push(chunk);
@@ -455,7 +457,12 @@ const server = createServer(async (req, res) => {
 
   try {
     const raw = await readBody(req);
-    const payload = JSON.parse(raw);
+    let payload;
+    try {
+      payload = JSON.parse(raw);
+    } catch {
+      return sendJson(res, 400, { error: '请求体不是合法的 JSON' });
+    }
 
     if (isRecognize) {
       const image = payload?.image;
@@ -612,12 +619,13 @@ const server = createServer(async (req, res) => {
     return sendJson(res, 200, { reply: visibleReply, choices, done, equationShown, usage: data.usage ?? null, model: MODEL });
   } catch (error) {
     const isTimeout = error instanceof Error && (error.name === 'TimeoutError' || error.name === 'AbortError');
+    const status = error instanceof Error && error.status ? error.status : isTimeout ? 504 : 502;
     const message = isTimeout
       ? 'AI 服务响应超时，请稍后重试（本次请求已安全中断，页面不会卡住）'
       : error instanceof Error
         ? error.message
         : String(error);
-    return sendJson(res, 504, { error: `代理请求失败: ${message}` });
+    return sendJson(res, status, { error: `代理请求失败: ${message}` });
   }
 });
 
